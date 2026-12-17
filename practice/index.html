@@ -73,6 +73,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .rw{display:flex;gap:13px;align-items:center;background:var(--cream);color:var(--ink);border-radius:20px;padding:14px 16px;font-size:16px;font-weight:500;line-height:1.45;text-align:left}
 .rw i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--tl);color:var(--td);font-style:normal;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
 .rw small{display:block;font-size:13.5px;color:var(--sub)}
+.rw.lab i{width:46px;height:30px;border-radius:99px;background:var(--t);color:#fff}.rw.lab span{font-weight:600;font-size:16.5px}.rw.lab small{font-weight:500;margin-bottom:1px}.rw.mcr{background:rgba(255,248,241,.18);color:#fff;border:1px solid rgba(255,255,255,.35)}.rw.mcr small{color:#fff;opacity:.85}.rw.mcr i{background:#3A2B24}.rw.mcr span{font-weight:500}
 .rw.chk{cursor:pointer}.rw.chk i{color:transparent}.rw.chk.on i{background:#7E9A77;color:#fff}.rw.chk.on span{color:var(--sub)}
 .endw{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-bottom:4vh}
 .endw .et{font-family:"Gowun Batang",serif;font-weight:700;font-size:26px;line-height:1.5;margin-top:26px}
@@ -122,7 +123,7 @@ function MAP(){return '<svg viewBox="0 0 300 244" style="width:100%;display:bloc
 
 /* 걱정 → 원인 → 해결. how = [할 일, 그림, 잘하고 있는지 확인하는 기준] */
 var W=[
-{id:'order',g:'가장 많이 묻는 걱정',mc:'막이 바뀔 때마다 멘트로 먼저 열어드려요. 두 분은 제 목소리만 따라오면 돼요.',plan:['그날 전체 그림 먼저 보기','장면 6개 하나씩 보기'],q:'순서를 모르겠어요',tag:'순서',ic:'paper',c:'처음 가는 길이라\n낯설어서 그래요',s:'그날을 미리\n한 번 걸어봐요',meta:'넘기기만 하면 돼요 · 약 3분',end:'순서는 서원이\n불러드려요',endx:'두 분은 외우지 않아도 돼요.',steps:[
+{id:'order',g:'가장 많이 묻는 걱정',mc:'막이 바뀔 때마다 멘트로 먼저 열어드려요. 두 분은 제 목소리만 따라오면 돼요.',plan:['그날 전체 그림 먼저 보기','장면 6개 하나씩 보기'],q:'그날 무슨 일이 벌어지나요?',tag:'순서',ic:'paper',c:'처음 가는 길이라\n낯설어서 그래요',s:'그날을 미리\n한 번 걸어봐요',meta:'넘기기만 하면 돼요 · 약 3분',end:'순서는 서원이\n불러드려요',endx:'두 분은 외우지 않아도 돼요.',steps:[
  {k:'acts'},
  {k:'scene',n:'홀 도착',z:['wait'],p:[57,214],d:'둘이서 5분, 같이 있어요',m:'50분 전에 도착해 있어요.'},
  {k:'scene',n:'문 앞 10분',z:['door'],p:[150,215],d:'물 한 모금, 숨 한 번',m:'시작 신호를 드려요.'},
@@ -172,7 +173,21 @@ var W=[
  {k:'check',t:'식 직후, 그 자리에서',why:'누가 할지 지금 이름을 정해두면, 당일에 두 분은 신경 쓰지 않아도 돼요.',key:'af0',items:[['축의금 · 방명록 · 남은 식권 받기','축의대 맡은 분에게서, 미리 정한 가족 한 명이 받아요'],['예식장 정산하기','잔금과 식대는 식이 끝난 당일 정산하는 곳이 많아요. 시기와 방법은 계약서로 미리 확인해요'],['짐 · 부케 · 답례품 챙기기','짐 맡은 분과 대기실을 한 번 둘러봐요']]},
  {k:'check',t:'24시간 안에',why:'고마운 마음은 빨리 전할수록 크게 닿아요.',key:'af1',items:[['하객께 감사 메시지 보내기','사진 한 장과 함께. "덕분에 행복한 하루였어요"'],['양가 부모님께 감사 인사 드리기','전화로 짧게라도 목소리로 전해요']]},
  {k:'check',t:'일주일 안에',why:'미루면 잊기 쉬운 일들이에요.',key:'af2',items:[['도와준 분들께 감사 인사하기','축사 · 축가 · 가방순이 · 축의대를 맡아준 분. 작은 답례를 챙기는 경우도 많아요'],['축의금 장부 정리하기','방명록과 함께 버리지 말고 보관해요'],['남은 업체 잔금 확인하기','스튜디오 · 드레스 · 메이크업 · 영상. 계약서의 잔금 날짜를 봐요']]},
- {k:'check',t:'그 뒤 천천히',why:'급하지 않지만 잊으면 안 되는 일이에요.',key:'af3',items:[['사진 · 영상 받는 날 확인하기','업체에 한 번 물어봐요'],['혼인신고 날짜 정하기','결혼식과는 별개예요. 둘이 날짜를 정해 함께 가요'],['가장 좋았던 장면 이야기하기','서로 하나씩 말해 봐요']]}]}
+ {k:'check',t:'그 뒤 천천히',why:'급하지 않지만 잊으면 안 되는 일이에요.',key:'af3',items:[['사진 · 영상 받는 날 확인하기','업체에 한 번 물어봐요'],['혼인신고 날짜 정하기','결혼식과는 별개예요. 둘이 날짜를 정해 함께 가요'],['가장 좋았던 장면 이야기하기','서로 하나씩 말해 봐요']]}]},
+{id:'guide',g:'',mc:'순서마다 제가 먼저 말로 알려드려요. 두 분은 제 목소리만 따라오면 돼요.',plan:['1막 들어가요 · 4장면','2막 약속해요 · 3장면','3막 감사해요 · 4장면','4막 나가요 · 2장면'],q:'식순마다 뭘 해야 하나요?',tag:'식순별 행동',ic:'eye',c:'어디를 보고 뭘 해야 할지\n정해진 게 없어서 그래요',s:'식순마다 눈과 몸이\n할 일을 정해둬요',meta:'장면 13개 · 약 5분',end:'눈은 여기, 몸은 이렇게.\n나머지는 서원이',endx:'다 외우지 않아도 돼요. 순서마다 서원이 먼저 알려드려요.',steps:[
+ {k:'g',act:'1막 · 들어가요',t:'개식사 · 화촉 점화',eye:'닫힌 문, 그리고 서로',body:'문 앞에서 숨 4 · 5 · 6 한 번 해요',mc:'하객께 인사하고 결혼식 시작을 알려요'},
+ {k:'g',act:'1막 · 들어가요',t:'신랑 입장',eye:'멀리 단상 끝',body:'인사 3번. 길 위에서, 2/3 지점에서, 단상에서 하객을 보고',mc:'박수를 모은 뒤 "신랑 입장!" 신호를 드려요'},
+ {k:'g',act:'1막 · 들어가요',t:'신부 입장',eye:'신부는 신랑 얼굴',body:'평소의 70% 속도로 걸어요. 길 위에서 목례 1번. 신랑은 몇 걸음 마중 나가요',mc:'"신부님 등장!" 신호를 드려요'},
+ {k:'g',act:'1막 · 들어가요',t:'둘이 함께 하객 인사',eye:'하객석',body:'하객을 보고 나란히 서서, 함께 인사 1번',mc:'"하객 여러분을 바라보고 서주세요" 하고 알려드려요'},
+ {k:'g',act:'2막 · 약속해요',t:'예물 교환 (선택)',eye:'서로의 눈, 그리고 손',body:'마주 보고 서요. 신랑이 먼저, 그다음 신부가 반지를 끼워줘요',mc:'"서로 마주 보고 서주세요" 하고 순서를 불러드려요'},
+ {k:'g',act:'2막 · 약속해요',t:'혼인서약',eye:'서약문. 마지막 줄은 서로',body:'마이크 앞에서 소리 내어 천천히 읽어요',mc:'서약서를 전해드리고, 끝나면 박수를 이끌어요'},
+ {k:'g',act:'2막 · 약속해요',t:'성혼선언 (선택)',eye:'선언문을 읽어주시는 분',body:'나란히 서서 들어요. 박수가 나오면 서로를 한 번 봐요',mc:'선언문을 읽거나, 읽어주실 분을 소개해요'},
+ {k:'g',act:'3막 · 감사해요',t:'축사 (선택)',eye:'축사하는 분',body:'그분 쪽으로 몸을 살짝 돌려 서요. 끝나면 박수 쳐요',mc:'축사하는 분의 이름과 관계를 소개해요'},
+ {k:'g',act:'3막 · 감사해요',t:'축가 (선택)',eye:'축가 부르는 분',body:'편하게 서서 들어요. 웃어도, 울어도 괜찮아요',mc:'축가하는 분을 소개하고 박수를 이끌어요'},
+ {k:'g',act:'3막 · 감사해요',t:'부모님 인사',eye:'부모님 얼굴',body:'신부 측 먼저, 그다음 신랑 측. 인사하고 안아드려요',mc:'어느 쪽으로 갈지 먼저 알려드려요'},
+ {k:'g',act:'3막 · 감사해요',t:'하객 인사',eye:'하객석 왼쪽 → 가운데 → 오른쪽',body:'양가 부모님과 나란히 서서 함께 인사해요',mc:'부모님을 무대로 모시고 인사 신호를 드려요'},
+ {k:'g',act:'4막 · 나가요',t:'덕담 · 행진',eye:'덕담 때는 서원, 행진 때는 양옆 하객',body:'팔짱을 끼고 웃으며 걸어 나가요',mc:'두 분 이야기로 덕담을 전하고 행진 신호를 드려요'},
+ {k:'g',act:'4막 · 나가요',t:'기념 촬영',eye:'카메라',body:'웃고 서 있으면 돼요. 가족 · 친지 다음에 동료 · 지인 순서예요',mc:'촬영 순서와 식사 장소를 안내해요'}]}
 ];
 </script>
 <script>
@@ -186,7 +201,7 @@ function bar(n,f){var s='';for(var i=0;i<n;i++)s+='<i class="'+(i<f?'on':'')+'">
 function frame(right,body,pb){sh.scrollTop=0;sh.innerHTML='<div class="pg"><div class="hd"><button id="xx">‹ 처음으로</button><span>'+right+'</span></div>'+(pb||'')+'<div style="height:14px"></div>'+body+'</div>';$('#xx').onclick=home}
 
 var G=[
- {t:'순서를 모르겠어요',sub:'그날 무슨 일이 벌어지는지',ic:'paper',ids:['order']},
+ {t:'순서를 모르겠어요',sub:'그날 흐름 · 식순마다 할 행동',ic:'paper',ids:['order','guide']},
  {t:'어떻게 움직일지 모르겠어요',sub:'걸음 · 인사 · 아버지와 입장',ic:'steps',ids:['walk','bow','father']},
  {t:'떨리거나 울까 봐 걱정이에요',sub:'입장 전 떨림 · 서약 · 부모님 인사',ic:'breath',ids:['shake','vow','parents']},
  {t:'실수할까 봐 걱정이에요',sub:'삐끗했을 때 · 하객 챙기기',ic:'smile',ids:['mistake','guest']},
@@ -199,7 +214,7 @@ function home(){clearT();P=null;sh.scrollTop=0;
  setCTA('',null);
  Array.prototype.forEach.call(sh.querySelectorAll('.opt'),function(o){o.onclick=function(){pick(+o.dataset.g)}})}
 function pick(gi){var g=G[gi];if(g.ids.length===1)return cause(wi(g.ids[0]));
- frame(g.t.replace(/ 걱정이에요| 모르겠어요/,''),card('한 번 더 골라주세요','어떤 순간이\n가장 걱정되나요?')+'<div class="opts">'+g.ids.map(function(d){var w=W[wi(d)];return optHTML(w.ic,w.q,w.meta.split(' · ').pop(),S.solved[d],'data-i="'+wi(d)+'"')}).join('')+'</div>');
+ frame(['순서','움직임','떨림 · 눈물','실수','준비'][gi],card('한 번 더 골라주세요','어떤 순간이\n가장 걱정되나요?')+'<div class="opts">'+g.ids.map(function(d){var w=W[wi(d)];return optHTML(w.ic,w.q,w.meta.split(' · ').pop(),S.solved[d],'data-i="'+wi(d)+'"')}).join('')+'</div>');
  setCTA('',null);
  Array.prototype.forEach.call(sh.querySelectorAll('.opt'),function(o){o.onclick=function(){cause(+o.dataset.i)}})}
 function cause(i){var w=W[i];P={w:i,i:-1};
@@ -220,6 +235,7 @@ function step(){var w=W[P.w],s=w.steps[P.i],n=w.steps.length,b='',btn='다음',f
  else if(s.k==='scene'){b=card(s.n,s.d)+'<div class="card map">'+MAP()+'</div><div class="cap"><b>서원</b>'+s.m+'</div>';btn=P.i<6?'다음 장면':'다 봤어요'}
  else if(s.k==='acts'){var A=[['홀 도착','둘이서 5분, 같이 있어요'],['문 앞 10분','물 한 모금, 숨 한 번'],['1막 · 들어가요','개식사 · 화촉 · 입장'],['2막 · 약속해요','예물 교환 · 서약 · 성혼선언'],['3막 · 감사해요','축사 · 축가 · 부모님 · 하객 인사'],['4막 · 나가요','덕담 · 행진 · 폐식 · 촬영']];
   b=card('먼저 전체 그림','그날은 이 순서로 흘러가요','본식(1~4막)은 20~30분이에요. 다음 화면부터 하나씩 자세히 봐요.')+'<div class="rows">'+A.map(function(a,i){return '<div class="rw"><i>'+(i+1)+'</i><span>'+a[0]+'<small>'+a[1]+'</small></span></div>'}).join('')+'</div>';btn='장면 하나씩 보기'}
+ else if(s.k==='g'){b=card(s.act,s.t)+'<div class="rows"><div class="rw lab"><i>눈</i><span><small>어디를 봐요</small>'+s.eye+'</span></div><div class="rw lab"><i>몸</i><span><small>무엇을 해요</small>'+s.body+'</span></div><div class="rw lab mcr"><i>서원</i><span><small>서원이 해요</small>'+s.mc+'</span></div></div>';btn=P.i<n-1?'다음 식순':'다 봤어요'}
  else if(s.k==='rows'){b=card(s.pill,s.t,s.why)+'<div class="rows">'+s.items.map(function(a,i){return '<div class="rw"><i>'+(i+1)+'</i><span>'+a[0]+'<small>'+a[1]+'</small></span></div>'}).join('')+'</div>';btn='확인했어요'}
  else if(s.k==='check'){b=card('지금 할 일',s.t,s.why)+'<div class="rows">'+s.items.map(function(x,i){var k=s.key+i,t=x.pop?x[0]+'<small>'+x[1]+'</small>':x;return '<div class="rw chk '+(S.chk[k]?'on':'')+'" data-k="'+k+'"><i>✓</i><span>'+t+'</span></div>'}).join('')+'</div>';btn='체크했어요'}
  frame(w.tag,b,bar(n,P.i+1));

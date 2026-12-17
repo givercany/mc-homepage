@@ -35,7 +35,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 </head>
 <body>
 <style>
-.brand{text-align:center;font-size:13px;font-weight:500;opacity:.85;letter-spacing:.08em;margin:6px 0 18px}
+.brand{text-align:center;font-size:13px;font-weight:500;opacity:.9;letter-spacing:.04em;margin:6px 0 18px}
 .opts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
 .opt{display:flex;align-items:center;gap:14px;width:100%;background:var(--cream);color:var(--ink);border-radius:22px;padding:12px 16px;font-size:16.5px;font-weight:500;text-align:left;box-shadow:0 8px 20px rgba(70,28,12,.12);transition:transform .12s}
 .opt:active{transform:scale(.985)}
@@ -149,7 +149,7 @@ function okl(t){return '<div class="okl" id="ok"><b>✓ 이러면 잘하고 있�
 function frame(right,body){sh.scrollTop=0;sh.innerHTML='<div class="pg"><div class="hd"><button id="xx">‹ 처음으로</button><span>'+right+'</span></div><div style="height:14px"></div>'+body+'</div>';$('#xx').onclick=home}
 
 function home(){clearT();P=null;sh.scrollTop=0;
- sh.innerHTML='<div class="pg" style="padding-bottom:44px"><div class="brand">현모양처 · 서원</div>'+card('하나만 골라주세요','지금 가장 걱정되는 건\n무엇인가요?')+'<div class="opts">'+W.map(function(w,i){var ok=S.solved[w.id];return '<button class="opt'+(ok?' ok':'')+'" data-i="'+i+'"><span class="ic">'+I[w.ic]+'</span>'+w.q+'<em>'+(ok?'✓':'›')+'</em></button>'}).join('')+'</div><div class="foot serif">결혼식, 무조건 잘 끝나요.</div></div>';
+ sh.innerHTML='<div class="pg" style="padding-bottom:44px"><div class="brand">프리미엄 결혼식 사회자 현모양처 • 서원</div>'+card('하나만 골라주세요','지금 가장 걱정되는 건\n무엇인가요?')+'<div class="opts">'+W.map(function(w,i){var ok=S.solved[w.id];return '<button class="opt'+(ok?' ok':'')+'" data-i="'+i+'"><span class="ic">'+I[w.ic]+'</span>'+w.q+'<em>'+(ok?'✓':'›')+'</em></button>'}).join('')+'</div><div class="foot serif">결혼식, 무조건 잘 끝나요.</div></div>';
  setCTA('',null);
  Array.prototype.forEach.call(sh.querySelectorAll('.opt'),function(o){o.onclick=function(){cause(+o.dataset.i)}})}
 function cause(i){var w=W[i];P={w:i,i:-1};

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>현모양처 결혼식 홈 연습실</title>
-<meta name="claude:search" content="결혼식 사회자 현모양처가 신랑·신부에게 주는 3일 홈 연습 프로그램. 화면마다 큰 제목으로 무엇을 할지, 번호 세 줄로 어떻게 할지 알려주고 아래 버튼 하나로 넘어가요. 결혼식 장면을 미리 보고, 입장·서약·맞절·행진을 따라 하고, 만약-그러면 계획과 준비물을 정리하는 모바일 웹 페이지. 흰 바탕에 굵은 글씨와 테라코타 색 버튼. 웨딩 리허설 가이드, 연습 앱과 비슷해요.">
+<meta name="claude:search" content="결혼식 사회자 현모양처가 신랑·신부에게 주는 홈 연습 프로그램. 열면 지금 가장 걱정되는 것 하나를 고르고, 왜 그런지 한 줄로 본 뒤, 그 걱정을 푸는 연습을 한 화면에 한 동작씩 따라 해요. 떨림, 순서, 걷기, 실수, 서약, 준비물 여섯 가지 걱정을 다뤄요. 테라코타 바탕에 흰 카드와 큰 글씨. 웨딩 리허설 가이드, 연습 앱과 비슷해요.">
 <style>
 :root{--t:#B5613F;--td:#8E4A34;--tl:#F6E3D8;--cream:#FDF1E7;--bg:#EFE6DA;--line:#EFE6DA;--ink:#2A201A;--sub:#5A4B41;--mute:#8A7A6E;color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -92,16 +92,21 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .hm{padding-bottom:150px}.hmc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:6vh}.hmc .h{font-size:30px;margin-top:18px}.more{font-size:15px;font-weight:700;color:var(--mute);text-decoration:underline;text-underline-offset:4px;padding:10px;align-self:center}
 .opt.sm{padding:17px 16px;font-size:18px}
 .task{padding:22px 18px 26px}.task .tt{font-size:27px}.hint{font-weight:600}
+.whyl{font-size:15px;color:var(--sub);margin-top:12px;line-height:1.5;font-weight:500}.whyl b{color:var(--t);margin-right:2px}
+.hw.dim{opacity:.45}.hw.cur{background:#fff;box-shadow:0 3px 0 rgba(90,45,25,.2)}.hw.done{opacity:.75}.hw.done i{background:#5F7F5A}
+.hw span small{display:block;font-size:14px;font-weight:500;color:var(--mute)}
+.opt.sm{position:relative}.opt.ok{opacity:.8}.opt.ok i{position:absolute;left:16px;top:50%;margin-top:-13px;width:26px;height:26px;border-radius:50%;background:#5F7F5A;color:#fff;font-style:normal;font-size:14px;display:flex;align-items:center;justify-content:center}
+.brandw{text-align:center;font-size:14px;font-weight:700;opacity:.9;margin:4px 0 14px}.foot{text-align:center;font-size:15px;font-weight:700;opacity:.92;margin-top:22px}
+html,body{background:#A05235}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <div id="sheet" class="sheet" hidden></div>
-
 <script>
-var S={role:'',done:{},chk:{},pos:null,worry:''};
-function save(){try{localStorage.setItem('hmyc',JSON.stringify(S))}catch(e){}}
-function load(){try{return JSON.parse(localStorage.getItem('hmyc')||'{}')}catch(e){return{}}}
+var S={solved:{},chk:{}};
+function save(){try{localStorage.setItem('hmyc2',JSON.stringify(S))}catch(e){}}
+function load(){try{return JSON.parse(localStorage.getItem('hmyc2')||'{}')}catch(e){return{}}}
 var $=function(s){return document.querySelector(s)};
 var CKP='<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>',CK='<div class="bx">'+CKP+'</div>';
 function MAP(){return '<svg viewBox="0 0 300 244" style="width:100%;display:block"><rect x="4" y="4" width="292" height="236" rx="18" fill="#fff"/>'+
@@ -114,110 +119,74 @@ function MAP(){return '<svg viewBox="0 0 300 244" style="width:100%;display:bloc
  '<g id="z-wait"><rect x="14" y="196" width="86" height="36" rx="10" fill="#fff" stroke="#E9C9B8" stroke-width="2" stroke-dasharray="4 3"/><text x="57" y="219" text-anchor="middle" font-size="12" font-weight="700" fill="#8E4A34">신부대기실</text></g>'+
  '<g id="me" style="transition:transform .7s ease"><circle r="16" fill="#B5654A" opacity=".22"/><circle r="8.5" fill="#B5654A" stroke="#fff" stroke-width="3"/></g></svg>'}
 
-var DAYS=[
-{id:'d1',t:'그려보기',when:'3일 전',min:3,plan:['결혼식 장면 6개 넘겨 보기','숨 길게 3번 내쉬기'],steps:[
- {k:'scene',n:'홀 도착',z:['wait'],p:[57,214],d:'둘이서 5분,\n같이 있어요',u:'"오늘 정말 예쁘다, 멋있다." 한마디 건네요.',m:'서원은 50분 전에 도착해 있어요.'},
- {k:'scene',n:'문 앞 10분',z:['door'],p:[150,215],d:'물 한 모금,\n숨 한 번',u:'길게 내쉬는 숨이면 충분해요.',m:'시작 신호는 서원이 드려요.'},
- {k:'scene',n:'1막 · 들어가요',z:['road'],p:[150,130],d:'멀리 보고\n걷기만 해요',u:'단상 끝을 봐요. 숨은 천천히.',m:'순서는 서원이 불러드려요.'},
- {k:'scene',n:'2막 · 약속해요',z:['stage'],p:[150,60],d:'반지를 나누고\n서약을 읽어요',u:'종이를 보고 읽어도 돼요.',m:'막히면 서원이 다음 구절을 불러드려요.'},
- {k:'scene',n:'3막 · 감사해요',z:['parents','stage'],p:[112,84],d:'축하를 듣고\n인사해요',u:'부모님께, 그리고 하객께 인사해요.',m:'부모님 곁은 서원이 챙겨요.'},
- {k:'scene',n:'4막 · 나가요',z:['road','door'],p:[150,170],d:'팔짱 끼고\n웃으며 나와요',u:'하객 쪽을 보며 웃어요.',m:'기념 촬영까지 서원이 안내해요.'},
- {k:'breath',kick:'문 앞에서 할 일',t:'숨을 길게\n내쉬어요',how:['코로 마셔요','커피 식히듯 길게 내쉬어요','3번 해요'],why:'몸을 가라앉히는 건 내쉬는 숨이에요.'},
- {k:'end',t:'결혼식을 한 번\n걸어봤어요',x:'이제 그 길은 낯선 길이 아니에요.'}]},
-{id:'d2',t:'해보기',when:'2일 전',min:5,plan:['입장 열 걸음 걷기','서약문 소리 내어 한 번 읽기','행진 열 걸음 걷기'],steps:[
- {k:'info',kick:'입장',t:'멀리 보고\n열 걸음 걸어요',x:'신랑은 인사 3번, 신부는 목례 1번',btn:'걸어봤어요'},
- {k:'info',kick:'서약',t:'서약문을 소리 내어\n한 번 읽어요',x:'마지막 줄은 서로 눈을 봐요',btn:'읽었어요'},
- {k:'info',kick:'행진',t:'팔짱 끼고\n열 걸음 걸어요',x:'웃으며 천천히',btn:'걸어봤어요'},
- {k:'end',t:'몸이 순서를\n기억해요',x:'틀려도 괜찮아요. 당일에는 제가 순서를 불러드려요.'}]},
-{id:'d3',t:'내려놓기',when:'전날',min:2,plan:['"만약 이러면, 이렇게" 3가지 읽기','오늘 밤 챙길 것 3가지 체크'],steps:[
- {k:'if',q:'눈물이 나면',a:'멈추고,\n"후—" 한 번',x:'참지 않아도 돼요. 저는 기다려요.'},
- {k:'if',q:'서약이 막히면',a:'종이를 봐요.\n그래도 막히면 서원을 봐요',x:'다음 구절을 작게 불러드려요.'},
- {k:'if',q:'삐끗하면',a:'멈추고, 웃고,\n서원을 봐요',x:'그 순간이 두 분만의 장면이 돼요.'},
- {k:'check',kick:'오늘 밤',t:'3가지만\n챙겨요',key:'eve',items:['대기실 파우치 (간식, 빨대, 작은 생수, 손수건 2장)','아침에 먹을 것 (바나나, 죽, 주먹밥)','술은 피하고 일찍 눕기'],btn:'다 챙겼어요'},
- {k:'end',t:'결혼식,\n무조건 잘 끝나요',x:'다들 두 분을 기다리고 있어요. 내일은 제가 맡을게요.'}]}
+/* 걱정 → 원인 → 해결 연습 */
+var W=[
+{id:'shake',q:'너무 떨릴 것 같아요',tag:'떨림',c:'긴장하면 숨이 짧아지고\n어깨가 굳어요',cx:'그래서 숨과 어깨부터 풀어요. 동작 3개, 2분이면 돼요.',end:'떨리면\n후 · 으쓱 · 꾹',endx:'입장 3분 전, 문 앞에서 이 순서로 해요.',steps:[
+ {k:'breath',t:'숨을 길게\n3번 내쉬어요',why:'몸을 가라앉히는 건 내쉬는 숨이에요.'},
+ {k:'do',t:'어깨를 으쓱,\n그리고 툭',why:'어깨가 굳으면 숨도, 목소리도 같이 굳어요.',how:['숨을 마시며 어깨를 귀까지 올려요','그대로 3초 버텨요','"후—" 하며 툭 떨어뜨려요']},
+ {k:'do',t:'발가락으로\n바닥을 꾹',why:'붕 뜬 느낌이 발로 내려와요. 하객은 아무도 몰라요.',how:['신발 속 발가락으로 바닥을 꽉 잡아요','5초 버텨요','힘을 풀고 발바닥을 느껴요']}]},
+{id:'order',q:'순서를 모르겠어요',tag:'순서',c:'처음 가는 길이라\n그래요',cx:'그래서 그날을 미리 한 번 걸어봐요. 장면 6개, 넘기기만 하면 돼요.',end:'순서는 서원이\n불러드려요',endx:'두 분은 외우지 않아도 돼요.',steps:[
+ {k:'scene',n:'홀 도착',z:['wait'],p:[57,214],d:'둘이서 5분,\n같이 있어요',m:'서원은 50분 전에 도착해 있어요.'},
+ {k:'scene',n:'문 앞 10분',z:['door'],p:[150,215],d:'물 한 모금,\n숨 한 번',m:'시작 신호는 서원이 드려요.'},
+ {k:'scene',n:'1막 · 들어가요',z:['road'],p:[150,130],d:'멀리 보고\n걷기만 해요',m:'개식사, 화촉, 입장. 서원이 불러드려요.'},
+ {k:'scene',n:'2막 · 약속해요',z:['stage'],p:[150,60],d:'반지를 나누고\n서약을 읽어요',m:'막히면 서원이 다음 구절을 불러드려요.'},
+ {k:'scene',n:'3막 · 감사해요',z:['parents','stage'],p:[112,84],d:'축하를 듣고\n인사해요',m:'부모님 곁은 서원이 챙겨요.'},
+ {k:'scene',n:'4막 · 나가요',z:['road','door'],p:[150,170],d:'팔짱 끼고\n웃으며 나와요',m:'기념 촬영까지 서원이 안내해요.'},
+ {k:'acts'}]},
+{id:'walk',q:'어떻게 걸어야 할지 모르겠어요',tag:'걷기',c:'한 번도 걸어본 적\n없는 길이라 그래요',cx:'그래서 방 안에서 미리 걸어봐요. 열 걸음씩 두 번이에요.',end:'멀리 보고,\n천천히',endx:'이 두 가지만 기억하면 돼요.',steps:[
+ {k:'do',t:'입장: 방 안에서\n열 걸음 걸어요',why:'한 번 걸어본 길은 발이 먼저 알아요.',how:['방 끝에 서서, 반대쪽 벽 위를 봐요','평소보다 천천히 열 걸음 걸어요','도착해서 인사해요 (신랑 3번 중 마지막, 신부는 목례 1번)']},
+ {k:'do',t:'행진: 팔짱 끼고\n열 걸음 걸어요',why:'행진은 가장 즐거운 장면이에요. 웃기만 하면 돼요.',how:['팔짱을 껴요 (혼자면 팔을 살짝 구부려요)','양옆에 하객이 있다고 생각하고 웃어요','웃으며 천천히 열 걸음 걸어요']}]},
+{id:'mistake',q:'실수할까 봐 걱정돼요',tag:'실수',c:'내 실수는 내 눈에만\n크게 보여요',cx:'하객은 축하하러 온 사람들이에요. 그래서 실수했을 때 할 일 하나만 정해둬요.',end:'멈추고, 웃고,\n서원을 봐요',endx:'나머지는 서원이 이어가요. 그 순간이 두 분만의 장면이 돼요.',steps:[
+ {k:'do',t:'삐끗하면\n이 3가지만 해요',why:'급하게 수습하려 할수록 더 꼬여요.',how:['멈춰요','옆 사람을 보고 웃어요','서원을 봐요. 서원이 이어가요']},
+ {k:'do',t:'지금 일부러\n한 번 틀려봐요',why:'미리 한 번 해보면, 그 순간에 고민하지 않아요.',how:['일어서서 두 걸음 걷다가 멈춰요','소리 내어 웃어요','앞을 보며 말해요. "서원 씨!"']}]},
+{id:'vow',q:'서약하다 울 것 같아요',tag:'서약',c:'참으려 할수록\n더 나와요',cx:'울어도, 막혀도 괜찮아요. 그래서 그때 할 일을 미리 정해둬요.',end:'울어도 괜찮아요.\n서원이 기다려요',endx:'막히면 다음 구절을 작게 불러드려요.',steps:[
+ {k:'do',t:'서약문을 소리 내어\n한 번 읽어요',why:'한 번 소리 내어 본 문장은 낯설지 않아요.',how:['서약문을 손에 들어요','숨 쉴 자리에 "/" 표시를 해요','소리 내어 천천히 읽어요']},
+ {k:'do',t:'눈물이 나면\n이렇게 해요',why:'참으려 할수록 더 나와요. 하객은 기다려 줘요.',how:['읽기를 멈춰요','커피 식히듯 "후—" 한 번 내쉬어요','멈춘 곳부터 다시 읽어요']},
+ {k:'do',t:'글이 막히면\n이렇게 해요',why:'긴장하면 외운 게 안 떠올라요. 그래서 종이가 있어요.',how:['종이를 봐요','그래도 막히면 서원을 봐요','서원이 불러주는 구절을 따라 읽어요']}]},
+{id:'forget',q:'뭔가 빠뜨릴 것 같아요',tag:'준비',c:'할 일이 머릿속에만\n있어서예요',cx:'그래서 여기 다 적어뒀어요. 누르면서 체크만 하면 돼요.',end:'못 채운 건\n서원과 같이 채워요',endx:'사전 미팅에서 하나씩 같이 확인해요.',steps:[
+ {k:'check',t:'식 전에\n끝낼 일',why:'하나씩 누르면 체크돼요.',key:'must',items:['서원이 문자로 보낸 준비 리스트 적어 보내기','입장곡 · 행진곡 · 축가 반주 정해서 홀에 전달하기','서약서 고르기, 성혼선언문 읽을 사람 정하기','축사 · 축가 하는 분 이름과 관계를 서원에게 알려주기','가방 들어줄 사람, 축의대 맡을 사람 정하기','신발 길들이기 (집에서 30분씩)','혼주 가이드를 부모님께 드리기']},
+ {k:'check',t:'신부 대기실\n파우치',why:'당일엔 먹고 마실 틈이 거의 없어요.',key:'pouch',items:['간식 (초콜릿, 견과류, 젤리)','빨대, 작은 생수','손수건 2장 (하나는 신랑 주머니에)','밴드, 옷핀, 양면테이프','립 제품, 기름종이','낮은 여분 신발']}]}
 ];
-var PREP={must:{t:'식 전에 끝낼 일',items:['서원이 문자로 보낸 준비 리스트 적어 보내기','입장곡 · 행진곡 · 축가 반주 정해서 홀에 전달하기','서약서 고르기, 성혼선언문 읽을 사람 정하기','축사 · 축가 하는 분 이름과 관계를 서원에게 알려주기','가방 들어줄 사람, 축의대 맡을 사람 정하기','신발 길들이기 (집에서 30분씩)','혼주 가이드를 부모님께 드리기']},
- pouch:{t:'신부 대기실 파우치',items:['간식 (초콜릿, 견과류, 젤리)','빨대, 작은 생수','손수건 2장 (하나는 신랑 주머니에)','밴드, 옷핀, 양면테이프','립 제품, 기름종이','낮은 여분 신발']}};
 </script>
 <script>
 function br(s){return s.replace(/\n/g,'<br>')}
-function nextDay(){for(var i=0;i<3;i++)if(!S.done[DAYS[i].id])return i;return -1}
-function setCTA(label,fn,o){o=o||{};var c=$('#cta'),nx=$('#nx'),pv=$('#pv');c.hidden=!label;c.className='cta'+(o.dark?' dark':'');nx.textContent=label||'';nx.className=o.wait?'wait':'';nx.onclick=fn||null;pv.hidden=!o.prev;pv.onclick=o.prev||null}
-
-function home(){var n=nextDay(),resume=S.pos&&DAYS[S.pos.d]&&S.pos.i>0;if(resume)n=S.pos.d;
- var h='<div class="pg hm"><div class="brand">현모양처 · 서원</div><div class="hmc">';
- if(n<0)h+='<h1 class="h">3일 연습을 다 했어요.<br>그날은 제가 맡을게요.</h1>';
- else h+='<span class="pill">'+(n+1)+' / 3일째 · '+DAYS[n].t+'</span><h1 class="h">결혼식, 무조건 잘 끝나요.<br>오늘은 '+DAYS[n].min+'분만 따라 하세요.</h1>';
- h+='</div><button class="more" id="mr">다른 날 · 식순 · 준비물 보기</button></div>';
- $('#app').innerHTML=h;$('#mr').onclick=menu;
- if(n<0)setCTA('처음부터 다시 하기',function(){play(0,0)});
- else setCTA(resume?'이어서 하기':'시작하기',function(){play(n,resume?S.pos.i:0)})}
-function menu(){var n=nextDay();
- page('무엇을 볼까요?','',
-  '<div style="margin-top:20px">'+DAYS.map(function(d,i){var dn=S.done[d.id];return '<button class="row '+(dn?'done':i===n?'now':'')+'" data-d="'+i+'"><div class="no">'+(dn?'✓':i+1)+'</div><div><b>'+d.t+'</b><span>'+d.when+' · '+d.min+'분</span></div><em>'+(dn?'완료 ›':'›')+'</em></button>'}).join('')+
-  '<button class="row" id="ov"><div><b>식순 한눈에 보기</b></div><em>›</em></button><button class="row" id="pr"><div><b>준비물 체크</b></div><em>›</em></button><button class="row" id="dg"><div><b>걱정 다시 고르기</b></div><em>›</em></button></div>');$('#dg').onclick=diag;
- Array.prototype.forEach.call(sh.querySelectorAll('.row[data-d]'),function(b){b.onclick=function(){play(+b.dataset.d,0)}});
- $('#ov').onclick=overview;$('#pr').onclick=prep;setCTA('',null)}
-
+function setCTA(label,fn,o){o=o||{};var c=$('#cta'),nx=$('#nx'),pv=$('#pv');c.hidden=!label;c.className='cta dark';nx.textContent=label||'';nx.className=o.wait?'wait':'';nx.onclick=fn||null;pv.hidden=!o.prev;pv.onclick=o.prev||null}
 var sh=$('#sheet'),P=null,T=[];
 function clearT(){T.forEach(function(x){clearInterval(x);clearTimeout(x)});T=[]}
-function closeS(){clearT();P=null;sh.hidden=true;sh.className='sheet';document.body.style.overflow='';home()}
-function openS(dark){sh.hidden=false;sh.className='sheet'+(dark?' dark':'');document.body.style.overflow='hidden';sh.scrollTop=0}
-function play(d,i){P={d:d,i:i||0};openS(true);step()}
-function goTo(i){clearT();P.i=i;S.pos={d:P.d,i:i};save();sh.scrollTop=0;step()}
-function next(){var st=DAYS[P.d].steps;if(P.solo)return closeS();if(P.i<st.length-1)goTo(P.i+1);else{clearT();S.done[DAYS[P.d].id]=true;S.pos=null;save();closeS()}}
-function prev(){if(P.i>0)goTo(P.i-1)}
-function task(pill,t){return '<div class="card task"><span class="pill">'+pill+'</span><div class="tt">'+br(t)+'</div></div>'}
-function step(){var st=DAYS[P.d].steps,s=st[P.i],b='',btn=s.btn||'다음',fn=next;
- if(s.k==='info')b=task(s.kick,s.t)+'<div class="mid"><div class="hint">'+s.x+'</div></div>';
- else if(s.k==='end'){b='<div class="endw"><div class="ck">'+CKP+'</div><div class="et">'+br(s.t)+'</div></div>';btn='마치기'}
- else if(s.k==='scene'){b=task('장면 '+(P.i+1)+' / 6 · '+s.n,s.d)+'<div class="card map">'+MAP()+'</div><div class="mid" style="min-height:60px;padding:14px 0 0"><div class="hint" style="margin:0">'+s.m+'</div></div>';btn=P.i<5?'다음 장면':'다음'}
- if(P.solo&&s.k!=='breath')btn=s.k==='if'?'말했어요':(s.btn||'했어요');
- else if(s.k==='breath'){b=task(s.kick,s.t)+'<div class="mid"><div class="disc tx" id="ci">준비</div><div class="segs" id="sg"><i></i><i></i><i></i></div><div class="hint" id="lb">3번 해요</div></div>';btn='시작'}
- else if(s.k==='if'){b=task('만약',s.q)+'<div class="then"><span class="pill">그러면</span><div class="tt">'+br(s.a)+'</div></div><div class="mid" style="min-height:60px"><div class="hint">소리 내어 한 번 말해요</div></div>';btn='말했어요'}
- else if(s.k==='check')b=task(s.kick,s.t)+'<div class="hows">'+s.items.map(function(x,i){var k=s.key+i;return '<div class="chk '+(S.chk[k]?'on':'')+'" data-k="'+k+'" style="margin:0">'+CK+'<div class="tx">'+x+'</div></div>'}).join('')+'</div>';
- sh.innerHTML='<div class="pg"><div class="hd"><button id="xx">나가기</button><span>'+(P.solo?'맞춤 연습':(P.i+1)+' / '+st.length)+'</span></div><div style="height:16px"></div>'+b+'</div>';
- $('#xx').onclick=closeS;
- var O={dark:true,prev:(P.i>0&&!P.solo)?prev:null};
- if(s.k==='scene'){['stage','parents','guests','road','door','wait'].forEach(function(z){document.getElementById('z-'+z).style.opacity=s.z.indexOf(z)>-1?1:.35});$('#me').style.transform='translate('+s.p[0]+'px,'+s.p[1]+'px)'}
- if(s.k==='breath'){var brun=false;fn=function(){if(brun)return;brun=true;var c=0,ci=$('#ci'),done=function(){clearT();if($('#ci')){ci.style.transform='scale(1)';ci.textContent='좋아요';$('#lb').textContent='3번 했어요'}setCTA('다음',next,O)};
-   if(window.__fast)return done();setCTA('숨 쉬는 중',null,{dark:true,prev:O.prev,wait:true});
+function task(pill,t,why){return '<div class="card task"><span class="pill">'+pill+'</span><div class="tt">'+br(t)+'</div>'+(why?'<div class="whyl"><b>왜?</b> '+why+'</div>':'')+'</div>'}
+function frame(right,body){sh.hidden=false;sh.className='sheet dark';sh.scrollTop=0;sh.innerHTML='<div class="pg"><div class="hd"><button id="xx">처음으로</button><span>'+right+'</span></div><div style="height:16px"></div>'+body+'</div>';$('#xx').onclick=home}
+
+/* 1. 문제 고르기 */
+function home(){clearT();P=null;sh.hidden=false;sh.className='sheet dark';sh.scrollTop=0;
+ sh.innerHTML='<div class="pg" style="padding-bottom:40px"><div class="brandw">현모양처 · 서원</div>'+task('하나만 골라주세요','지금 가장\n걱정되는 건 뭐예요?')+'<div class="hows">'+W.map(function(w,i){return '<button class="opt sm'+(S.solved[w.id]?' ok':'')+'" data-i="'+i+'">'+(S.solved[w.id]?'<i>✓</i>':'')+w.q+'</button>'}).join('')+'</div><div class="foot">결혼식, 무조건 잘 끝나요.</div></div>';
+ setCTA('',null);
+ Array.prototype.forEach.call(sh.querySelectorAll('.opt'),function(o){o.onclick=function(){cause(+o.dataset.i)}})}
+/* 2. 원인 */
+function cause(i){var w=W[i];P={w:i,i:-1};frame(w.tag,task('왜 그럴까요?',w.c)+'<div class="mid"><div class="hint">'+w.cx+'</div></div>');setCTA('해결하러 가기',function(){go(0)})}
+/* 3. 해결 연습 */
+function go(i){clearT();var w=W[P.w];if(i>=w.steps.length)return fin();if(i<0)return cause(P.w);P.i=i;step()}
+function fin(){var w=W[P.w];S.solved[w.id]=true;save();P.i=w.steps.length;frame(w.tag,'<div class="endw"><div class="ck">'+CKP+'</div><div class="et">'+br(w.end)+'</div><p>'+w.endx+'</p></div>');setCTA('다른 걱정 보기',home)}
+function step(){var w=W[P.w],s=w.steps[P.i],n=w.steps.length,b='',btn='다음',fn=function(){go(P.i+1)},O={prev:function(){go(P.i-1)}};
+ if(s.k==='do'){b=task('지금 할 일',s.t,s.why)+'<div class="hows" id="hw">'+s.how.map(function(x,i){return '<div class="hw'+(i?' dim':' cur')+'"><i>'+(i+1)+'</i><span>'+x+'</span></div>'}).join('')+'</div>';btn='1번 했어요';
+  var c=0;fn=function(){var r=$('#hw').children;r[c].className='hw done';r[c].firstChild.textContent='✓';c++;if(c<r.length){r[c].className='hw cur';setCTA((c+1)+'번 했어요',fn,O)}else go(P.i+1)}}
+ else if(s.k==='breath'){b=task('지금 할 일',s.t,s.why)+'<div class="mid"><div class="disc tx" id="ci">준비</div><div class="segs" id="sg"><i></i><i></i><i></i></div><div class="hint" id="lb">버튼을 누르고, 화면을 따라 숨 쉬어요</div></div>';btn='시작';
+  var run=false;fn=function(){if(run)return;run=true;var c=0,ci=$('#ci'),done=function(){clearT();if($('#ci')){ci.style.transform='scale(1)';ci.textContent='좋아요';$('#lb').textContent='3번 했어요'}setCTA('다음',function(){go(P.i+1)},O)};
+   if(window.__fast)return done();setCTA('숨 쉬는 중',null,{prev:O.prev,wait:true});
    var cyc=function(){if(!$('#ci'))return;if(c>=3)return done();ci.style.transitionDuration='3s';ci.style.transform='scale(1.25)';ci.textContent='마셔요';$('#lb').textContent='코로 마셔요';
-    T.push(setTimeout(function(){if(!$('#ci'))return;ci.style.transitionDuration='6s';ci.style.transform='scale(.9)';ci.textContent='후——';$('#lb').textContent='길게 내쉬어요';T.push(setTimeout(function(){if(!$('#sg'))return;$('#sg').children[c].className='on';c++;cyc()},6000))},3000))};cyc()}}
- if(s.k==='check')bindChk();
+    T.push(setTimeout(function(){if(!$('#ci'))return;ci.style.transitionDuration='6s';ci.style.transform='scale(.9)';ci.textContent='후——';$('#lb').textContent='커피 식히듯 길게 내쉬어요';T.push(setTimeout(function(){if(!$('#sg'))return;$('#sg').children[c].className='on';c++;cyc()},6000))},3000))};cyc()}}
+ else if(s.k==='scene'){b=task('장면 '+(P.i+1)+' / 6 · '+s.n,s.d)+'<div class="card map">'+MAP()+'</div><div class="mid" style="min-height:60px;padding:14px 0 0"><div class="hint" style="margin:0">'+s.m+'</div></div>';btn='다음 장면'}
+ else if(s.k==='acts'){var A=[['#fff','1막 · 들어가요','개식사 · 화촉 · 입장'],['#fff','2막 · 약속해요','예물 교환 · 서약 · 성혼선언'],['#fff','3막 · 감사해요','축사 · 축가 · 부모님 · 하객 인사'],['#fff','4막 · 나가요','덕담 · 행진 · 폐식 · 촬영']];
+  b=task('한눈에 보기','본식은 네 장면,\n20~30분이에요')+'<div class="hows">'+A.map(function(a,i){return '<div class="hw"><i>'+(i+1)+'</i><span>'+a[1]+'<small>'+a[2]+'</small></span></div>'}).join('')+'</div>'}
+ else if(s.k==='check'){b=task('지금 할 일',s.t,s.why)+'<div class="hows">'+s.items.map(function(x,i){var k=s.key+i;return '<div class="chk '+(S.chk[k]?'on':'')+'" data-k="'+k+'" style="margin:0">'+CK+'<div class="tx">'+x+'</div></div>'}).join('')+'</div>';btn='체크했어요'}
+ frame(w.tag+' · '+(P.i+1)+' / '+n,b);
+ if(s.k==='scene'){['stage','parents','guests','road','door','wait'].forEach(function(z){document.getElementById('z-'+z).style.opacity=s.z.indexOf(z)>-1?1:.35});$('#me').style.transform='translate('+s.p[0]+'px,'+s.p[1]+'px)'}
+ if(s.k==='check')Array.prototype.forEach.call(sh.querySelectorAll('.chk'),function(e){e.onclick=function(){var k=e.dataset.k;S.chk[k]=!S.chk[k];save();e.classList.toggle('on')}});
  setCTA(btn,fn,O)}
-var W=[
-{id:'shake',q:'너무 떨릴 것 같아요',c:'긴장하면\n숨이 짧아져요',cx:'몸을 가라앉히는 건 길게 내쉬는 숨이에요.',s:'숨 길게 3번,\n이것부터 해요',sx:'1분이면 돼요. 문 앞에서도 똑같이 해요.',btn:'숨 3번 해보기',go:[0,6,true]},
-{id:'order',q:'순서를 모르겠어요',c:'처음 가는 길이라\n그래요',cx:'한 번 본 길은 발이 먼저 가요.',s:'장면 6개를\n먼저 넘겨 봐요',sx:'3분이면 돼요. 당일 순서는 서원이 불러드려요.',btn:'장면 보기',go:[0,0,false]},
-{id:'mistake',q:'실수할까 봐 걱정돼요',c:'내 실수는 내 눈에만\n크게 보여요',cx:'하객은 축하하러 온 사람들이에요.',s:'"멈추고, 웃고,\n서원을 봐요"',sx:'이 한 줄만 정해두면 돼요. 나머지는 서원이 이어가요.',btn:'한 번 말해보기',go:[2,2,true]},
-{id:'vow',q:'서약하다 울 것 같아요',c:'참으려 할수록\n더 나와요',cx:'외운 게 안 떠올라도 괜찮아요. 그래서 종이가 있어요.',s:'소리 내어\n한 번 읽어봐요',sx:'막히면 서원이 다음 구절을 불러드려요.',btn:'서약 읽어보기',go:[1,1,true]},
-{id:'forget',q:'뭔가 빠뜨릴 것 같아요',c:'할 일이 머릿속에만\n있어서예요',cx:'적어두고 하나씩 체크하면 가벼워져요.',s:'준비물을\n체크해요',sx:'못 채운 건 사전 미팅에서 같이 채워요.',btn:'준비물 체크하기',go:'prep'}];
-function dhd(n){return '<div class="pg"><div class="hd"><button id="xx">나가기</button><span>'+n+' / 3</span></div><div style="height:16px"></div>'}
-function diag(){openS(true);sh.innerHTML=dhd(1)+task('먼저 하나만 골라주세요','지금 가장\n걱정되는 건 뭐예요?')+'<div class="hows">'+W.map(function(w,i){return '<button class="opt sm" data-i="'+i+'">'+w.q+'</button>'}).join('')+'</div></div>';
- $('#xx').onclick=closeS;setCTA('',null);
- Array.prototype.forEach.call(sh.querySelectorAll('.opt'),function(o){o.onclick=function(){S.worry=W[+o.dataset.i].id;save();dcause()}})}
-function myW(){return W.filter(function(w){return w.id===S.worry})[0]}
-function dcause(){var w=myW();openS(true);sh.innerHTML=dhd(2)+task('왜 그럴까요?',w.c)+'<div class="mid"><div class="hint">'+w.cx+'</div></div></div>';$('#xx').onclick=closeS;setCTA('그럼 어떻게 하죠?',dsol,{dark:true,prev:diag})}
-function dsol(){var w=myW();openS(true);sh.innerHTML=dhd(3)+task('서원의 처방',w.s)+'<div class="mid"><div class="hint">'+w.sx+'</div></div></div>';$('#xx').onclick=closeS;
- setCTA(w.btn,function(){if(w.go==='prep')return prep();P={d:w.go[0],i:w.go[1],solo:w.go[2]};openS(true);step()},{dark:true,prev:dcause})}
-function walkLab(c){if(S.role!=='bride')return c===1?'속으로 "오늘은 내가 최고다"':c===2?'인사 ① 버진로드 위에서':c===7?'인사 ② 2/3 지점에서':c===10?'단상 도착. 하객 보고 인사 ③':'멀리 보고, 숨은 천천히';
- return c===1?'속으로 "오늘은 내가 최고다"':c===5?'하객석을 보며 웃어요':c===10?'도착. 목례 한 번':'멀리 보고, 숨은 천천히'}
-function bindChk(){Array.prototype.forEach.call(sh.querySelectorAll('.chk'),function(e){e.onclick=function(){var k=e.dataset.k;S.chk[k]=!S.chk[k];save();e.classList.toggle('on')}})}
-
-function page(t,sub,body){openS(false);sh.innerHTML='<div class="pg"><div class="hd"><button id="xx">나가기</button></div><div class="h" style="margin-top:14px">'+br(t)+'</div>'+(sub?'<p class="lead">'+sub+'</p>':'')+body+'</div>';$('#xx').onclick=closeS;setCTA('확인했어요',closeS)}
-function overview(){var A=[['#B5613F','1막 · 들어가요','개식사 · 화촉 · 신랑 입장 · 신부 입장'],['#5F7F5A','2막 · 약속해요','예물 교환 · 혼인서약 · 성혼선언'],['#B07A1E','3막 · 감사해요','축사 · 축가 · 부모님 인사 · 하객 인사'],['#4F7488','4막 · 나가요','덕담 · 행진 · 폐식 · 기념 촬영']];
- var TL=[['07:30','샵'],['10:00','홀 도착'],['10:20','촬영 또는 리허설'],['11:00','하객 맞이'],['11:50','문 앞 대기'],['12:00','본식'],['12:30','기념 촬영'],['12:50','환복'],['13:05','하객 인사']];
- page('본식은\n네 장면이에요','20~30분이면 끝나요. 순서는 서원이 불러드려요.',
-  '<div style="margin-top:18px">'+A.map(function(a){return '<div class="act" style="background:'+a[0]+'"><b>'+a[1]+'</b><span>'+a[2]+'</span></div>'}).join('')+'</div><div class="sec">그날 하루</div><p class="fine">12시 예식 예시예요. 예식장마다 조금씩 달라요.</p><div class="card" style="padding:6px 18px">'+TL.map(function(t){return '<div class="tlr"><b>'+t[0]+'</b><span>'+t[1]+'</span></div>'}).join('')+'</div>')}
-function prep(){var b='';['must','pouch'].forEach(function(key){var o=PREP[key];b+='<div class="sec">'+o.t+'</div>'+o.items.map(function(x,i){var k=key+i;return '<div class="chk '+(S.chk[k]?'on':'')+'" data-k="'+k+'">'+CK+'<div class="tx">'+x+'</div></div>'}).join('')});
- page('준비물을\n체크해요','한 줄씩 누르면 체크돼요.<br>못 채운 건 사전 미팅에서 같이 채워요.',b);bindChk()}
-
-function start(d){var a=load(),k;for(k in a)if(k in S)S[k]=a[k];if(d)for(k in d)if(k in S)S[k]=d[k];home();diag()}
+function start(d){var a=load(),k;for(k in a)if(k in S)S[k]=a[k];if(d)for(k in d)if(k in S)S[k]=d[k];home()}
 </script>
-<div class="cta" id="cta"><div class="in"><button id="pv" hidden>← 이전</button><button id="nx"></button></div></div>
+<div class="cta dark" id="cta"><div class="in"><button id="pv" hidden>← 이전</button><button id="nx"></button></div></div>
 <script>
 try{var H=window.claude&&window.claude.hot;if(H&&H.snapshot)H.snapshot(function(){return S});if(H&&H.ready)H.ready(start);else start(null)}catch(e){start(null)}
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sh.hidden)closeS()});
 </script>
 </body>
 </html>

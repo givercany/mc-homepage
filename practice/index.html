@@ -4,188 +4,177 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>현모양처 결혼식 홈 연습실</title>
-<meta name="claude:search" content="결혼식 사회자 현모양처가 신랑·신부에게 주는 홈 연습 프로그램. 열면 지금 가장 걱정되는 것 하나를 고르고, 왜 그런지 한 줄로 본 뒤, 그 걱정을 푸는 연습을 한 화면에 한 동작씩 따라 해요. 떨림, 순서, 걷기, 실수, 서약, 준비물 여섯 가지 걱정을 다뤄요. 테라코타 바탕에 흰 카드와 큰 글씨. 웨딩 리허설 가이드, 연습 앱과 비슷해요.">
+<meta name="claude:search" content="결혼식 사회자 현모양처가 신랑·신부에게 주는 홈 연습 프로그램. 열면 지금 가장 걱정되는 것 하나를 고르고, 왜 그런지와 해결 방법을 그림과 함께 본 뒤, 그 걱정을 푸는 연습을 한 화면에 한 동작씩 그림과 '잘하고 있는지 확인하는 기준'을 보며 따라 해요. 떨림, 순서, 걷기, 실수, 서약, 준비물 여섯 가지 걱정을 다뤄요. 부드러운 테라코타 바탕에 크림색 카드와 명조 제목. 웨딩 리허설 가이드, 연습 앱과 비슷해요.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
 <style>
-:root{--t:#B5613F;--td:#8E4A34;--tl:#F6E3D8;--cream:#FDF1E7;--bg:#EFE6DA;--line:#EFE6DA;--ink:#2A201A;--sub:#5A4B41;--mute:#8A7A6E;color-scheme:light}
+:root{--t:#B5674A;--td:#8A4A35;--tl:#F5E4DA;--cream:#FFF8F1;--ink:#3A2B24;--sub:#7B685D;color-scheme:light}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;font-size:17px;line-height:1.5;word-break:keep-all;-webkit-font-smoothing:antialiased}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+html,body{margin:0;background:#A35A44;color:#fff;font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:16px;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;letter-spacing:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.pg{max-width:480px;margin:0 auto;padding:20px 20px 120px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
-.pill{display:inline-block;background:var(--t);color:#fff;font-size:13px;font-weight:700;border-radius:99px;padding:4px 14px}
-.card{background:#fff;border-radius:22px;padding:20px;box-shadow:0 3px 0 rgba(120,70,45,.14)}
-.brand{font-size:14px;font-weight:700;color:var(--t);text-align:center;margin-top:8px}
-.h{font-size:26px;line-height:1.38;font-weight:800;letter-spacing:-.025em;margin:8px 0 0;text-align:center}
-.lead{font-size:16px;color:var(--sub);margin:8px 0 0;text-align:center}
-.today{margin-top:22px;padding:0;overflow:hidden}
-.today .band{background:var(--t);color:#fff;text-align:center;padding:14px 16px;font-size:20px;font-weight:800;letter-spacing:-.01em}
-.today .band small{display:block;font-size:13px;font-weight:700;opacity:.9;letter-spacing:0}
-.today .in{padding:14px 18px 16px}
-.how{display:flex;gap:12px;align-items:center;font-size:17px;font-weight:700;padding:8px 0;line-height:1.4;text-align:left}
-.how i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--t);color:#fff;font-style:normal;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.sec{font-size:14px;font-weight:700;color:var(--td);margin:26px 0 10px;text-align:center}
-.row{display:flex;width:100%;align-items:center;gap:14px;padding:14px 16px;text-align:left;background:#fff;border-radius:18px;margin-bottom:10px}
-.row .no{flex:none;width:38px;height:38px;border-radius:50%;background:var(--bg);color:var(--mute);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:16px}
-.row.now .no{background:var(--t);color:#fff}.row.done .no{background:var(--tl);color:var(--td)}
-.row b{display:block;font-size:17px;font-weight:700}
-.row span{display:block;font-size:14px;color:var(--mute)}
-.row em{margin-left:auto;font-style:normal;font-size:14px;font-weight:700;color:var(--mute);white-space:nowrap}
-.row.now em{color:var(--t)}
-.promise{margin:18px 6px 0;font-size:15px;color:var(--sub);line-height:1.6;text-align:center}
-.promise b{color:var(--ink)}
-.cta{position:fixed;left:0;right:0;bottom:0;padding:14px 20px calc(18px + env(safe-area-inset-bottom));z-index:30;background:linear-gradient(rgba(239,230,218,0),var(--bg) 40%)}
-.cta.dark{background:linear-gradient(rgba(160,82,53,0),#A05235 40%)}
-.cta .in{display:flex;gap:10px;max-width:440px;margin:0 auto}
-.cta button{flex:1;height:58px;border-radius:18px;font-weight:800;font-size:18px;background:var(--t);color:#fff;box-shadow:0 3px 0 rgba(90,45,25,.22);transition:transform .1s}
-.cta button:active{transform:translateY(2px)}
-.cta.dark #nx{background:var(--cream);color:var(--td)}
-.cta #pv{flex:0 0 34%;background:#fff;color:var(--ink)}
-.cta #nx.wait{opacity:.6}
-.sheet{position:fixed;inset:0;background:var(--bg);z-index:20;overflow-y:auto;overscroll-behavior:contain}
-.sheet.dark{background:linear-gradient(#BA6644,#A05235);color:#fff}
-.hd{display:flex;align-items:center;justify-content:space-between;height:34px;flex:none}
-.hd button,.hd span{background:rgba(255,255,255,.22);border-radius:99px;padding:6px 14px;font-size:14px;font-weight:700;color:inherit}
-.sheet:not(.dark) .hd button{background:#fff;color:var(--sub)}
-.dots{display:flex;gap:6px;justify-content:center}
-.dots i{width:9px;height:9px;border-radius:50%;border:2px solid #fff;opacity:.9}
-.dots i.on{background:#fff}
-.stage{text-align:center;margin:14px 0 10px}
-.stage span{background:rgba(255,255,255,.22);border-radius:99px;padding:5px 14px;font-size:14px;font-weight:700}
-.task{text-align:center;padding:18px 18px 22px;color:var(--ink)}
-.task .tt{font-size:24px;line-height:1.38;font-weight:800;letter-spacing:-.025em;margin-top:10px}
-.hows{margin-top:12px;display:flex;flex-direction:column;gap:8px}
-.hw{background:var(--cream);color:var(--ink);border-radius:18px;padding:14px 16px;font-size:17px;font-weight:700;display:flex;gap:12px;align-items:center;line-height:1.4;text-align:left}
-.hw i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--t);color:#fff;font-style:normal;font-size:14px;display:flex;align-items:center;justify-content:center}
-.hw b{flex:none;font-size:14px;color:var(--t);width:40px}
-.mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px 0 6px;min-height:170px;text-align:center}
-.disc{width:150px;height:150px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;color:var(--t);font-weight:800;font-size:56px;letter-spacing:-.03em;line-height:1.25;transition:transform 3s ease-in-out}
-.disc.tx{font-size:20px;letter-spacing:0}
-.big{font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
-.big small{font-size:18px;font-weight:700;margin-left:4px;letter-spacing:0;opacity:.9}
-.hint{font-size:18px;font-weight:700;min-height:28px;margin-top:12px}
-.segs{display:flex;gap:6px;justify-content:center;margin-top:14px}
-.segs i{width:11px;height:11px;border-radius:50%;border:2px solid #fff}
-.segs i.on{background:#fff}
-.whyb{margin:14px auto 0;border:1.5px solid rgba(255,255,255,.8)!important;border-radius:99px;padding:7px 16px!important;font-size:14px;font-weight:700;color:#fff}
-.whyt{font-size:15px;text-align:center;margin:10px 8px 0;line-height:1.55;opacity:.96}
-.map{padding:8px;margin-top:12px}
-.opt{display:block;width:100%;background:var(--cream);color:var(--ink);border-radius:18px;padding:22px;font-size:21px;font-weight:800;text-align:center;box-shadow:0 3px 0 rgba(90,45,25,.2)}
-.opt:active{transform:translateY(2px)}
-.then{background:var(--cream);color:var(--ink);border-radius:22px;text-align:center;padding:18px 18px 22px;margin-top:12px}
-.then .tt{font-size:23px;line-height:1.4;font-weight:800;letter-spacing:-.02em;margin-top:10px;color:var(--td)}
-.chk{display:flex;gap:12px;align-items:center;background:#fff;color:var(--ink);border-radius:18px;padding:15px 16px;cursor:pointer;font-size:17px;font-weight:700;line-height:1.4;margin-bottom:8px}
-.dark .chk{background:var(--cream)}
-.chk .bx{flex:none;width:28px;height:28px;border-radius:50%;background:#E6D8C9;display:flex;align-items:center;justify-content:center}
-.chk.on .bx{background:var(--t)}
-.chk .bx svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:3.2}
-.chk.on .tx{color:var(--mute);font-weight:500}
-.act{border-radius:18px;padding:14px 18px;margin:0 0 8px;color:#fff;text-align:center}
-.act b{display:block;font-size:18px;font-weight:800}.act span{font-size:15px;opacity:.96}
-.tlr{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:17px}
-.tlr:last-child{border:0}.tlr b{flex:0 0 58px;color:var(--t)}
-.fine{font-size:14px;color:var(--mute);margin:0 0 8px;text-align:center}
-.endw{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-bottom:6vh}
-.endw .ck{width:84px;height:84px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;margin-bottom:22px}
-.endw .ck svg{width:40px;height:40px;stroke:var(--t);fill:none;stroke-width:3.2}
-.endw .et{font-size:28px;line-height:1.38;font-weight:800;letter-spacing:-.025em}
-.endw p{font-size:17px;margin:12px 0 0;opacity:.96}
-.hm{padding-bottom:150px}.hmc{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:6vh}.hmc .h{font-size:30px;margin-top:18px}.more{font-size:15px;font-weight:700;color:var(--mute);text-decoration:underline;text-underline-offset:4px;padding:10px;align-self:center}
-.opt.sm{padding:17px 16px;font-size:18px}
-.task{padding:22px 18px 26px}.task .tt{font-size:27px}.hint{font-weight:600}
-.whyl{font-size:15px;color:var(--sub);margin-top:12px;line-height:1.5;font-weight:500}.whyl b{color:var(--t);margin-right:2px}
-.hw.dim{opacity:.45}.hw.cur{background:#fff;box-shadow:0 3px 0 rgba(90,45,25,.2)}.hw.done{opacity:.75}.hw.done i{background:#5F7F5A}
-.hw span small{display:block;font-size:14px;font-weight:500;color:var(--mute)}
-.opt.sm{position:relative}.opt.ok{opacity:.8}.opt.ok i{position:absolute;left:16px;top:50%;margin-top:-13px;width:26px;height:26px;border-radius:50%;background:#5F7F5A;color:#fff;font-style:normal;font-size:14px;display:flex;align-items:center;justify-content:center}
-.brandw{text-align:center;font-size:14px;font-weight:700;opacity:.9;margin:4px 0 14px}.foot{text-align:center;font-size:15px;font-weight:700;opacity:.92;margin-top:22px}
-html,body{background:#A05235}
+#sheet{position:fixed;inset:0;background:linear-gradient(170deg,#C4805F 0%,#B26A4E 45%,#A35A44 100%);overflow-y:auto;overscroll-behavior:contain}
+.pg{max-width:460px;margin:0 auto;padding:22px 24px 124px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.serif{font-family:"Gowun Batang","Nanum Myeongjo",serif}
+.hd{display:flex;align-items:center;justify-content:space-between;height:32px;flex:none;font-size:13.5px;font-weight:500;opacity:.92}
+.hd button{padding:6px 0}
+.hd span{background:rgba(255,255,255,.16);border-radius:99px;padding:5px 13px}
+.card{background:var(--cream);color:var(--ink);border-radius:28px;padding:22px 22px 24px;text-align:center;box-shadow:0 14px 34px rgba(70,28,12,.16)}
+.pill{display:inline-block;background:var(--tl);color:var(--td);font-size:12.5px;font-weight:600;border-radius:99px;padding:4px 13px;letter-spacing:0}
+.tt{font-family:"Gowun Batang","Nanum Myeongjo",serif;font-weight:700;font-size:21px;line-height:1.5;margin-top:10px;letter-spacing:-.02em}
+.whyl{font-size:14px;color:var(--sub);margin-top:8px;line-height:1.6}
+.whyl b{color:var(--t);font-weight:600;margin-right:5px}
+.cta{position:fixed;left:0;right:0;bottom:0;padding:20px 24px calc(20px + env(safe-area-inset-bottom));z-index:30;background:linear-gradient(rgba(163,90,68,0),#A35A44 45%)}
+.cta .in{display:flex;gap:10px;max-width:412px;margin:0 auto}
+.cta button{height:56px;border-radius:28px;font-weight:600;font-size:17px}
+#nx{flex:1;background:var(--cream);color:var(--td);box-shadow:0 10px 24px rgba(70,28,12,.2);transition:transform .12s}
+#nx:active{transform:scale(.98)}#nx.wait{opacity:.55}
+#pv{flex:0 0 88px;border:1.5px solid rgba(255,255,255,.55);color:#fff;font-weight:500;font-size:15px}
 </style>
 </head>
 <body>
-<div id="app"></div>
-<div id="sheet" class="sheet" hidden></div>
+<style>
+.brand{text-align:center;font-size:13px;font-weight:500;opacity:.85;letter-spacing:.08em;margin:6px 0 18px}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;background:var(--cream);color:var(--ink);border-radius:22px;padding:12px 16px;font-size:16.5px;font-weight:500;text-align:left;box-shadow:0 8px 20px rgba(70,28,12,.12);transition:transform .12s}
+.opt:active{transform:scale(.985)}
+.opt .ic{flex:none;width:44px;height:44px;border-radius:50%;background:var(--tl);display:flex;align-items:center;justify-content:center}
+.opt .ic svg{width:30px;height:30px}
+.opt em{margin-left:auto;font-style:normal;color:#C9B5A8;font-size:18px;flex:none}
+.opt.ok em{width:24px;height:24px;border-radius:50%;background:#7E9A77;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center}
+.foot{text-align:center;font-size:15px;margin-top:26px;opacity:.95}
+.arrow{text-align:center;font-size:18px;opacity:.8;margin:10px 0}
+.card.sol{background:#fff}
+.card .ill{width:76px;height:76px;margin:14px auto 0;border-radius:50%;background:var(--tl);display:flex;align-items:center;justify-content:center}
+.card .ill svg{width:54px;height:54px}
+.meta{font-size:14px;color:var(--sub);margin-top:8px}
+.mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px 0 4px;min-height:330px}
+.stage{width:190px;height:190px;display:flex;align-items:center;justify-content:center;flex:none}
+.disc{width:150px;height:150px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(70,28,12,.18);transition:transform 3s ease-in-out}
+.disc svg{width:100px;height:100px}
+.nowl{font-size:13px;font-weight:600;background:rgba(255,255,255,.18);border-radius:99px;padding:4px 13px;margin-top:8px}
+.now{font-size:22px;font-weight:700;line-height:1.45;margin-top:10px;letter-spacing:-.02em;max-width:330px}
+.okl{margin-top:14px;background:rgba(255,248,241,.16);border:1px solid rgba(255,255,255,.35);border-radius:18px;padding:10px 16px;font-size:15px;line-height:1.5;max-width:330px}
+.okl b{display:block;font-size:12.5px;font-weight:600;opacity:.9;margin-bottom:1px}
+.dots{display:flex;gap:7px;justify-content:center;margin-top:14px}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.35)}
+.dots i.on{background:#fff}
+.map{padding:10px;margin-top:14px;border-radius:24px}
+.cap{font-size:16px;text-align:center;margin-top:16px;opacity:.96}
+.cap b{font-weight:600;background:rgba(255,255,255,.18);border-radius:99px;padding:3px 11px;font-size:13px;margin-right:8px}
+.rows{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.rw{display:flex;gap:13px;align-items:center;background:var(--cream);color:var(--ink);border-radius:20px;padding:14px 16px;font-size:16px;font-weight:500;line-height:1.45;text-align:left}
+.rw i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--tl);color:var(--td);font-style:normal;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.rw small{display:block;font-size:13.5px;color:var(--sub)}
+.rw.chk{cursor:pointer}.rw.chk i{color:transparent}.rw.chk.on i{background:#7E9A77;color:#fff}.rw.chk.on span{color:var(--sub)}
+.endw{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-bottom:4vh}
+.endw .et{font-family:"Gowun Batang",serif;font-weight:700;font-size:26px;line-height:1.5;margin-top:26px}
+.endw p{font-size:16px;margin:12px 0 0;opacity:.95;max-width:300px}
+</style>
+<div id="sheet"></div>
+<div class="cta" id="cta"><div class="in"><button id="pv" hidden>이전</button><button id="nx"></button></div></div>
+
 <script>
 var S={solved:{},chk:{}};
 function save(){try{localStorage.setItem('hmyc2',JSON.stringify(S))}catch(e){}}
 function load(){try{return JSON.parse(localStorage.getItem('hmyc2')||'{}')}catch(e){return{}}}
 var $=function(s){return document.querySelector(s)};
-var CKP='<svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg>',CK='<div class="bx">'+CKP+'</div>';
+function ic(inner){return '<svg viewBox="0 0 120 120" fill="none" stroke="#B5674A" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round">'+inner+'</svg>'}
+function bust(up){var y=up?62:72;return '<circle cx="60" cy="38" r="16"/><path d="M26 100 Q26 '+y+' 60 '+y+' Q94 '+y+' 94 100"/>'}
+var AU='<path d="M12 74 v-20 m-7 7 l7 -7 l7 7"/><path d="M108 74 v-20 m-7 7 l7 -7 l7 7"/>',AD='<path d="M12 56 v20 m-7 -7 l7 7 l7 -7"/><path d="M108 56 v20 m-7 -7 l7 7 l7 -7"/>';
+function tx(t,y){return '<text x="60" y="'+y+'" text-anchor="middle" font-size="17" font-weight="700" fill="#B5674A" stroke="none" font-family="Pretendard,sans-serif">'+t+'</text>'}
+var SHOE='<path d="M28 44 h26 q8 16 30 20 q10 3 10 12 v6 h-66 z"/><path d="M20 98 h80"/>',PAPER='<rect x="34" y="18" width="52" height="72" rx="8"/><path d="M46 38 h28 M46 52 h28 M46 66 h18"/>';
+var I={
+ breath:ic('<circle cx="46" cy="40" r="16"/><path d="M14 100 Q14 72 46 72 Q78 72 78 100"/><path d="M74 36 q7 -6 14 0 t14 0"/><path d="M76 50 q7 -6 14 0 t14 0"/>'),
+ up:ic(bust(1)+AU),hold3:ic(bust(1)+tx('3초',114)),down:ic(bust(0)+AD),
+ toes:ic(SHOE+'<path d="M52 12 v18 m-7 -7 l7 7 l7 -7"/>'),hold5:ic(SHOE+tx('5초',30)),relax:ic(SHOE+'<path d="M80 20 l8 8 l14 -16"/>'),
+ eye:ic('<path d="M14 60 Q60 22 106 60 Q60 98 14 60 z"/><circle cx="60" cy="60" r="13"/>'),
+ steps:ic('<ellipse cx="42" cy="94" rx="9" ry="13"/><ellipse cx="74" cy="72" rx="9" ry="13"/><ellipse cx="46" cy="48" rx="9" ry="13"/><ellipse cx="76" cy="24" rx="9" ry="13"/>'),
+ bow:ic('<circle cx="52" cy="46" r="16"/><path d="M22 104 Q22 78 52 78 Q84 78 84 104"/><path d="M70 18 q22 4 26 28 m-9 -6 l9 7 l6 -10"/>'),
+ arm:ic('<circle cx="40" cy="40" r="14"/><circle cx="80" cy="40" r="14"/><path d="M12 98 Q12 68 40 68 Q60 68 60 84 Q60 68 80 68 Q108 68 108 98"/>'),
+ smile:ic('<circle cx="60" cy="60" r="38"/><path d="M46 52 v2 M74 52 v2"/><path d="M42 68 Q60 86 78 68"/>'),
+ stop:ic('<circle cx="60" cy="60" r="38"/><path d="M50 44 v32 M70 44 v32"/>'),
+ mic:ic('<rect x="46" y="16" width="28" height="50" rx="14"/><path d="M32 56 q0 28 28 28 q28 0 28 -28"/><path d="M60 84 v18 M44 102 h32"/>'),
+ paper:ic(PAPER),slash:ic(PAPER+'<path d="M80 32 l-6 14 M70 60 l-6 14" stroke-width="5"/>'),
+ voice:ic('<rect x="16" y="22" width="48" height="68" rx="8"/><path d="M27 42 h26 M27 56 h26 M27 70 h16"/><path d="M78 44 q8 12 0 24"/><path d="M90 36 q14 20 0 40"/>'),
+ list:ic('<rect x="28" y="16" width="64" height="88" rx="10"/><path d="M40 40 l5 5 l9 -10 M62 40 h18 M40 64 l5 5 l9 -10 M62 64 h18 M40 86 h40"/>'),
+ check:ic('<circle cx="60" cy="60" r="38"/><path d="M42 60 l12 12 l24 -26"/>')
+};
 function MAP(){return '<svg viewBox="0 0 300 244" style="width:100%;display:block"><rect x="4" y="4" width="292" height="236" rx="18" fill="#fff"/>'+
- '<g id="z-stage"><rect x="86" y="16" width="128" height="40" rx="12" fill="#F3DDD2"/><text x="150" y="41" text-anchor="middle" font-size="14" font-weight="700" fill="#8E4A34">단상</text></g>'+
- '<rect x="16" y="20" width="56" height="32" rx="9" fill="#1F1915"/><text x="44" y="41" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">서원</text>'+
- '<g id="z-parents"><rect x="38" y="72" width="84" height="26" rx="8" fill="#EEE7DC"/><rect x="178" y="72" width="84" height="26" rx="8" fill="#EEE7DC"/><text x="80" y="89" text-anchor="middle" font-size="12" font-weight="700" fill="#4E433B">혼주석</text><text x="220" y="89" text-anchor="middle" font-size="12" font-weight="700" fill="#4E433B">혼주석</text></g>'+
- '<g id="z-guests"><rect x="38" y="106" width="84" height="76" rx="8" fill="#F7F3EC"/><rect x="178" y="106" width="84" height="76" rx="8" fill="#F7F3EC"/><text x="80" y="149" text-anchor="middle" font-size="13" fill="#8A7C71">하객석</text><text x="220" y="149" text-anchor="middle" font-size="13" fill="#8A7C71">하객석</text></g>'+
+ '<g id="z-stage"><rect x="86" y="16" width="128" height="40" rx="12" fill="#F5E4DA"/><text x="150" y="41" text-anchor="middle" font-size="14" font-weight="600" fill="#8A4A35">단상</text></g>'+
+ '<rect x="16" y="20" width="56" height="32" rx="16" fill="#3A2B24"/><text x="44" y="41" text-anchor="middle" font-size="13" font-weight="600" fill="#fff">서원</text>'+
+ '<g id="z-parents"><rect x="38" y="72" width="84" height="26" rx="8" fill="#F0E6DA"/><rect x="178" y="72" width="84" height="26" rx="8" fill="#F0E6DA"/><text x="80" y="89" text-anchor="middle" font-size="12" font-weight="600" fill="#7B685D">혼주석</text><text x="220" y="89" text-anchor="middle" font-size="12" font-weight="600" fill="#7B685D">혼주석</text></g>'+
+ '<g id="z-guests"><rect x="38" y="106" width="84" height="76" rx="8" fill="#F8F2EA"/><rect x="178" y="106" width="84" height="76" rx="8" fill="#F8F2EA"/><text x="80" y="149" text-anchor="middle" font-size="13" fill="#9A8A7E">하객석</text><text x="220" y="149" text-anchor="middle" font-size="13" fill="#9A8A7E">하객석</text></g>'+
  '<g id="z-road"><rect x="134" y="58" width="32" height="142" rx="8" fill="#fff" stroke="#E9C9B8" stroke-width="2" stroke-dasharray="5 4"/></g>'+
- '<g id="z-door"><rect x="116" y="202" width="68" height="26" rx="8" fill="#B5654A"/><text x="150" y="220" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">입장문</text></g>'+
- '<g id="z-wait"><rect x="14" y="196" width="86" height="36" rx="10" fill="#fff" stroke="#E9C9B8" stroke-width="2" stroke-dasharray="4 3"/><text x="57" y="219" text-anchor="middle" font-size="12" font-weight="700" fill="#8E4A34">신부대기실</text></g>'+
- '<g id="me" style="transition:transform .7s ease"><circle r="16" fill="#B5654A" opacity=".22"/><circle r="8.5" fill="#B5654A" stroke="#fff" stroke-width="3"/></g></svg>'}
+ '<g id="z-door"><rect x="116" y="202" width="68" height="26" rx="13" fill="#B5674A"/><text x="150" y="220" text-anchor="middle" font-size="12" font-weight="600" fill="#fff">입장문</text></g>'+
+ '<g id="z-wait"><rect x="14" y="196" width="86" height="36" rx="12" fill="#fff" stroke="#E9C9B8" stroke-width="2" stroke-dasharray="4 3"/><text x="57" y="219" text-anchor="middle" font-size="12" font-weight="600" fill="#8A4A35">신부대기실</text></g>'+
+ '<g id="me" style="transition:transform .7s ease"><circle r="16" fill="#B5674A" opacity=".22"/><circle r="8.5" fill="#B5674A" stroke="#fff" stroke-width="3"/></g></svg>'}
 
-/* 걱정 → 원인 → 해결 연습 */
+/* 걱정 → 원인 → 해결. how = [할 일, 그림, 잘하고 있는지 확인하는 기준] */
 var W=[
-{id:'shake',q:'너무 떨릴 것 같아요',tag:'떨림',c:'긴장하면 숨이 짧아지고\n어깨가 굳어요',cx:'그래서 숨과 어깨부터 풀어요. 동작 3개, 2분이면 돼요.',end:'떨리면\n후 · 으쓱 · 꾹',endx:'입장 3분 전, 문 앞에서 이 순서로 해요.',steps:[
- {k:'breath',t:'숨을 길게\n3번 내쉬어요',why:'몸을 가라앉히는 건 내쉬는 숨이에요.'},
- {k:'do',t:'어깨를 으쓱,\n그리고 툭',why:'어깨가 굳으면 숨도, 목소리도 같이 굳어요.',how:['숨을 마시며 어깨를 귀까지 올려요','그대로 3초 버텨요','"후—" 하며 툭 떨어뜨려요']},
- {k:'do',t:'발가락으로\n바닥을 꾹',why:'붕 뜬 느낌이 발로 내려와요. 하객은 아무도 몰라요.',how:['신발 속 발가락으로 바닥을 꽉 잡아요','5초 버텨요','힘을 풀고 발바닥을 느껴요']}]},
-{id:'order',q:'순서를 모르겠어요',tag:'순서',c:'처음 가는 길이라\n그래요',cx:'그래서 그날을 미리 한 번 걸어봐요. 장면 6개, 넘기기만 하면 돼요.',end:'순서는 서원이\n불러드려요',endx:'두 분은 외우지 않아도 돼요.',steps:[
- {k:'scene',n:'홀 도착',z:['wait'],p:[57,214],d:'둘이서 5분,\n같이 있어요',m:'서원은 50분 전에 도착해 있어요.'},
- {k:'scene',n:'문 앞 10분',z:['door'],p:[150,215],d:'물 한 모금,\n숨 한 번',m:'시작 신호는 서원이 드려요.'},
- {k:'scene',n:'1막 · 들어가요',z:['road'],p:[150,130],d:'멀리 보고\n걷기만 해요',m:'개식사, 화촉, 입장. 서원이 불러드려요.'},
- {k:'scene',n:'2막 · 약속해요',z:['stage'],p:[150,60],d:'반지를 나누고\n서약을 읽어요',m:'막히면 서원이 다음 구절을 불러드려요.'},
- {k:'scene',n:'3막 · 감사해요',z:['parents','stage'],p:[112,84],d:'축하를 듣고\n인사해요',m:'부모님 곁은 서원이 챙겨요.'},
- {k:'scene',n:'4막 · 나가요',z:['road','door'],p:[150,170],d:'팔짱 끼고\n웃으며 나와요',m:'기념 촬영까지 서원이 안내해요.'},
+{id:'shake',q:'너무 떨릴 것 같아요',tag:'떨림',ic:'breath',c:'긴장하면 숨이 짧아지고\n어깨가 굳어요',s:'숨과 어깨부터\n풀어요',meta:'동작 3개 · 약 2분',end:'떨리면\n후 · 으쓱 · 꾹',endx:'입장 3분 전, 문 앞에서 이 순서로 해요.',steps:[
+ {k:'breath',t:'숨을 길게 3번 내쉬어요',why:'몸을 가라앉히는 건 내쉬는 숨이에요.',ok:'내쉬는 숨이 마시는 숨보다 길어요'},
+ {k:'do',t:'어깨를 으쓱, 그리고 툭',why:'어깨가 굳으면 숨도, 목소리도 같이 굳어요.',how:[['숨을 마시며\n어깨를 귀까지 올려요','up','어깨가 귀에 닿을 듯해요'],['그대로\n3초 버텨요','hold3','속으로 "하나, 둘, 셋"을 셌어요'],['"후—" 하며\n툭 떨어뜨려요','down','어깨가 내려가고 목이 길어진 느낌이에요']]},
+ {k:'do',t:'발가락으로 바닥을 꾹',why:'붕 뜬 느낌이 발로 내려와요. 하객은 아무도 몰라요.',how:[['발가락으로\n바닥을 꽉 잡아요','toes','종아리에 힘이 들어간 게 느껴져요'],['그대로\n5초 버텨요','hold5','속으로 다섯까지 셌어요'],['힘을 풀고\n발바닥을 느껴요','relax','발바닥 전체가 바닥에 닿아 있어요']]}]},
+{id:'order',q:'순서를 모르겠어요',tag:'순서',ic:'paper',c:'처음 가는 길이라\n낯설어서 그래요',s:'그날을 미리\n한 번 걸어봐요',meta:'장면 6개 · 넘기기만 하면 돼요',end:'순서는 서원이\n불러드려요',endx:'두 분은 외우지 않아도 돼요.',steps:[
+ {k:'scene',n:'홀 도착',z:['wait'],p:[57,214],d:'둘이서 5분, 같이 있어요',m:'50분 전에 도착해 있어요.'},
+ {k:'scene',n:'문 앞 10분',z:['door'],p:[150,215],d:'물 한 모금, 숨 한 번',m:'시작 신호를 드려요.'},
+ {k:'scene',n:'1막 · 들어가요',z:['road'],p:[150,130],d:'멀리 보고 걷기만 해요',m:'개식사, 화촉, 입장을 불러드려요.'},
+ {k:'scene',n:'2막 · 약속해요',z:['stage'],p:[150,60],d:'반지를 나누고 서약을 읽어요',m:'막히면 다음 구절을 불러드려요.'},
+ {k:'scene',n:'3막 · 감사해요',z:['parents','stage'],p:[112,84],d:'축하를 듣고 인사해요',m:'부모님 곁을 챙겨요.'},
+ {k:'scene',n:'4막 · 나가요',z:['road','door'],p:[150,170],d:'팔짱 끼고 웃으며 나와요',m:'기념 촬영까지 안내해요.'},
  {k:'acts'}]},
-{id:'walk',q:'어떻게 걸어야 할지 모르겠어요',tag:'걷기',c:'한 번도 걸어본 적\n없는 길이라 그래요',cx:'그래서 방 안에서 미리 걸어봐요. 열 걸음씩 두 번이에요.',end:'멀리 보고,\n천천히',endx:'이 두 가지만 기억하면 돼요.',steps:[
- {k:'do',t:'입장: 방 안에서\n열 걸음 걸어요',why:'한 번 걸어본 길은 발이 먼저 알아요.',how:['방 끝에 서서, 반대쪽 벽 위를 봐요','평소보다 천천히 열 걸음 걸어요','도착해서 인사해요 (신랑 3번 중 마지막, 신부는 목례 1번)']},
- {k:'do',t:'행진: 팔짱 끼고\n열 걸음 걸어요',why:'행진은 가장 즐거운 장면이에요. 웃기만 하면 돼요.',how:['팔짱을 껴요 (혼자면 팔을 살짝 구부려요)','양옆에 하객이 있다고 생각하고 웃어요','웃으며 천천히 열 걸음 걸어요']}]},
-{id:'mistake',q:'실수할까 봐 걱정돼요',tag:'실수',c:'내 실수는 내 눈에만\n크게 보여요',cx:'하객은 축하하러 온 사람들이에요. 그래서 실수했을 때 할 일 하나만 정해둬요.',end:'멈추고, 웃고,\n서원을 봐요',endx:'나머지는 서원이 이어가요. 그 순간이 두 분만의 장면이 돼요.',steps:[
- {k:'do',t:'삐끗하면\n이 3가지만 해요',why:'급하게 수습하려 할수록 더 꼬여요.',how:['멈춰요','옆 사람을 보고 웃어요','서원을 봐요. 서원이 이어가요']},
- {k:'do',t:'지금 일부러\n한 번 틀려봐요',why:'미리 한 번 해보면, 그 순간에 고민하지 않아요.',how:['일어서서 두 걸음 걷다가 멈춰요','소리 내어 웃어요','앞을 보며 말해요. "서원 씨!"']}]},
-{id:'vow',q:'서약하다 울 것 같아요',tag:'서약',c:'참으려 할수록\n더 나와요',cx:'울어도, 막혀도 괜찮아요. 그래서 그때 할 일을 미리 정해둬요.',end:'울어도 괜찮아요.\n서원이 기다려요',endx:'막히면 다음 구절을 작게 불러드려요.',steps:[
- {k:'do',t:'서약문을 소리 내어\n한 번 읽어요',why:'한 번 소리 내어 본 문장은 낯설지 않아요.',how:['서약문을 손에 들어요','숨 쉴 자리에 "/" 표시를 해요','소리 내어 천천히 읽어요']},
- {k:'do',t:'눈물이 나면\n이렇게 해요',why:'참으려 할수록 더 나와요. 하객은 기다려 줘요.',how:['읽기를 멈춰요','커피 식히듯 "후—" 한 번 내쉬어요','멈춘 곳부터 다시 읽어요']},
- {k:'do',t:'글이 막히면\n이렇게 해요',why:'긴장하면 외운 게 안 떠올라요. 그래서 종이가 있어요.',how:['종이를 봐요','그래도 막히면 서원을 봐요','서원이 불러주는 구절을 따라 읽어요']}]},
-{id:'forget',q:'뭔가 빠뜨릴 것 같아요',tag:'준비',c:'할 일이 머릿속에만\n있어서예요',cx:'그래서 여기 다 적어뒀어요. 누르면서 체크만 하면 돼요.',end:'못 채운 건\n서원과 같이 채워요',endx:'사전 미팅에서 하나씩 같이 확인해요.',steps:[
- {k:'check',t:'식 전에\n끝낼 일',why:'하나씩 누르면 체크돼요.',key:'must',items:['서원이 문자로 보낸 준비 리스트 적어 보내기','입장곡 · 행진곡 · 축가 반주 정해서 홀에 전달하기','서약서 고르기, 성혼선언문 읽을 사람 정하기','축사 · 축가 하는 분 이름과 관계를 서원에게 알려주기','가방 들어줄 사람, 축의대 맡을 사람 정하기','신발 길들이기 (집에서 30분씩)','혼주 가이드를 부모님께 드리기']},
- {k:'check',t:'신부 대기실\n파우치',why:'당일엔 먹고 마실 틈이 거의 없어요.',key:'pouch',items:['간식 (초콜릿, 견과류, 젤리)','빨대, 작은 생수','손수건 2장 (하나는 신랑 주머니에)','밴드, 옷핀, 양면테이프','립 제품, 기름종이','낮은 여분 신발']}]}
+{id:'walk',q:'어떻게 걸어야 할지 모르겠어요',tag:'걷기',ic:'steps',c:'한 번도 걸어본 적 없는\n길이라 그래요',s:'방 안에서\n미리 걸어봐요',meta:'열 걸음씩 2번 · 약 3분',end:'멀리 보고,\n천천히',endx:'이 두 가지만 기억하면 돼요.',steps:[
+ {k:'do',t:'입장: 방 안에서 열 걸음',why:'한 번 걸어본 길은 발이 먼저 알아요.',how:[['방 끝에 서서\n반대쪽 벽 위쪽을 봐요','eye','바닥이 눈에 안 들어와요'],['천천히\n열 걸음 걸어요','steps','한 걸음에 "하나, 둘"을 셀 수 있어요'],['멈춰서\n인사해요','bow','숙였다 올라와서 다시 앞을 보고 있어요']]},
+ {k:'do',t:'행진: 팔짱 끼고 열 걸음',why:'행진은 가장 즐거운 장면이에요. 웃기만 하면 돼요.',how:[['팔짱을 껴요\n혼자면 팔을 구부려요','arm','두 사람 어깨가 닿아 있어요'],['양옆을 번갈아 보며\n웃어요','smile','윗니가 보여요'],['웃으며 천천히\n열 걸음 걸어요','steps','옆 사람과 발이 같이 나가요']]}]},
+{id:'mistake',q:'실수할까 봐 걱정돼요',tag:'실수',ic:'smile',c:'내 실수는 내 눈에만\n크게 보여요',s:'실수했을 때 할 일\n하나만 정해둬요',meta:'동작 3개 · 약 1분',end:'멈추고, 웃고,\n서원을 봐요',endx:'나머지는 서원이 이어가요. 그 순간이 두 분만의 장면이 돼요.',steps:[
+ {k:'do',t:'지금 일부러 한 번 틀려봐요',why:'급하게 수습하려 할수록 더 꼬여요. 미리 해보면 그 순간에 고민하지 않아요.',how:[['일어서서 두 걸음 걷다가\n멈춰요','stop','두 발이 바닥에 붙어 있어요'],['옆 사람을 보고\n웃어요','smile','윗니가 보여요'],['서원 쪽을 본다고 생각하고\n고개를 돌려요','mic','고개가 돌아가 있고, 아무 말도 안 했어요']]}]},
+{id:'vow',q:'서약하다 울 것 같아요',tag:'서약',ic:'voice',c:'참으려 할수록\n눈물은 더 나와요',s:'울 때, 막힐 때 할 일을\n미리 정해둬요',meta:'연습 3개 · 약 3분',end:'울어도 괜찮아요.\n서원이 기다려요',endx:'막히면 다음 구절을 작게 불러드려요.',steps:[
+ {k:'do',t:'서약문을 소리 내어 한 번',why:'한 번 소리 내어 본 문장은 낯설지 않아요.',how:[['서약문을 두 손으로\n가슴 높이에 들어요','paper','고개를 숙이지 않아도 글자가 보여요'],['숨 쉴 자리에\n"/" 표시를 해요','slash','한 문장에 "/"가 한두 개 있어요'],['소리 내어\n천천히 읽어요','voice','"/"마다 숨을 쉬었어요']]},
+ {k:'do',t:'눈물이 나면 이렇게',why:'참으려 할수록 더 나와요. 하객은 기다려 줘요.',how:[['읽기를\n멈춰요','stop','입을 다물고 있어요'],['커피 식히듯\n"후—" 한 번','breath','숨을 끝까지 다 내쉬었어요'],['멈춘 줄부터\n다시 읽어요','voice','처음이 아니라 멈춘 줄에서 시작했어요']]},
+ {k:'do',t:'글이 막히면 이렇게',why:'긴장하면 외운 게 안 떠올라요. 그래서 종이가 있어요.',how:[['종이를 보고\n손가락으로 줄을 짚어요','paper','손가락이 읽던 줄 위에 있어요'],['그래도 막히면\n고개를 들어 서원을 봐요','mic','고개를 들었어요'],['서원이 불러주는 구절을\n따라 읽어요','voice','들은 말을 그대로 한 번 말했어요']]}]},
+{id:'forget',q:'뭔가 빠뜨릴 것 같아요',tag:'준비',ic:'list',c:'할 일이 머릿속에만\n있어서 그래요',s:'적어둔 걸\n체크만 해요',meta:'목록 2개 · 누르면 체크돼요',end:'못 채운 건\n서원과 같이 채워요',endx:'사전 미팅에서 하나씩 같이 확인해요.',steps:[
+ {k:'check',t:'식 전에 끝낼 일',why:'한 줄씩 누르면 체크돼요.',key:'must',items:['서원이 문자로 보낸 준비 리스트 적어 보내기','입장곡 · 행진곡 · 축가 반주 정해서 홀에 전달하기','서약서 고르기, 성혼선언문 읽을 사람 정하기','축사 · 축가 하는 분 이름과 관계를 서원에게 알려주기','가방 들어줄 사람, 축의대 맡을 사람 정하기','신발 길들이기 (집에서 30분씩)','혼주 가이드를 부모님께 드리기']},
+ {k:'check',t:'신부 대기실 파우치',why:'당일엔 먹고 마실 틈이 거의 없어요.',key:'pouch',items:['간식 (초콜릿, 견과류, 젤리)','빨대, 작은 생수','손수건 2장 (하나는 신랑 주머니에)','밴드, 옷핀, 양면테이프','립 제품, 기름종이','낮은 여분 신발']}]}
 ];
 </script>
 <script>
 function br(s){return s.replace(/\n/g,'<br>')}
-function setCTA(label,fn,o){o=o||{};var c=$('#cta'),nx=$('#nx'),pv=$('#pv');c.hidden=!label;c.className='cta dark';nx.textContent=label||'';nx.className=o.wait?'wait':'';nx.onclick=fn||null;pv.hidden=!o.prev;pv.onclick=o.prev||null}
+function setCTA(label,fn,o){o=o||{};var c=$('#cta'),nx=$('#nx'),pv=$('#pv');c.hidden=!label;nx.textContent=label||'';nx.className=o.wait?'wait':'';nx.onclick=fn||null;pv.hidden=!o.prev;pv.onclick=o.prev||null}
 var sh=$('#sheet'),P=null,T=[];
 function clearT(){T.forEach(function(x){clearInterval(x);clearTimeout(x)});T=[]}
-function task(pill,t,why){return '<div class="card task"><span class="pill">'+pill+'</span><div class="tt">'+br(t)+'</div>'+(why?'<div class="whyl"><b>왜?</b> '+why+'</div>':'')+'</div>'}
-function frame(right,body){sh.hidden=false;sh.className='sheet dark';sh.scrollTop=0;sh.innerHTML='<div class="pg"><div class="hd"><button id="xx">처음으로</button><span>'+right+'</span></div><div style="height:16px"></div>'+body+'</div>';$('#xx').onclick=home}
+function card(pill,t,why){return '<div class="card"><span class="pill">'+pill+'</span><div class="tt">'+br(t)+'</div>'+(why?'<div class="whyl"><b>왜</b>'+why+'</div>':'')+'</div>'}
+function okl(t){return '<div class="okl" id="ok"><b>✓ 이러면 잘하고 있는 거예요</b><span id="okt">'+t+'</span></div>'}
+function frame(right,body){sh.scrollTop=0;sh.innerHTML='<div class="pg"><div class="hd"><button id="xx">‹ 처음으로</button><span>'+right+'</span></div><div style="height:14px"></div>'+body+'</div>';$('#xx').onclick=home}
 
-/* 1. 문제 고르기 */
-function home(){clearT();P=null;sh.hidden=false;sh.className='sheet dark';sh.scrollTop=0;
- sh.innerHTML='<div class="pg" style="padding-bottom:40px"><div class="brandw">현모양처 · 서원</div>'+task('하나만 골라주세요','지금 가장\n걱정되는 건 뭐예요?')+'<div class="hows">'+W.map(function(w,i){return '<button class="opt sm'+(S.solved[w.id]?' ok':'')+'" data-i="'+i+'">'+(S.solved[w.id]?'<i>✓</i>':'')+w.q+'</button>'}).join('')+'</div><div class="foot">결혼식, 무조건 잘 끝나요.</div></div>';
+function home(){clearT();P=null;sh.scrollTop=0;
+ sh.innerHTML='<div class="pg" style="padding-bottom:44px"><div class="brand">현모양처 · 서원</div>'+card('하나만 골라주세요','지금 가장 걱정되는 건\n무엇인가요?')+'<div class="opts">'+W.map(function(w,i){var ok=S.solved[w.id];return '<button class="opt'+(ok?' ok':'')+'" data-i="'+i+'"><span class="ic">'+I[w.ic]+'</span>'+w.q+'<em>'+(ok?'✓':'›')+'</em></button>'}).join('')+'</div><div class="foot serif">결혼식, 무조건 잘 끝나요.</div></div>';
  setCTA('',null);
  Array.prototype.forEach.call(sh.querySelectorAll('.opt'),function(o){o.onclick=function(){cause(+o.dataset.i)}})}
-/* 2. 원인 */
-function cause(i){var w=W[i];P={w:i,i:-1};frame(w.tag,task('왜 그럴까요?',w.c)+'<div class="mid"><div class="hint">'+w.cx+'</div></div>');setCTA('해결하러 가기',function(){go(0)})}
-/* 3. 해결 연습 */
+function cause(i){var w=W[i];P={w:i,i:-1};
+ frame(w.tag,'<div class="card"><span class="pill">왜 그럴까요?</span><div class="ill">'+I[w.ic]+'</div><div class="tt" style="font-size:18px;font-weight:400">'+br(w.c)+'</div></div><div class="arrow">↓</div><div class="card sol"><span class="pill" style="background:var(--t);color:#fff">그래서 이렇게 해요</span><div class="tt">'+br(w.s)+'</div><div class="meta">'+w.meta+'</div></div>');
+ setCTA('시작하기',function(){go(0)})}
 function go(i){clearT();var w=W[P.w];if(i>=w.steps.length)return fin();if(i<0)return cause(P.w);P.i=i;step()}
-function fin(){var w=W[P.w];S.solved[w.id]=true;save();P.i=w.steps.length;frame(w.tag,'<div class="endw"><div class="ck">'+CKP+'</div><div class="et">'+br(w.end)+'</div><p>'+w.endx+'</p></div>');setCTA('다른 걱정 보기',home)}
+function fin(){var w=W[P.w];S.solved[w.id]=true;save();P.i=w.steps.length;frame(w.tag,'<div class="endw"><div class="disc">'+I.check+'</div><div class="et">'+br(w.end)+'</div><p>'+w.endx+'</p></div>');setCTA('다른 걱정 보기',home)}
 function step(){var w=W[P.w],s=w.steps[P.i],n=w.steps.length,b='',btn='다음',fn=function(){go(P.i+1)},O={prev:function(){go(P.i-1)}};
- if(s.k==='do'){b=task('지금 할 일',s.t,s.why)+'<div class="hows" id="hw">'+s.how.map(function(x,i){return '<div class="hw'+(i?' dim':' cur')+'"><i>'+(i+1)+'</i><span>'+x+'</span></div>'}).join('')+'</div>';btn='1번 했어요';
-  var c=0;fn=function(){var r=$('#hw').children;r[c].className='hw done';r[c].firstChild.textContent='✓';c++;if(c<r.length){r[c].className='hw cur';setCTA((c+1)+'번 했어요',fn,O)}else go(P.i+1)}}
- else if(s.k==='breath'){b=task('지금 할 일',s.t,s.why)+'<div class="mid"><div class="disc tx" id="ci">준비</div><div class="segs" id="sg"><i></i><i></i><i></i></div><div class="hint" id="lb">버튼을 누르고, 화면을 따라 숨 쉬어요</div></div>';btn='시작';
-  var run=false;fn=function(){if(run)return;run=true;var c=0,ci=$('#ci'),done=function(){clearT();if($('#ci')){ci.style.transform='scale(1)';ci.textContent='좋아요';$('#lb').textContent='3번 했어요'}setCTA('다음',function(){go(P.i+1)},O)};
+ if(s.k==='do'){var m=s.how.length;
+  b=card('지금 할 일',s.t,s.why)+'<div class="mid"><div class="stage"><div class="disc" id="dc">'+I[s.how[0][1]]+'</div></div><div class="nowl" id="nl">동작 1 / '+m+'</div><div class="now" id="nw">'+br(s.how[0][0])+'</div>'+okl(s.how[0][2])+'<div class="dots" id="dt">'+s.how.map(function(_,i){return '<i class="'+(i?'':'on')+'"></i>'}).join('')+'</div></div>';btn='했어요';
+  var c=0;fn=function(){c++;if(c<m){$('#dc').innerHTML=I[s.how[c][1]];$('#nw').innerHTML=br(s.how[c][0]);$('#okt').textContent=s.how[c][2];$('#nl').textContent='동작 '+(c+1)+' / '+m;$('#dt').children[c].className='on'}else go(P.i+1)}}
+ else if(s.k==='breath'){b=card('지금 할 일',s.t,s.why)+'<div class="mid"><div class="stage"><div class="disc" id="dc" style="transform:scale(.82)">'+I.breath+'</div></div><div class="nowl" id="nl">0 / 3번</div><div class="now" id="nw">시작을 누르고<br>원을 따라 숨 쉬어요</div>'+okl(s.ok)+'</div>';btn='시작';
+  var run=false;fn=function(){if(run)return;run=true;var c=0,dc=$('#dc'),done=function(){clearT();if($('#dc')){dc.style.transitionDuration='1s';dc.style.transform='scale(.9)';dc.innerHTML=I.check;$('#nw').innerHTML='좋아요<br>3번 했어요';$('#nl').textContent='3 / 3번'}setCTA('다음',function(){go(P.i+1)},O)};
    if(window.__fast)return done();setCTA('숨 쉬는 중',null,{prev:O.prev,wait:true});
-   var cyc=function(){if(!$('#ci'))return;if(c>=3)return done();ci.style.transitionDuration='3s';ci.style.transform='scale(1.25)';ci.textContent='마셔요';$('#lb').textContent='코로 마셔요';
-    T.push(setTimeout(function(){if(!$('#ci'))return;ci.style.transitionDuration='6s';ci.style.transform='scale(.9)';ci.textContent='후——';$('#lb').textContent='커피 식히듯 길게 내쉬어요';T.push(setTimeout(function(){if(!$('#sg'))return;$('#sg').children[c].className='on';c++;cyc()},6000))},3000))};cyc()}}
- else if(s.k==='scene'){b=task('장면 '+(P.i+1)+' / 6 · '+s.n,s.d)+'<div class="card map">'+MAP()+'</div><div class="mid" style="min-height:60px;padding:14px 0 0"><div class="hint" style="margin:0">'+s.m+'</div></div>';btn='다음 장면'}
- else if(s.k==='acts'){var A=[['#fff','1막 · 들어가요','개식사 · 화촉 · 입장'],['#fff','2막 · 약속해요','예물 교환 · 서약 · 성혼선언'],['#fff','3막 · 감사해요','축사 · 축가 · 부모님 · 하객 인사'],['#fff','4막 · 나가요','덕담 · 행진 · 폐식 · 촬영']];
-  b=task('한눈에 보기','본식은 네 장면,\n20~30분이에요')+'<div class="hows">'+A.map(function(a,i){return '<div class="hw"><i>'+(i+1)+'</i><span>'+a[1]+'<small>'+a[2]+'</small></span></div>'}).join('')+'</div>'}
- else if(s.k==='check'){b=task('지금 할 일',s.t,s.why)+'<div class="hows">'+s.items.map(function(x,i){var k=s.key+i;return '<div class="chk '+(S.chk[k]?'on':'')+'" data-k="'+k+'" style="margin:0">'+CK+'<div class="tx">'+x+'</div></div>'}).join('')+'</div>';btn='체크했어요'}
+   var cyc=function(){if(!$('#dc'))return;if(c>=3)return done();dc.style.transitionDuration='3s';dc.style.transform='scale(1.2)';$('#nw').innerHTML='코로<br>마셔요';
+    T.push(setTimeout(function(){if(!$('#dc'))return;dc.style.transitionDuration='6s';dc.style.transform='scale(.82)';$('#nw').innerHTML='커피 식히듯<br>길게 내쉬어요';T.push(setTimeout(function(){if(!$('#nl'))return;c++;$('#nl').textContent=c+' / 3번';cyc()},6000))},3000))};cyc()}}
+ else if(s.k==='scene'){b=card('장면 '+(P.i+1)+' / 6 · '+s.n,s.d)+'<div class="card map">'+MAP()+'</div><div class="cap"><b>서원</b>'+s.m+'</div>';btn='다음 장면'}
+ else if(s.k==='acts'){var A=[['1막 · 들어가요','개식사 · 화촉 · 입장'],['2막 · 약속해요','예물 교환 · 서약 · 성혼선언'],['3막 · 감사해요','축사 · 축가 · 부모님 · 하객 인사'],['4막 · 나가요','덕담 · 행진 · 폐식 · 촬영']];
+  b=card('한눈에 보기','본식은 네 장면, 20~30분')+'<div class="rows">'+A.map(function(a,i){return '<div class="rw"><i>'+(i+1)+'</i><span>'+a[0]+'<small>'+a[1]+'</small></span></div>'}).join('')+'</div>'}
+ else if(s.k==='check'){b=card('지금 할 일',s.t,s.why)+'<div class="rows">'+s.items.map(function(x,i){var k=s.key+i;return '<div class="rw chk '+(S.chk[k]?'on':'')+'" data-k="'+k+'"><i>✓</i><span>'+x+'</span></div>'}).join('')+'</div>';btn='체크했어요'}
  frame(w.tag+' · '+(P.i+1)+' / '+n,b);
  if(s.k==='scene'){['stage','parents','guests','road','door','wait'].forEach(function(z){document.getElementById('z-'+z).style.opacity=s.z.indexOf(z)>-1?1:.35});$('#me').style.transform='translate('+s.p[0]+'px,'+s.p[1]+'px)'}
  if(s.k==='check')Array.prototype.forEach.call(sh.querySelectorAll('.chk'),function(e){e.onclick=function(){var k=e.dataset.k;S.chk[k]=!S.chk[k];save();e.classList.toggle('on')}});
  setCTA(btn,fn,O)}
 function start(d){var a=load(),k;for(k in a)if(k in S)S[k]=a[k];if(d)for(k in d)if(k in S)S[k]=d[k];home()}
-</script>
-<div class="cta dark" id="cta"><div class="in"><button id="pv" hidden>← 이전</button><button id="nx"></button></div></div>
-<script>
 try{var H=window.claude&&window.claude.hot;if(H&&H.snapshot)H.snapshot(function(){return S});if(H&&H.ready)H.ready(start);else start(null)}catch(e){start(null)}
 </script>
 </body>

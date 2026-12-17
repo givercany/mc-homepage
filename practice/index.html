@@ -57,7 +57,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .now{font-size:22px;font-weight:700;line-height:1.45;margin-top:10px;letter-spacing:-.02em;max-width:330px}
 .okl{margin-top:14px;background:rgba(255,248,241,.16);border:1px solid rgba(255,255,255,.35);border-radius:18px;padding:10px 16px;font-size:15px;line-height:1.5;max-width:330px}
 .okl b{display:block;font-size:12.5px;font-weight:600;opacity:.9;margin-bottom:1px}
-.road{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px;margin-bottom:10px}.road span{font-size:13px;padding:4px 11px;border-radius:99px;background:rgba(255,255,255,.14);opacity:.8}.road span.on{background:#fff;color:var(--td);opacity:1;font-weight:600}.road span.done{opacity:.5}.road em{font-style:normal;opacity:.5;font-size:13px}
+.pbar{display:flex;gap:5px;margin:12px 0 2px}.pbar i{flex:1;height:5px;border-radius:9px;background:rgba(255,255,255,.28)}.pbar i.on{background:#fff}
+.pips{display:flex;gap:8px;justify-content:center;margin-top:10px}.pips i{width:26px;height:8px;border-radius:9px;background:rgba(255,255,255,.3)}.pips i.on{background:#fff}
+.road{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px;margin-bottom:10px}.road span{font-size:13px;padding:4px 11px;border-radius:99px;background:rgba(255,255,255,.14);opacity:.8}.road span.on{background:#fff;color:var(--td);opacity:1;font-weight:600}.road span.done{opacity:.9;background:rgba(255,255,255,.3)}.road em{font-style:normal;opacity:.5;font-size:13px}
 .plan{text-align:left;margin:14px auto 0;width:fit-content}.plan div{display:flex;gap:10px;align-items:center;font-size:15px;padding:5px 0;color:var(--ink)}.plan i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--tl);color:var(--td);font-style:normal;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
 .grp{font-size:13px;font-weight:600;opacity:.9;margin:10px 4px 0}.grp:first-child{margin-top:0}
 .opt small{display:block;font-size:13px;color:var(--sub);font-weight:400}
@@ -145,7 +147,7 @@ var W=[
  {k:'breath',t:'숨을 4 · 5 · 6으로 3번',why:'몸을 가라앉히는 건 길게 내쉬는 숨이에요.',ok:'셋 중에 내쉬는 숨이 가장 길어요'},
  {k:'do',t:'어깨를 으쓱, 그리고 툭',why:'어깨가 굳으면 숨도, 목소리도 같이 굳어요.',how:[['숨을 마시며\n어깨를 귀까지 올려요','up','어깨가 귀에 닿을 듯해요','올리기'],['그대로\n3초 버텨요','hold3','속으로 "하나, 둘, 셋"을 셌어요','3초 버티기'],['"후—" 하며\n툭 떨어뜨려요','down','어깨가 내려가고 목이 길어진 느낌이에요','툭']]},
  {k:'do',t:'발가락으로 바닥을 꾹',why:'붕 뜬 느낌이 발로 내려와요. 하객은 아무도 몰라요.',how:[['발가락으로\n바닥을 꽉 잡아요','toes','종아리에 힘이 들어간 게 느껴져요','꾹 잡기'],['그대로\n5초 버텨요','hold5','속으로 다섯까지 셌어요','5초 버티기'],['힘을 풀고\n발바닥을 느껴요','relax','발바닥 전체가 바닥에 닿아 있어요','풀기']]}]},
-{id:'vow',g:'말이 걱정돼요',plan:['소리 내어 한 번 읽기','눈물이 날 때 할 일','글이 막힐 때 할 일'],q:'서약하다 울 것 같아요',tag:'서약',ic:'voice',c:'참으려 할수록\n눈물은 더 나와요',s:'울 때, 막힐 때 할 일을\n미리 정해둬요',meta:'연습 3개 · 약 3분',end:'울어도 괜찮아요.\n서원이 기다려요',endx:'막히면 다음 구절을 작게 불러드려요.',steps:[
+{id:'vow',g:'말이 걱정돼요',plan:['소리 내어 한 번 읽기','눈물이 날 때 할 일','글이 막힐 때 할 일'],q:'서약하다 울거나 막힐 것 같아요',tag:'서약',ic:'voice',c:'참으려 할수록\n눈물은 더 나와요',s:'울 때, 막힐 때 할 일을\n미리 정해둬요',meta:'연습 3개 · 약 3분',end:'울어도 괜찮아요.\n서원이 기다려요',endx:'막히면 다음 구절을 작게 불러드려요.',steps:[
  {k:'do',t:'서약문을 소리 내어 한 번',why:'한 번 소리 내어 본 문장은 낯설지 않아요.',how:[['서약문을 두 손으로\n가슴 높이에 들어요','paper','고개를 숙이지 않아도 글자가 보여요','들기'],['숨 쉴 자리에\n"/" 표시를 해요','slash','한 문장에 "/"가 한두 개 있어요','표시하기'],['소리 내어\n천천히 읽어요','voice','"/"마다 숨을 쉬었어요','읽기']]},
  {k:'do',t:'눈물이 나면 이렇게',why:'참으려 할수록 더 나와요. 하객은 기다려 줘요.',how:[['읽기를\n멈춰요','stop','입을 다물고 있어요','멈추기'],['커피 식히듯\n"후—" 한 번','breath','숨을 끝까지 다 내쉬었어요','후—'],['멈춘 줄부터\n다시 읽어요','voice','처음이 아니라 멈춘 줄에서 시작했어요','다시 읽기']]},
  {k:'do',t:'글이 막히면 이렇게',why:'긴장하면 외운 게 안 떠올라요. 그래서 종이가 있어요.',how:[['종이를 보고\n손가락으로 줄을 짚어요','paper','손가락이 읽던 줄 위에 있어요','종이 보기'],['그래도 막히면\n고개를 들어 서원을 봐요','mic','고개를 들었어요','서원 보기'],['서원이 불러주는 구절을\n따라 읽어요','voice','들은 말을 그대로 한 번 말했어요','따라 읽기']]}]},
@@ -153,7 +155,12 @@ var W=[
  {k:'do',t:'지금 일부러 한 번 틀려봐요',why:'급하게 수습하려 할수록 더 꼬여요. 미리 해보면 그 순간에 고민하지 않아요.',how:[['일어서서 두 걸음 걷다가\n멈춰요','stop','두 발이 바닥에 붙어 있어요','멈추기'],['옆 사람을 보고\n웃어요','smile','윗니가 보여요','웃기'],['서원 쪽을 본다고 생각하고\n고개를 돌려요','mic','고개가 돌아가 있고, 아무 말도 안 했어요','서원 보기']]}]},
 {id:'forget',g:'준비가 걱정돼요',plan:['식 전에 끝낼 일 체크','대기실 파우치 체크'],q:'뭔가 빠뜨릴 것 같아요',tag:'준비',ic:'list',c:'할 일이 머릿속에만\n있어서 그래요',s:'적어둔 걸\n체크만 해요',meta:'목록 2개 · 약 2분',end:'못 채운 건\n서원과 같이 채워요',endx:'사전 미팅에서 하나씩 같이 확인해요.',steps:[
  {k:'check',t:'식 전에 끝낼 일',why:'한 줄씩 누르면 체크돼요.',key:'must',items:['서원이 문자로 보낸 준비 리스트 적어 보내기','입장곡 · 행진곡 · 축가 반주 정해서 홀에 전달하기','서약서 고르기, 성혼선언문 읽을 사람 정하기','축사 · 축가 하는 분 이름과 관계를 서원에게 알려주기','가방 들어줄 사람, 축의대 맡을 사람 정하기','혼주 가이드를 부모님께 드리기']},
- {k:'check',t:'신부 대기실 파우치',why:'당일엔 먹고 마실 틈이 거의 없어요.',key:'pouch',items:['간식 (초콜릿, 견과류, 젤리)','빨대, 작은 생수','손수건 2장 (하나는 신랑 주머니에)','밴드, 옷핀, 양면테이프','립 제품, 기름종이','낮은 여분 신발']}]}
+ {k:'check',t:'신부 대기실 파우치',why:'당일엔 먹고 마실 틈이 거의 없어요.',key:'pouch',items:['간식 (초콜릿, 견과류, 젤리)','빨대, 작은 생수','손수건 2장 (하나는 신랑 주머니에)','밴드, 옷핀, 양면테이프','립 제품, 기름종이','낮은 여분 신발']}]},
+{id:'after',g:'준비가 걱정돼요',plan:['식 직후, 그 자리에서','24시간 안에','일주일 안에','그 뒤 천천히'],q:'식이 끝나면 뭘 해야 하나요?',tag:'식이 끝난 뒤',ic:'check',c:'끝나면 긴장이 풀려서\n할 일을 놓치기 쉬워요',s:'언제 무엇을 할지\n미리 정해둬요',meta:'목록 4개 · 약 3분',end:'언제 할지 정해두면\n잊지 않아요',endx:'이 목록은 식이 끝난 뒤에 다시 열어 체크하면 돼요.',steps:[
+ {k:'check',t:'식 직후, 그 자리에서',why:'누가 할지 지금 이름을 정해두면, 당일에 두 분은 신경 쓰지 않아도 돼요.',key:'af0',items:[['축의금 · 방명록 · 남은 식권 받기','축의대 맡은 분에게서, 미리 정한 가족 한 명이 받아요'],['예식장 정산하기','잔금과 식대는 식이 끝난 당일 정산하는 곳이 많아요. 시기와 방법은 계약서로 미리 확인해요'],['짐 · 부케 · 답례품 챙기기','짐 맡은 분과 대기실을 한 번 둘러봐요']]},
+ {k:'check',t:'24시간 안에',why:'고마운 마음은 빨리 전할수록 크게 닿아요.',key:'af1',items:[['하객께 감사 메시지 보내기','사진 한 장과 함께. "덕분에 행복한 하루였어요"'],['양가 부모님께 감사 인사 드리기','전화로 짧게라도 목소리로 전해요']]},
+ {k:'check',t:'일주일 안에',why:'미루면 잊기 쉬운 일들이에요.',key:'af2',items:[['도와준 분들께 감사 인사하기','축사 · 축가 · 가방순이 · 축의대를 맡아준 분. 작은 답례를 챙기는 경우도 많아요'],['축의금 장부 정리하기','방명록과 함께 버리지 말고 보관해요'],['남은 업체 잔금 확인하기','스튜디오 · 드레스 · 메이크업 · 영상. 계약서의 잔금 날짜를 봐요']]},
+ {k:'check',t:'그 뒤 천천히',why:'급하지 않지만 잊으면 안 되는 일이에요.',key:'af3',items:[['사진 · 영상 받는 날 확인하기','업체에 한 번 물어봐요'],['혼인신고 날짜 정하기','결혼식과는 별개예요. 둘이 날짜를 정해 함께 가요'],['가장 좋았던 장면 이야기하기','서로 하나씩 말해 봐요']]}]}
 ];
 </script>
 <script>
@@ -163,33 +170,34 @@ var sh=$('#sheet'),P=null,T=[];
 function clearT(){T.forEach(function(x){clearInterval(x);clearTimeout(x)});T=[]}
 function card(pill,t,why){return '<div class="card"><span class="pill">'+pill+'</span><div class="tt">'+br(t)+'</div>'+(why?'<div class="whyl">'+(pill==='지금 할 일'?'<b>왜</b>':'')+why+'</div>':'')+'</div>'}
 function okl(t){return '<div class="okl" id="ok"><b>✓ 이러면 잘하고 있는 거예요</b><span id="okt">'+t+'</span></div>'}
-function frame(right,body){sh.scrollTop=0;sh.innerHTML='<div class="pg"><div class="hd"><button id="xx">‹ 처음으로</button><span>'+right+'</span></div><div style="height:14px"></div>'+body+'</div>';$('#xx').onclick=home}
+function bar(n,f){var s='';for(var i=0;i<n;i++)s+='<i class="'+(i<f?'on':'')+'"></i>';return '<div class="pbar">'+s+'</div>'}
+function frame(right,body,pb){sh.scrollTop=0;sh.innerHTML='<div class="pg"><div class="hd"><button id="xx">‹ 처음으로</button><span>'+right+'</span></div>'+(pb||'')+'<div style="height:14px"></div>'+body+'</div>';$('#xx').onclick=home}
 
 function home(){clearT();P=null;sh.scrollTop=0;
  sh.innerHTML='<div class="pg" style="padding-bottom:44px"><div class="brand">프리미엄 결혼식 사회자 현모양처 • 서원</div>'+card('하나만 골라주세요','지금 가장 걱정되는 건\n무엇인가요?','고르면 원인 → 해결 방법 → 연습 순서로 안내해요.')+'<div class="opts">'+W.map(function(w,i){var ok=S.solved[w.id];return (i===0||W[i-1].g!==w.g?'<div class="grp">'+w.g+'</div>':'')+'<button class="opt'+(ok?' ok':'')+'" data-i="'+i+'"><span class="ic">'+I[w.ic]+'</span><span>'+w.q+'<small>'+w.meta.split(' · ').pop()+'</small></span><em>'+(ok?'✓':'›')+'</em></button>'}).join('')+'</div><div class="foot serif">결혼식, 무조건 잘 끝나요.</div></div>';
  setCTA('',null);
  Array.prototype.forEach.call(sh.querySelectorAll('.opt'),function(o){o.onclick=function(){cause(+o.dataset.i)}})}
 function cause(i){var w=W[i];P={w:i,i:-1};
- frame(w.tag,'<div class="card"><span class="pill">왜 그럴까요?</span><div class="ill">'+I[w.ic]+'</div><div class="tt" style="font-size:18px;font-weight:400">'+br(w.c)+'</div></div><div class="arrow">↓</div><div class="card sol"><span class="pill" style="background:var(--t);color:#fff">그래서 이렇게 해요</span><div class="tt">'+br(w.s)+'</div><div class="plan">'+w.plan.map(function(x,i){return '<div><i>'+(i+1)+'</i>'+x+'</div>'}).join('')+'</div><div class="meta">'+w.meta+'</div></div>');
+ frame(w.tag,'<div class="card"><span class="pill">왜 그럴까요?</span><div class="ill">'+I[w.ic]+'</div><div class="tt" style="font-size:18px;font-weight:400">'+br(w.c)+'</div></div><div class="arrow">↓</div><div class="card sol"><span class="pill" style="background:var(--t);color:#fff">그래서 이렇게 해요</span><div class="tt">'+br(w.s)+'</div><div class="plan">'+w.plan.map(function(x,i){return '<div><i>'+(i+1)+'</i>'+x+'</div>'}).join('')+'</div><div class="meta">'+w.meta+'</div></div>',bar(w.steps.length,0));
  setCTA('시작하기',function(){go(0)})}
 function go(i){clearT();var w=W[P.w];if(i>=w.steps.length)return fin();if(i<0)return cause(P.w);P.i=i;step()}
-function fin(){var w=W[P.w];S.solved[w.id]=true;save();P.i=w.steps.length;frame(w.tag,'<div class="endw"><div class="disc">'+I.check+'</div><div class="et">'+br(w.end)+'</div><p>'+w.endx+'</p></div>');setCTA('다른 걱정 보기',home)}
+function fin(){var w=W[P.w];S.solved[w.id]=true;save();P.i=w.steps.length;frame(w.tag,'<div class="endw"><div class="disc">'+I.check+'</div><div class="et">'+br(w.end)+'</div><p>'+w.endx+'</p></div>',bar(w.steps.length,w.steps.length));setCTA('다른 걱정 보기',home)}
 function step(){var w=W[P.w],s=w.steps[P.i],n=w.steps.length,b='',btn='다음',fn=function(){go(P.i+1)},O={prev:function(){go(P.i-1)}};
  if(s.k==='do'){var m=s.how.length;
-  b=card('지금 할 일',s.t,s.why)+'<div class="mid"><div class="road" id="rd">'+s.how.map(function(x,i){return (i?'<em>›</em>':'')+'<span class="'+(i?'':'on')+'">'+(i+1)+' '+x[3]+'</span>'}).join('')+'</div><div class="stage"><div class="disc" id="dc">'+I[s.how[0][1]]+'</div></div><div class="now" id="nw">'+br(s.how[0][0])+'</div>'+okl(s.how[0][2])+'</div>';btn='했어요';
-  var c=0;fn=function(){c++;if(c<m){$('#dc').innerHTML=I[s.how[c][1]];$('#nw').innerHTML=br(s.how[c][0]);$('#okt').textContent=s.how[c][2];var sp=$('#rd').querySelectorAll('span');sp[c-1].className='done';sp[c].className='on'}else go(P.i+1)}}
- else if(s.k==='breath'){b=card('지금 할 일',s.t,s.why)+'<div class="mid"><div class="stage"><div class="disc" id="dc" style="transform:scale(.82)">'+I.breath+'</div></div><div class="nowl" id="nl">0 / 3번</div><div class="now" id="nw">4초 마시고, 5초 멈추고, 6초 내쉬어요<br>3번, 약 45초 걸려요</div>'+okl(s.ok)+'</div>';btn='시작';
-  var run=false;fn=function(){if(run)return;run=true;var c=0,dc=$('#dc'),done=function(){clearT();if($('#dc')){dc.style.transitionDuration='1s';dc.style.transform='scale(.9)';dc.innerHTML=I.check;$('#nw').innerHTML='좋아요<br>3번 했어요';$('#nl').textContent='3 / 3번'}setCTA('다음',function(){go(P.i+1)},O)};
+  b=card('지금 할 일',s.t,s.why)+'<div class="mid"><div class="road" id="rd">'+s.how.map(function(x,i){return (i?'<em>›</em>':'')+'<span class="'+(i?'':'on')+'">'+x[3]+'</span>'}).join('')+'</div><div class="stage"><div class="disc" id="dc">'+I[s.how[0][1]]+'</div></div><div class="now" id="nw">'+br(s.how[0][0])+'</div>'+okl(s.how[0][2])+'</div>';btn='했어요';
+  var c=0;fn=function(){c++;if(c<m){$('#dc').innerHTML=I[s.how[c][1]];$('#nw').innerHTML=br(s.how[c][0]);$('#okt').textContent=s.how[c][2];var sp=$('#rd').querySelectorAll('span');sp[c-1].className='done';sp[c-1].textContent='✓ '+sp[c-1].textContent;sp[c].className='on'}else go(P.i+1)}}
+ else if(s.k==='breath'){b=card('지금 할 일',s.t,s.why)+'<div class="mid"><div class="stage"><div class="disc" id="dc" style="transform:scale(.82)">'+I.breath+'</div></div><div class="pips" id="nl"><i></i><i></i><i></i></div><div class="now" id="nw">4초 마시고, 5초 멈추고, 6초 내쉬어요<br>3번, 약 45초 걸려요</div>'+okl(s.ok)+'</div>';btn='시작';
+  var run=false;fn=function(){if(run)return;run=true;var c=0,dc=$('#dc'),done=function(){clearT();if($('#dc')){dc.style.transitionDuration='1s';dc.style.transform='scale(.9)';dc.innerHTML=I.check;$('#nw').innerHTML='좋아요<br>3번 했어요';Array.prototype.forEach.call($('#nl').children,function(e){e.className='on'})}setCTA('다음',function(){go(P.i+1)},O)};
    if(window.__fast)return done();setCTA('숨 쉬는 중',null,{prev:O.prev,wait:true});
    var PH=[['코로 마셔요',4,1.2],['멈춰요',5,1.2],['길게 내쉬어요',6,.82]];
    var ph=function(k){if(!$('#dc'))return;if(c>=3)return done();var p=PH[k],l=p[1];dc.style.transitionDuration=(k===1?.2:p[1])+'s';dc.style.transform='scale('+p[2]+')';$('#nw').innerHTML=p[0]+'<br>'+l;
-    var iv=setInterval(function(){l--;if(!$('#nw'))return clearInterval(iv);if(l>0)$('#nw').innerHTML=p[0]+'<br>'+l;else{clearInterval(iv);if(k<2)ph(k+1);else{c++;$('#nl').textContent=c+' / 3번';ph(0)}}},1000);T.push(iv)};ph(0)}}
- else if(s.k==='scene'){b=card('장면 '+P.i+' / 6 · '+s.n,s.d)+'<div class="card map">'+MAP()+'</div><div class="cap"><b>서원</b>'+s.m+'</div>';btn=P.i<6?'다음 장면':'다 봤어요'}
+    var iv=setInterval(function(){l--;if(!$('#nw'))return clearInterval(iv);if(l>0)$('#nw').innerHTML=p[0]+'<br>'+l;else{clearInterval(iv);if(k<2)ph(k+1);else{$('#nl').children[c].className='on';c++;ph(0)}}},1000);T.push(iv)};ph(0)}}
+ else if(s.k==='scene'){b=card(s.n,s.d)+'<div class="card map">'+MAP()+'</div><div class="cap"><b>서원</b>'+s.m+'</div>';btn=P.i<6?'다음 장면':'다 봤어요'}
  else if(s.k==='acts'){var A=[['홀 도착','둘이서 5분, 같이 있어요'],['문 앞 10분','물 한 모금, 숨 한 번'],['1막 · 들어가요','개식사 · 화촉 · 입장'],['2막 · 약속해요','예물 교환 · 서약 · 성혼선언'],['3막 · 감사해요','축사 · 축가 · 부모님 · 하객 인사'],['4막 · 나가요','덕담 · 행진 · 폐식 · 촬영']];
   b=card('먼저 전체 그림','그날은 이 순서로 흘러가요','본식(1~4막)은 20~30분이에요. 다음 화면부터 하나씩 자세히 봐요.')+'<div class="rows">'+A.map(function(a,i){return '<div class="rw"><i>'+(i+1)+'</i><span>'+a[0]+'<small>'+a[1]+'</small></span></div>'}).join('')+'</div>';btn='장면 하나씩 보기'}
  else if(s.k==='rows'){b=card(s.pill,s.t,s.why)+'<div class="rows">'+s.items.map(function(a,i){return '<div class="rw"><i>'+(i+1)+'</i><span>'+a[0]+'<small>'+a[1]+'</small></span></div>'}).join('')+'</div>';btn='확인했어요'}
- else if(s.k==='check'){b=card('지금 할 일',s.t,s.why)+'<div class="rows">'+s.items.map(function(x,i){var k=s.key+i;return '<div class="rw chk '+(S.chk[k]?'on':'')+'" data-k="'+k+'"><i>✓</i><span>'+x+'</span></div>'}).join('')+'</div>';btn='체크했어요'}
- frame(w.tag+' · '+(P.i+1)+' / '+n,b);
+ else if(s.k==='check'){b=card('지금 할 일',s.t,s.why)+'<div class="rows">'+s.items.map(function(x,i){var k=s.key+i,t=x.pop?x[0]+'<small>'+x[1]+'</small>':x;return '<div class="rw chk '+(S.chk[k]?'on':'')+'" data-k="'+k+'"><i>✓</i><span>'+t+'</span></div>'}).join('')+'</div>';btn='체크했어요'}
+ frame(w.tag,b,bar(n,P.i+1));
  if(s.k==='scene'){['stage','parents','guests','road','door','wait'].forEach(function(z){document.getElementById('z-'+z).style.opacity=s.z.indexOf(z)>-1?1:.35});$('#me').style.transform='translate('+s.p[0]+'px,'+s.p[1]+'px)'}
  if(s.k==='check')Array.prototype.forEach.call(sh.querySelectorAll('.chk'),function(e){e.onclick=function(){var k=e.dataset.k;S.chk[k]=!S.chk[k];save();e.classList.toggle('on')}});
  setCTA(btn,fn,O)}

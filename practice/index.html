@@ -214,7 +214,7 @@ var G=[
 function wi(id){for(var i=0;i<W.length;i++)if(W[i].id===id)return i}
 function optHTML(icn,t,sub,ok,attr){return '<button class="opt'+(ok?' ok':'')+'" '+attr+'><span class="ic">'+I[icn]+'</span><span>'+t+'<small>'+sub+'</small></span><em>'+(ok?'✓':'›')+'</em></button>'}
 function home(){clearT();P=null;sh.scrollTop=0;
- sh.innerHTML='<div class="pg" style="padding-bottom:44px"><div class="brand">프리미엄 결혼식 사회자 현모양처 • 서원</div><div class="ptitle serif">편안해지는 결혼식 연습실</div>'+card('하나만 골라주세요','지금 가장 걱정되는 건\n무엇인가요?','고르면 원인 → 해결 방법 → 연습 순서로 안내해요.')+'<div class="opts">'+G.map(function(g,i){var ok=g.ids.every(function(d){return S.solved[d]});return optHTML(g.ic,g.t,g.sub,ok,'data-g="'+i+'"')}).join('')+'</div><button class="opt rhb" id="rhb" style="margin-top:14px;background:#fff;color:var(--t);justify-content:center;font-weight:700">▶ 실제 결혼식처럼 리허설 해보기</button><div class="foot serif">결혼식, 무조건 잘 끝나요.</div></div>';
+ sh.innerHTML='<div class="pg" style="padding-bottom:44px"><div class="brand">프리미엄 결혼식 사회자 현모양처 • 서원</div><div class="ptitle serif">편안해지는 결혼식 연습실</div>'+(function(){var n=dleft();return n===null?'':'<div style="text-align:center;margin:-2px 0 12px"><span style="display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:5px 14px;font-size:13.5px;font-weight:700">'+(n>0?'결혼식까지 D-'+n:n===0?'오늘 결혼식이에요. 무조건 잘 끝나요':'결혼 축하드려요')+'</span></div>'})()+card('하나만 골라주세요','지금 가장 걱정되는 건\n무엇인가요?','고르면 원인 → 해결 방법 → 연습 순서로 안내해요.')+'<div class="opts">'+G.map(function(g,i){var ok=g.ids.every(function(d){return S.solved[d]});return optHTML(g.ic,g.t,g.sub,ok,'data-g="'+i+'"')}).join('')+'</div><button class="opt rhb" id="rhb" style="margin-top:14px;background:#fff;color:var(--t);justify-content:center;font-weight:700">▶ 실제 결혼식처럼 리허설 해보기</button><div class="foot serif">결혼식, 무조건 잘 끝나요.</div></div>';
  setCTA('',null);
  Array.prototype.forEach.call(sh.querySelectorAll('.opt[data-g]'),function(o){o.onclick=function(){pick(+o.dataset.g)}});$('#rhb').onclick=rh0}
 function pick(gi){var g=G[gi];if(g.ids.length===1)return cause(wi(g.ids[0]));
@@ -289,11 +289,20 @@ function rhend(){try{speechSynthesis.cancel()}catch(e){}
  setCTA('처음으로',home,{prev:function(){rh0()}})}
 
 function hc(s){var x=5381;for(var i=0;i<s.length;i++)x=((x*33)^s.charCodeAt(i))>>>0;return x}
-var CODE=[2748931347,1120362104];
-function okd(){try{return localStorage.getItem('hmyc_ok')==='1'}catch(e){return false}}
+var PRE=[1535227400,105067107],GRACE=7;
+function d0(){var t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())}
+function wdGet(){try{var s=localStorage.getItem('hmyc_wd');if(!s)return null;var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2])}catch(e){return null}}
+function okd(){var w=wdGet();if(!w)return false;return d0()<=new Date(w.getFullYear(),w.getMonth(),w.getDate()+GRACE)}
+function dleft(){var w=wdGet();return w?Math.round((w-d0())/864e5):null}
+function parseCode(v){v=v.replace(/[\s.\-\/]/g,'').toUpperCase();var m=v.match(/^(.*?)(\d{8}|\d{4})$/);if(!m||PRE.indexOf(hc(m[1]))<0)return null;
+ var t=d0(),y,mo,da;if(m[2].length===8){y=+m[2].slice(0,4);mo=+m[2].slice(4,6);da=+m[2].slice(6)}else{mo=+m[2].slice(0,2);da=+m[2].slice(2);y=t.getFullYear()}
+ var w=new Date(y,mo-1,da);if(w.getMonth()!==mo-1||w.getDate()!==da)return null;
+ if(m[2].length===4&&new Date(y,mo-1,da+GRACE)<t)w=new Date(y+1,mo-1,da);
+ if(new Date(w.getFullYear(),w.getMonth(),w.getDate()+GRACE)<t)return 'past';
+ if((w-t)/864e5>400)return null;return w}
 function gate(){sh.scrollTop=0;
- sh.innerHTML='<div class="pg"><div class="brand">프리미엄 결혼식 사회자 현모양처 • 서원</div><div class="ptitle serif">편안해지는 결혼식 연습실</div>'+card('구매하신 분만 들어올 수 있어요','구매 코드를\n입력해 주세요','카카오톡으로 받으신 코드예요. 한 번만 넣으면 돼요.')+'<input id="gc" autocomplete="off" autocapitalize="characters" placeholder="코드 입력" style="margin-top:18px;width:100%;box-sizing:border-box;font:inherit;font-size:18px;text-align:center;letter-spacing:.12em;padding:16px;border-radius:18px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;outline:none"><div id="ge" style="text-align:center;font-size:14px;margin-top:10px;min-height:20px"></div><div class="foot serif">결혼식, 무조건 잘 끝나요.</div></div>';
- var go=function(){var v=($('#gc').value||'').replace(/\s/g,'').toUpperCase();if(CODE.indexOf(hc(v))>-1){try{localStorage.setItem('hmyc_ok','1')}catch(e){}home()}else{$('#ge').textContent='코드가 맞지 않아요. 카카오톡으로 받은 코드를 다시 확인해 주세요.'}};
+ sh.innerHTML='<div class="pg"><div class="brand">프리미엄 결혼식 사회자 현모양처 • 서원</div><div class="ptitle serif">편안해지는 결혼식 연습실</div>'+(wdGet()?card('결혼 축하드려요','연습실 이용 기간이\n끝났어요','결혼식 다음 주까지 열려 있었어요. 두 분의 새 시작을 응원해요.'):card('구매하신 분만 들어올 수 있어요','비밀번호를\n입력해 주세요','카카오톡으로 받으신 비밀번호예요. 한 번만 넣으면 결혼식 다음 주까지 열려요.'))+'<input id="gc" autocomplete="off" autocapitalize="characters" placeholder="비밀번호 입력" style="margin-top:18px;width:100%;box-sizing:border-box;font:inherit;font-size:18px;text-align:center;letter-spacing:.12em;padding:16px;border-radius:18px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;outline:none"><div id="ge" style="text-align:center;font-size:14px;margin-top:10px;min-height:20px"></div><div class="foot serif">결혼식, 무조건 잘 끝나요.</div></div>';
+ var go=function(){var w=parseCode($('#gc').value||'');if(w&&w!=='past'){try{localStorage.setItem('hmyc_wd',w.getFullYear()+'-'+(w.getMonth()+1)+'-'+w.getDate())}catch(e){}home()}else{$('#ge').textContent=w==='past'?'결혼식 날짜가 이미 지난 비밀번호예요.':'비밀번호가 맞지 않아요. 카카오톡으로 받은 비밀번호를 다시 확인해 주세요.'}};
  $('#gc').onkeydown=function(e){if(e.key==='Enter')go()};setCTA('들어가기',go)}
 function start(d){var a=load(),k;for(k in a)if(k in S)S[k]=a[k];if(d)for(k in d)if(k in S)S[k]=d[k];if(okd())home();else gate()}
 try{var H=window.claude&&window.claude.hot;if(H&&H.snapshot)H.snapshot(function(){return S});if(H&&H.ready)H.ready(start);else start(null)}catch(e){start(null)}

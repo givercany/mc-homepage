@@ -41,6 +41,11 @@ h2{font-family:"Gowun Batang",serif;font-size:clamp(26px,4.4vw,36px);line-height
 .btn-kakao{background:var(--kakao);color:#fff}
 .btn-kakao:hover{background:#9A4F31}
 .btn-line{border:1px solid var(--ink);color:var(--ink);background:transparent}
+.prem{background:var(--paper)}
+.pm{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.pc img{width:100%;aspect-ratio:1/1.15;object-fit:cover;object-position:top;display:block;border-radius:18px;border:1px solid var(--line)}
+.pc h3{font-size:18px;margin:16px 0 4px}.pc p{color:var(--sub);font-size:15px}
+@media(max-width:660px){.pm{grid-template-columns:1fr}}
 .gb{margin:26px auto 0;max-width:640px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:20px 24px;display:flex;gap:16px;align-items:center;justify-content:space-between}
 .gb b{display:block;font-size:16px}.gb span{display:block;color:var(--sub);font-size:14px;margin-top:2px}
 .gb .btn{flex:none;padding:12px 20px;font-size:14px;white-space:nowrap}
@@ -191,14 +196,24 @@ nav .btn{padding:9px 18px;font-size:14px;background:transparent;color:var(--terr
         <li>서약문·성혼선언문 예시</li>
         <li>결혼식 모든 음원 무료</li>
         <li>당일 음향·순서 점검</li>
-        <li class="plus">결혼식 가이드북 PDF<br><small style="color:var(--sub);font-weight:400;margin-left:24px">당일 벌어질 일 예측 + 준비할 것 총정리</small></li>
+        <li class="plus">결혼식 가이드북 PDF 약 80쪽<br><small style="color:var(--sub);font-weight:400;margin-left:24px">당일 벌어질 일 예측 + 준비할 것 총정리</small></li>
+        <li class="plus">현모양처 홈 연습실 이용<br><small style="color:var(--sub);font-weight:400;margin-left:24px">집에서 혼자 연습하는 결혼식 연습 사이트</small></li>
         <li class="plus">음원 편집 포함 <small style="color:var(--sub);font-weight:400">(5만원 상당)</small></li>
       </ul>
     </div>
   </div>
   <p class="plans-note reveal">정확한 비용은 날짜와 장소를 알려주시면 바로 안내드려요.</p>
   <p class="plans-note reveal">추가 선택: 2부 피로연 1시간 15만원 · 축가(여자/남자) 1곡 15만원</p>
-  <div class="gb reveal"><div><b>떨지 않고 즐기게 되는 결혼식 가이드북</b><span>당일 흐름과 30초 긴장 루틴, 샘플 7쪽을 미리 보세요.</span></div><a class="btn btn-line" href="guidebook-sample.pdf" download="현모양처-결혼식-가이드북-샘플.pdf">샘플 PDF 받기</a></div>
+  <div class="gb reveal"><div><b>떨지 않고 즐기게 되는 결혼식 가이드북</b><span>약 80쪽 가이드북 중 샘플 7쪽을 미리 보세요.</span></div><a class="btn btn-line" href="guidebook-sample.pdf" download="현모양처-결혼식-가이드북-샘플.pdf">샘플 PDF 받기</a></div>
+</div></section>
+<section class="prem"><div class="wrap">
+  <p class="eyebrow reveal">프리미엄에 함께 드려요</p>
+  <h2 class="reveal">식 전까지,<br>집에서도 연습하세요.</h2>
+  <p class="sub reveal">고르기만 하면 원인부터 해결 방법, 연습 순서까지 안내해드려요.</p>
+  <div class="pm">
+    <div class="pc reveal"><img src="practice.jpg" alt="현모양처 홈 연습실 화면" loading="lazy"><h3>현모양처 홈 연습실</h3><p>순서, 걸음, 떨림, 서약까지. 걱정되는 것 하나만 고르면 3분 안에 연습할 수 있어요.</p></div>
+    <div class="pc reveal"><img src="guidebook-cover.jpg" alt="떨지 않고 즐기게 되는 결혼식 가이드북 표지" loading="lazy"><h3>결혼식 가이드북 PDF · 약 80쪽</h3><p>당일 벌어질 일과 준비할 것을 한 권에 담았어요. 휴대폰에 저장해두고 언제든 펼쳐보세요.</p></div>
+  </div>
 </div></section>
 
 <style>

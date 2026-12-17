@@ -31,6 +31,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 #nx{flex:1;background:var(--cream);color:var(--td);box-shadow:0 10px 24px rgba(70,28,12,.2);transition:transform .12s}
 #nx:active{transform:scale(.98)}#nx.wait{opacity:.55}
 #pv{flex:0 0 88px;border:1.5px solid rgba(255,255,255,.55);color:#fff;font-weight:500;font-size:15px}
+#gc::placeholder{color:rgba(255,255,255,.75);letter-spacing:.04em}
 </style>
 </head>
 <body>
@@ -243,7 +244,14 @@ function step(){var w=W[P.w],s=w.steps[P.i],n=w.steps.length,b='',btn='다음',f
  if(s.k==='scene'){['stage','parents','guests','road','door','wait'].forEach(function(z){document.getElementById('z-'+z).style.opacity=s.z.indexOf(z)>-1?1:.35});$('#me').style.transform='translate('+s.p[0]+'px,'+s.p[1]+'px)'}
  if(s.k==='check')Array.prototype.forEach.call(sh.querySelectorAll('.chk'),function(e){e.onclick=function(){var k=e.dataset.k;S.chk[k]=!S.chk[k];save();e.classList.toggle('on')}});
  setCTA(btn,fn,O)}
-function start(d){var a=load(),k;for(k in a)if(k in S)S[k]=a[k];if(d)for(k in d)if(k in S)S[k]=d[k];home()}
+function hc(s){var x=5381;for(var i=0;i<s.length;i++)x=((x*33)^s.charCodeAt(i))>>>0;return x}
+var CODE=390933742;
+function okd(){try{return localStorage.getItem('hmyc_ok')==='1'}catch(e){return false}}
+function gate(){sh.scrollTop=0;
+ sh.innerHTML='<div class="pg"><div class="brand">프리미엄 결혼식 사회자 현모양처 • 서원</div><div class="ptitle serif">편안해지는 결혼식 연습실</div>'+card('구매하신 분만 들어올 수 있어요','구매 코드를\n입력해 주세요','카카오톡으로 받으신 코드예요. 한 번만 넣으면 돼요.')+'<input id="gc" autocomplete="off" autocapitalize="characters" placeholder="코드 입력" style="margin-top:18px;width:100%;box-sizing:border-box;font:inherit;font-size:18px;text-align:center;letter-spacing:.12em;padding:16px;border-radius:18px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;outline:none"><div id="ge" style="text-align:center;font-size:14px;margin-top:10px;min-height:20px"></div><div class="foot serif">결혼식, 무조건 잘 끝나요.</div></div>';
+ var go=function(){var v=($('#gc').value||'').replace(/\s/g,'').toUpperCase();if(hc(v)===CODE){try{localStorage.setItem('hmyc_ok','1')}catch(e){}home()}else{$('#ge').textContent='코드가 맞지 않아요. 카카오톡으로 받은 코드를 다시 확인해 주세요.'}};
+ $('#gc').onkeydown=function(e){if(e.key==='Enter')go()};setCTA('들어가기',go)}
+function start(d){var a=load(),k;for(k in a)if(k in S)S[k]=a[k];if(d)for(k in d)if(k in S)S[k]=d[k];if(okd())home();else gate()}
 try{var H=window.claude&&window.claude.hot;if(H&&H.snapshot)H.snapshot(function(){return S});if(H&&H.ready)H.ready(start);else start(null)}catch(e){start(null)}
 </script>
 </body>

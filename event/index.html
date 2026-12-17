@@ -34,6 +34,8 @@ html{scroll-behavior:smooth}
 body{font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;word-break:keep-all;-webkit-font-smoothing:antialiased}
 .wrap{max-width:760px;margin:0 auto;padding:0 24px}
 section{padding:110px 0}
+@media(max-width:640px){section{padding:72px 0}}
+.hero .proof{margin-top:22px;font-size:14px;color:var(--terra);font-weight:600;letter-spacing:.02em}
 h2{font-family:"Gowun Batang",serif;font-size:clamp(26px,4.4vw,36px);line-height:1.45;font-weight:700;margin-bottom:16px}
 .sub{color:var(--sub);font-size:16.5px}
 .btn{display:inline-flex;align-items:center;justify-content:center;padding:17px 30px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;border:0;cursor:pointer;font-family:inherit;transition:transform .2s}
@@ -74,6 +76,7 @@ nav .btn{padding:9px 18px;font-size:14px;background:transparent;color:var(--terr
   <p class="sub">대본부터 현장 돌발 상황까지,<br>걱정은 제가 가져갑니다.</p>
   <a class="btn btn-kakao" href="https://open.kakao.com/o/sDh56s7g" target="_blank" rel="noopener">행사 날짜 가능한지 확인하기</a>
   <p class="free">일정 확인과 상담은 무료예요.</p>
+  <p class="proof">후기 평점 5.0 · 행사 500회+ · 불만족 시 100% 환불</p>
 </div></header>
 
 <style>
@@ -145,11 +148,13 @@ nav .btn{padding:9px 18px;font-size:14px;background:transparent;color:var(--terr
 .step p{color:var(--sub);font-size:15.5px}
 </style>
 <section><div class="wrap">
-  <h2 class="reveal">준비는 단 세 단계.<br>제가 이끌어드립니다.</h2>
-  <div class="steps">
-    <div class="step reveal"><div class="n">1</div><div><h3>사전 상담</h3><p>행사 목적과 참석자, 원하는 분위기를 듣습니다. 큐시트가 없어도 괜찮아요.</p></div></div>
-    <div class="step reveal"><div class="n">2</div><div><h3>큐시트 검토 · 대본 완성</h3><p>흐름이 끊기는 곳을 짚어드리고, 진행 대본을 완성해 보내드립니다.</p></div></div>
-    <div class="step reveal"><div class="n">3</div><div><h3>행사 당일</h3><p>일찍 도착해 음향·동선·순서를 점검합니다. 담당자님은 운영에만 집중하세요.</p></div></div>
+  <h2 class="reveal">실제 진행 모습</h2>
+  <div class="gal reveal">
+    <figure><img loading="lazy" src="g1.jpg" alt="제주 기관 워크숍 단체 사진" onerror="this.parentNode.remove()"></figure>
+    <figure><img loading="lazy" src="g2.jpg" alt="제주 축제 무대에서 진행하는 MC 서원" onerror="this.parentNode.remove()"></figure>
+    <figure><img loading="lazy" src="g3.jpg" alt="기업 워크숍에서 진행하는 MC 서원" onerror="this.parentNode.remove()"></figure>
+    <figure><img loading="lazy" src="g4.jpg" alt="참석자와 함께하는 레크리에이션 진행" onerror="this.parentNode.remove()"></figure>
+    <figure><img loading="lazy" src="g5.jpg" alt="기업 워크숍 현장의 MC 서원" onerror="this.parentNode.remove()"></figure>
   </div>
 </div></section>
 
@@ -165,6 +170,27 @@ nav .btn{padding:9px 18px;font-size:14px;background:transparent;color:var(--terr
 .nums span{font-size:13px;color:var(--sub)}
 .about .grid.nophoto{grid-template-columns:1fr}
 @media(max-width:660px){.about .grid{grid-template-columns:1fr}.photo{max-width:240px;margin:0 auto}}
+</style>
+<section><div class="wrap">
+  <h2 class="reveal">함께한 담당자들의<br>이야기</h2>
+  <div class="rv">
+    <div class="card reveal"><div class="stars">★ 5.0</div><p>MC님 덕분에 정말 최고의 행사를 마무리했습니다. 프로페셔널하고 친절하셨어요! 저희 회사 특성상 외국인 직원 비율도 많았는데 그 분들에게도 특별한 시간을 선물해주셔서 모두가 기억에 남는 하루였습니다. 다음 행사 때 또 뵈어요!</p><div class="who">기업 행사 후기 · 김** · 2025.12.31</div></div>
+    <div class="card reveal"><div class="stars">★ 5.0</div><p>어색함을 깨고 재미있는 자리를 만들면서도 서로를 알아가고 자연스럽게 교류할 수 있는 상황을 만드는 게 굉장히 어렵습니다. 하지만 서원님께서는 본인의 진행 스킬과 다양한 활동들로 그렇게 만들어주셨습니다. 기관의 요청을 정확히 파악해주시고 레크레이션, 네트워킹, 선물추첨식까지 너무나 매끄럽게 잘 진행해주셨어요. 앞으로는 무조건 MC 서원 섭외할 거고 무조건 주변에 소개할 거예요. 덕분에 중요한 행사 잘 마쳤어요!</p><div class="who">기관 네트워킹 행사 후기 · 50명 미만</div></div>
+    <div class="card reveal"><div class="stars">★ 5.0</div><p>돌잔치를 준비하면서 가장 고민이 많았던 부분 중 하나가 사회자 선택이었는데, 정말 최고의 선택이었다고 자신 있게 말씀드릴 수 있습니다. 행사 시작부터 끝까지 분위기를 자연스럽게 이끌어주시고, 가족들과 하객분들 모두 편안하게 즐길 수 있도록 세심하게 진행해주셨어요. 특히 아이 컨디션까지 배려해주시는 모습이 인상 깊었고, 엄마 아빠 물까지 챙겨주시는 따뜻한 분이셨어요. 덕분에 부모로서도 마음 편히 즐기며 평생 기억에 남을 하루를 보낼 수 있었어요.</p><div class="who">돌잔치 후기</div></div>
+    <div class="card reveal extra"><div class="stars">★ 5.0</div><p>제가 요청드렸던 부분을 정확히 반영해주시고 행사 내내 제가 원한 편안하고 좋은 분위기가 유지될 수 있게 많이 노력해주셔서, 사회자님 덕분에 하객분들도 갔던 돌잔치 중에 제일 재밌었다고 칭찬해주셨어요. 덕분에 아기의 컨디션도 좋았고 돌잔치를 즐겁게 마무리 지을 수 있어서 정말 감사했습니다.</p><div class="who">돌잔치 후기 · 김** · 2026.09.18</div></div>
+    <div class="card reveal extra"><div class="stars">★ 5.0</div><p>잘 소통해주시면서 행사 이끌어주셨습니다. 덕분에 급하게 진행된 섭외에도 잘 마무리할 수 있었습니다. 감사합니다.</p><div class="who">행사 후기 · 김** · 2025.11.05</div></div>
+    <div class="card reveal extra"><div class="stars">★ 5.0</div><p>너무 친절하시고 학우분들이 좋은 기억으로 남게 잘 진행해주셨습니다! 다음에도 기회가 된다면 다시 섭외 요청 드리고 싶습니다.</p><div class="who">학교 행사 후기</div></div>
+    <div class="card reveal extra"><div class="stars">★ 5.0</div><p>갑작스레 도움이 필요했는데, 친절하고 꼼꼼하게 이야기 잘 해주었습니다. 실력 있고 프로페셔널하게 도와줘서 큰 도움이 되었습니다. 추천합니다!</p><div class="who">행사 후기</div></div>
+  </div>
+  <div class="more reveal"><button class="btn btn-line" id="moreRv" type="button">후기 4개 더 보기</button></div>
+  <div class="more reveal"><a class="btn btn-line" href="https://m.blog.naver.com/givercan/224152622775" target="_blank" rel="noopener">후기 더 보기</a></div>
+</div></section>
+
+<style>
+.gal{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gal figure{border-radius:14px;overflow:hidden;background:var(--sand);aspect-ratio:3/2}
+.gal figure:first-child{grid-column:1/-1}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
 </style>
 <section class="about"><div class="wrap">
   <div class="grid">
@@ -182,23 +208,6 @@ nav .btn{padding:9px 18px;font-size:14px;background:transparent;color:var(--terr
 </div></section>
 
 <style>
-.gal{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.gal figure{border-radius:14px;overflow:hidden;background:var(--sand);aspect-ratio:3/2}
-.gal figure:first-child{grid-column:1/-1}
-.gal img{width:100%;height:100%;object-fit:cover;display:block}
-</style>
-<section><div class="wrap">
-  <h2 class="reveal">실제 진행 모습</h2>
-  <div class="gal reveal">
-    <figure><img loading="lazy" src="g1.jpg" alt="제주 기관 워크숍 단체 사진" onerror="this.parentNode.remove()"></figure>
-    <figure><img loading="lazy" src="g2.jpg" alt="제주 축제 무대에서 진행하는 MC 서원" onerror="this.parentNode.remove()"></figure>
-    <figure><img loading="lazy" src="g3.jpg" alt="기업 워크숍에서 진행하는 MC 서원" onerror="this.parentNode.remove()"></figure>
-    <figure><img loading="lazy" src="g4.jpg" alt="참석자와 함께하는 레크리에이션 진행" onerror="this.parentNode.remove()"></figure>
-    <figure><img loading="lazy" src="g5.jpg" alt="기업 워크숍 현장의 MC 서원" onerror="this.parentNode.remove()"></figure>
-  </div>
-</div></section>
-
-<style>
 .rv{margin-top:40px;display:grid;gap:14px}
 .card{background:var(--paper);border-radius:18px;padding:28px;border:1px dashed var(--line)}
 .card p{font-size:16px;color:var(--sub)}
@@ -211,18 +220,12 @@ nav .btn{padding:9px 18px;font-size:14px;background:transparent;color:var(--terr
 .more{margin-top:26px;text-align:center}
 </style>
 <section><div class="wrap">
-  <h2 class="reveal">함께한 담당자들의<br>이야기</h2>
-  <div class="rv">
-    <div class="card reveal"><div class="stars">★ 5.0</div><p>MC님 덕분에 정말 최고의 행사를 마무리했습니다. 프로페셔널하고 친절하셨어요! 저희 회사 특성상 외국인 직원 비율도 많았는데 그 분들에게도 특별한 시간을 선물해주셔서 모두가 기억에 남는 하루였습니다. 다음 행사 때 또 뵈어요!</p><div class="who">기업 행사 후기 · 김** · 2025.12.31</div></div>
-    <div class="card reveal"><div class="stars">★ 5.0</div><p>어색함을 깨고 재미있는 자리를 만들면서도 서로를 알아가고 자연스럽게 교류할 수 있는 상황을 만드는 게 굉장히 어렵습니다. 하지만 서원님께서는 본인의 진행 스킬과 다양한 활동들로 그렇게 만들어주셨습니다. 기관의 요청을 정확히 파악해주시고 레크레이션, 네트워킹, 선물추첨식까지 너무나 매끄럽게 잘 진행해주셨어요. 앞으로는 무조건 MC 서원 섭외할 거고 무조건 주변에 소개할 거예요. 덕분에 중요한 행사 잘 마쳤어요!</p><div class="who">기관 네트워킹 행사 후기 · 50명 미만</div></div>
-    <div class="card reveal"><div class="stars">★ 5.0</div><p>돌잔치를 준비하면서 가장 고민이 많았던 부분 중 하나가 사회자 선택이었는데, 정말 최고의 선택이었다고 자신 있게 말씀드릴 수 있습니다. 행사 시작부터 끝까지 분위기를 자연스럽게 이끌어주시고, 가족들과 하객분들 모두 편안하게 즐길 수 있도록 세심하게 진행해주셨어요. 특히 아이 컨디션까지 배려해주시는 모습이 인상 깊었고, 엄마 아빠 물까지 챙겨주시는 따뜻한 분이셨어요. 덕분에 부모로서도 마음 편히 즐기며 평생 기억에 남을 하루를 보낼 수 있었어요.</p><div class="who">돌잔치 후기</div></div>
-    <div class="card reveal extra"><div class="stars">★ 5.0</div><p>제가 요청드렸던 부분을 정확히 반영해주시고 행사 내내 제가 원한 편안하고 좋은 분위기가 유지될 수 있게 많이 노력해주셔서, 사회자님 덕분에 하객분들도 갔던 돌잔치 중에 제일 재밌었다고 칭찬해주셨어요. 덕분에 아기의 컨디션도 좋았고 돌잔치를 즐겁게 마무리 지을 수 있어서 정말 감사했습니다.</p><div class="who">돌잔치 후기 · 김** · 2026.09.18</div></div>
-    <div class="card reveal extra"><div class="stars">★ 5.0</div><p>잘 소통해주시면서 행사 이끌어주셨습니다. 덕분에 급하게 진행된 섭외에도 잘 마무리할 수 있었습니다. 감사합니다.</p><div class="who">행사 후기 · 김** · 2025.11.05</div></div>
-    <div class="card reveal extra"><div class="stars">★ 5.0</div><p>너무 친절하시고 학우분들이 좋은 기억으로 남게 잘 진행해주셨습니다! 다음에도 기회가 된다면 다시 섭외 요청 드리고 싶습니다.</p><div class="who">학교 행사 후기</div></div>
-    <div class="card reveal extra"><div class="stars">★ 5.0</div><p>갑작스레 도움이 필요했는데, 친절하고 꼼꼼하게 이야기 잘 해주었습니다. 실력 있고 프로페셔널하게 도와줘서 큰 도움이 되었습니다. 추천합니다!</p><div class="who">행사 후기</div></div>
+  <h2 class="reveal">준비는 단 세 단계.<br>제가 이끌어드립니다.</h2>
+  <div class="steps">
+    <div class="step reveal"><div class="n">1</div><div><h3>사전 상담</h3><p>행사 목적과 참석자, 원하는 분위기를 듣습니다. 큐시트가 없어도 괜찮아요.</p></div></div>
+    <div class="step reveal"><div class="n">2</div><div><h3>큐시트 검토 · 대본 완성</h3><p>흐름이 끊기는 곳을 짚어드리고, 진행 대본을 완성해 보내드립니다.</p></div></div>
+    <div class="step reveal"><div class="n">3</div><div><h3>행사 당일</h3><p>일찍 도착해 음향·동선·순서를 점검합니다. 담당자님은 운영에만 집중하세요.</p></div></div>
   </div>
-  <div class="more reveal"><button class="btn btn-line" id="moreRv" type="button">후기 4개 더 보기</button></div>
-  <div class="more reveal"><a class="btn btn-line" href="https://m.blog.naver.com/givercan/224152622775" target="_blank" rel="noopener">후기 더 보기</a></div>
 </div></section>
 
 <style>

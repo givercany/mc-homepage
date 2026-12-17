@@ -65,10 +65,13 @@ nav{position:sticky;top:0;z-index:50;background:rgba(248,243,236,.94);backdrop-f
 nav .wrap{max-width:1000px;display:flex;justify-content:space-between;align-items:center;height:62px}
 .logo{font-family:"Gowun Batang",serif;font-weight:700;font-size:18px;color:var(--ink);text-decoration:none}
 nav .btn{padding:9px 18px;font-size:14px;background:transparent;color:var(--terra);border:1px solid var(--terra)}
+.navb{display:flex;gap:8px}
+html{scroll-behavior:smooth}.buy{scroll-margin-top:80px}
+@media(max-width:480px){.logo{font-size:13.5px;white-space:nowrap}nav .btn{padding:7px 10px;font-size:12.5px;white-space:nowrap}.navb{gap:6px}nav .wrap{gap:8px}}
 </style>
 <nav><div class="wrap">
   <a class="logo" href="#top">현모양처 제주 결혼식 사회</a>
-  <a class="btn btn-kakao" href="https://open.kakao.com/o/sDh56s7g" target="_blank" rel="noopener">날짜 문의</a>
+  <span class="navb"><a class="btn" href="#buy">가이드북 구매</a><a class="btn btn-kakao" href="https://open.kakao.com/o/sDh56s7g" target="_blank" rel="noopener">날짜 문의</a></span>
 </div></nav>
 
 <style>
@@ -87,6 +90,43 @@ nav .btn{padding:9px 18px;font-size:14px;background:transparent;color:var(--terr
   <a class="btn btn-kakao" href="https://open.kakao.com/o/sDh56s7g" target="_blank" rel="noopener">예식 날짜 가능한지 확인하기</a>
   <p class="free">날짜 확인과 상담은 무료예요.</p>
 </div></header>
+
+<style>
+.about{background:var(--paper)}
+.about .grid{display:grid;grid-template-columns:240px 1fr;gap:44px;align-items:center;margin-top:10px}
+.photo{aspect-ratio:3/4;border-radius:120px 120px 18px 18px;overflow:hidden;background:var(--sand);position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:14px}
+.about p{font-size:16.5px;margin-bottom:14px}
+.about p.quiet{color:var(--sub)}
+.about .sign{font-family:"Gowun Batang",serif;font-size:18px;margin-top:6px}
+.nums{display:flex;flex-wrap:wrap;gap:18px 26px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+.nums b{display:block;font-family:"Gowun Batang",serif;font-size:24px;color:var(--terra);line-height:1.3}
+.nums span{font-size:13px;color:var(--sub)}
+.about .grid.nophoto{grid-template-columns:1fr}
+@media(max-width:660px){.about .grid{grid-template-columns:1fr}.photo{max-width:240px;margin:0 auto}}
+.ab{list-style:none;padding:0;margin:18px 0 0}.ab li{padding:5px 0 5px 20px;position:relative;font-size:15px;color:var(--sub)}.ab li:before{content:"·";position:absolute;left:6px;color:var(--terra);font-weight:800}
+.sty{margin-top:14px;font-size:15.5px}
+.pr{margin:18px 0 6px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 20px}.pr b{color:var(--terra);font-size:14px}.pr ol{margin:6px 0 0 18px;padding:0;font-size:15px}.pr li{padding:2px 0}
+@media(max-width:640px){.about .grid{grid-template-columns:1fr}}
+</style>
+<section class="about"><div class="wrap">
+  <div class="grid">
+    <div class="photo reveal">
+      <!-- 프로필 사진: 같은 폴더에 profile.jpg 를 넣으면 자동으로 표시됩니다 -->
+      <img src="profile.jpg" alt="결혼식 사회자 서원" onerror="const p=this.closest('.photo');p.parentNode.classList.add('nophoto');p.remove()" onload="this.nextElementSibling&&this.nextElementSibling.remove()">
+      <div class="empty">사진 자리</div>
+    </div>
+    <div class="reveal">
+      <h2>안녕하세요,<br>사회자 서원입니다.</h2>
+      <p>신랑, 신부님, 하객들 모두<br>편안하고 즐거운 결혼식을 만들어드립니다.</p>
+      <ul class="ab"><li>가천대학교 연기예술학과 전액 장학생 · 수석 졸업</li><li>가천대학원 공연예술학과 수석 입학 · 석사 수료</li><li>연기 16년 · 춤 18년 · 강의 9년, 600회 이상 공연·수상</li><li>4,000시간 이상 레슨 · 작가(책 2권) · 쇼호스트 · 제주도민강사</li></ul>
+      <p class="sty">"유재석 같다", "김창옥 같다"는 말을 듣는 진행 스타일이에요. 유머러스하지만 따뜻하게, 격식과 유머를 함께 가져갑니다.</p>
+      <div class="pr"><b>제 사회 원칙</b><ol><li>신랑·신부가 최우선, 그다음이 하객입니다.</li><li>누구도 불편하게 하지 않고, 비난이나 공격은 하지 않습니다.</li><li>불만족하시면 100% 환불해드립니다.</li></ol></div>
+      <div class="nums"><div><b>20년+</b><span>무대 경력</span></div><div><b>600회+</b><span>무대 경험</span></div><div><b>2만 명+</b><span>만난 분들</span></div><div><b>0건</b><span>환불 요청</span></div></div>
+    </div>
+  </div>
+</div></section>
 
 <style>
 .worry{background:var(--paper)}
@@ -219,7 +259,7 @@ nav .btn{padding:9px 18px;font-size:14px;background:transparent;color:var(--terr
     <div class="pc reveal"><img src="guidebook-cover.jpg" alt="떨지 않고 즐기게 되는 결혼식 가이드북 표지" loading="lazy"><h3>결혼식 가이드북 PDF · 약 87쪽</h3><p>당일 벌어질 일과 준비할 것을 한 권에 담았어요. 휴대폰에 저장해두고 언제든 펼쳐보세요.</p></div>
   </div>
 
-  <div class="buy reveal">
+  <div class="buy reveal" id="buy">
     <p class="eyebrow">사회자 없이, 이것만 따로 구매하기</p>
     <h3>가이드북 + 편안해지는 결혼식 연습실</h3>
     <p class="bp">49,000원</p>
@@ -229,35 +269,6 @@ nav .btn{padding:9px 18px;font-size:14px;background:transparent;color:var(--terr
   </div>
 </div></section>
 
-<style>
-.about{background:var(--paper)}
-.about .grid{display:grid;grid-template-columns:240px 1fr;gap:44px;align-items:center;margin-top:10px}
-.photo{aspect-ratio:3/4;border-radius:120px 120px 18px 18px;overflow:hidden;background:var(--sand);position:relative}
-.photo img{width:100%;height:100%;object-fit:cover;display:block}
-.photo .empty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:14px}
-.about p{font-size:16.5px;margin-bottom:14px}
-.about p.quiet{color:var(--sub)}
-.about .sign{font-family:"Gowun Batang",serif;font-size:18px;margin-top:6px}
-.nums{display:flex;flex-wrap:wrap;gap:18px 26px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
-.nums b{display:block;font-family:"Gowun Batang",serif;font-size:24px;color:var(--terra);line-height:1.3}
-.nums span{font-size:13px;color:var(--sub)}
-.about .grid.nophoto{grid-template-columns:1fr}
-@media(max-width:660px){.about .grid{grid-template-columns:1fr}.photo{max-width:240px;margin:0 auto}}
-</style>
-<section class="about"><div class="wrap">
-  <div class="grid">
-    <div class="photo reveal">
-      <!-- 프로필 사진: 같은 폴더에 profile.jpg 를 넣으면 자동으로 표시됩니다 -->
-      <img src="profile.jpg" alt="결혼식 사회자 서원" onerror="const p=this.closest('.photo');p.parentNode.classList.add('nophoto');p.remove()" onload="this.nextElementSibling&&this.nextElementSibling.remove()">
-      <div class="empty">사진 자리</div>
-    </div>
-    <div class="reveal">
-      <h2>안녕하세요,<br>사회자 서원입니다.</h2>
-      <p>신랑, 신부님, 하객들 모두<br>편안하고 즐거운 결혼식을 만들어드립니다.</p>
-      <div class="nums"><div><b>20년+</b><span>무대 경력</span></div><div><b>600회+</b><span>무대 경험</span></div><div><b>2만 명+</b><span>만난 분들</span></div><div><b>0건</b><span>환불 요청</span></div></div>
-    </div>
-  </div>
-</div></section>
 
 <style>
 .wgal{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:10px}

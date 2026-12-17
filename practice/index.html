@@ -212,7 +212,7 @@ function overview(){var A=[['#B5613F','1막 · 들어가요','개식사 · 화�
 function prep(){var b='';['must','pouch'].forEach(function(key){var o=PREP[key];b+='<div class="sec">'+o.t+'</div>'+o.items.map(function(x,i){var k=key+i;return '<div class="chk '+(S.chk[k]?'on':'')+'" data-k="'+k+'">'+CK+'<div class="tx">'+x+'</div></div>'}).join('')});
  page('준비물을\n체크해요','한 줄씩 누르면 체크돼요.<br>못 채운 건 사전 미팅에서 같이 채워요.',b);bindChk()}
 
-function start(d){var a=load(),k;for(k in a)if(k in S)S[k]=a[k];if(d)for(k in d)if(k in S)S[k]=d[k];home();if(!S.worry&&!S.pos&&nextDay()===0)diag()}
+function start(d){var a=load(),k;for(k in a)if(k in S)S[k]=a[k];if(d)for(k in d)if(k in S)S[k]=d[k];home();diag()}
 </script>
 <div class="cta" id="cta"><div class="in"><button id="pv" hidden>← 이전</button><button id="nx"></button></div></div>
 <script>

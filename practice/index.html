@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>현모양처 결혼식 홈 연습실</title>
+<title>편안해지는 결혼식 연습실</title>
 <meta name="claude:search" content="결혼식 사회자 현모양처가 신랑·신부에게 주는 홈 연습 프로그램. 열면 지금 가장 걱정되는 것 하나를 고르고, 왜 그런지와 해결 방법을 그림과 함께 본 뒤, 그 걱정을 푸는 연습을 한 화면에 한 동작씩 그림과 '잘하고 있는지 확인하는 기준'을 보며 따라 해요. 떨림, 순서, 걷기, 실수, 서약, 준비물 여섯 가지 걱정을 다뤄요. 부드러운 테라코타 바탕에 크림색 카드와 명조 제목. 웨딩 리허설 가이드, 연습 앱과 비슷해요.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
@@ -35,7 +35,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 </head>
 <body>
 <style>
-.brand{text-align:center;font-size:13px;font-weight:500;opacity:.9;letter-spacing:.04em;margin:6px 0 18px}
+.brand{text-align:center;font-size:13px;font-weight:500;opacity:.9;letter-spacing:.04em;margin:6px 0 6px}.ptitle{text-align:center;font-size:24px;font-weight:700;line-height:1.4;margin:0 0 18px;letter-spacing:-.02em}
 .opts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
 .opt{display:flex;align-items:center;gap:14px;width:100%;background:var(--cream);color:var(--ink);border-radius:22px;padding:12px 16px;font-size:16.5px;font-weight:500;text-align:left;box-shadow:0 8px 20px rgba(70,28,12,.12);transition:transform .12s}
 .opt:active{transform:scale(.985)}
@@ -148,9 +148,11 @@ var W=[
  {k:'do',t:'눈물이 나면',why:'참으려 할수록 더 나와요.',how:[['하던 걸\n멈춰요','stop','입을 다물고 있어요','멈추기'],['커피 식히듯\n"후—" 한 번','breath','숨을 끝까지 내쉬었어요','후—'],['서원을 봐요\n서원이 기다려요','mic','서두르지 않았어요','서원 보기']]},
  {k:'do',t:'웃음이 터지면',why:'긴장이 풀리는 좋은 신호예요.',how:[['참지 말고\n그대로 웃어요','smile','입을 가리지 않았어요','웃기'],['옆 사람을 보고\n같이 웃어요','arm','눈이 마주쳤어요','같이 웃기'],['가라앉으면\n다시 이어가요','check','30초쯤 지나 숨이 편해졌어요','이어가기']]},
  {k:'do',t:'서약문이 기억 안 나면',why:'긴장하면 외운 게 안 떠올라요. 그래서 종이가 있어요.',how:[['종이를\n봐요','paper','외우려 하지 않았어요','종이'],['그래도 막히면\n서원을 봐요','mic','고개를 들었어요','서원 보기'],['불러주는 구절을\n따라 읽어요','voice','들은 말을 그대로 말했어요','따라 읽기']]}]},
-{id:'forget',g:'가장 많이 묻는 걱정',mc:'못 채운 건 사전 미팅에서 하나씩 같이 확인해요.',plan:['식 전에 끝낼 일 체크','대기실 파우치 체크'],q:'뭔가 빠뜨릴 것 같아요',tag:'준비',ic:'list',c:'할 일이 머릿속에만\n있어서 그래요',s:'적어둔 걸\n체크만 해요',meta:'목록 2개 · 약 2분',end:'못 채운 건\n서원과 같이 채워요',endx:'사전 미팅에서 하나씩 같이 확인해요.',steps:[
- {k:'check',t:'식 전에 끝낼 일',why:'한 줄씩 누르면 체크돼요.',key:'must',items:['서원이 문자로 보낸 준비 리스트 적어 보내기','입장곡 · 행진곡 · 축가 반주 정해서 홀에 전달하기','서약서 고르기, 성혼선언문 읽을 사람 정하기','축사 · 축가 하는 분 이름과 관계를 서원에게 알려주기','가방 들어줄 사람, 축의대 맡을 사람 정하기','혼주 가이드를 부모님께 드리기']},
- {k:'check',t:'신부 대기실 파우치',why:'당일엔 먹고 마실 틈이 거의 없어요.',key:'pouch',items:['간식 (초콜릿, 견과류, 젤리)','빨대, 작은 생수','손수건 2장 (하나는 신랑 주머니에)','밴드, 옷핀, 양면테이프','립 제품, 기름종이','낮은 여분 신발']}]},
+{id:'forget',g:'가장 많이 묻는 걱정',mc:'못 채운 건 사전 미팅에서 하나씩 같이 확인해요.',plan:['한 달 전에 할 일','2주 전에 할 일','1주 전에 할 일','전날 할 일'],q:'뭔가 빠뜨릴 것 같아요',tag:'준비',ic:'list',c:'할 일이 머릿속에만\n있어서 그래요',s:'시기별로 적어둔 걸\n체크만 해요',meta:'목록 4개 · 약 3분',end:'못 채운 건\n서원과 같이 채워요',endx:'사전 미팅에서 하나씩 같이 확인해요.',steps:[
+ {k:'check',t:'한 달 전',why:'완벽하게 적지 않아도 돼요. 비운 칸은 사전 미팅에서 같이 채워요.',key:'fg0',items:[['올인원 준비 리스트 적어 보내기','서원이 문자로 보낸 리스트예요. 가볍게 적어 보내요'],['음악 정하기','화촉 점화 · 신랑 입장 · 신부 입장 · 행진, 이렇게 네 곡이에요'],['넣을 순서 정하기','예물 교환 · 혼인서약 · 축사 · 축가처럼 할 것만 골라요']]},
+ {k:'check',t:'2주 전',why:'새로 만들 건 없어요. 고르기만 하면 돼요.',key:'fg1',items:[['혼인서약서 · 성혼선언문 · 입장 멘트 고르기','성혼선언문은 누가 읽을지도 정해요'],['음악 파일 홀에 전달하기','입장곡 · 행진곡 · 축가 반주를 확정해서 보내요'],['축사 · 축가 하는 분 알려주기','이름과 관계, 원하는 소개를 서원에게 알려줘요']]},
+ {k:'check',t:'1주 전',why:'이름 한 명씩만 정해두면, 당일에 두 분이 챙길 일이 없어져요.',key:'fg2',items:[['사전 미팅과 리허설','입장 · 서약 · 행진을 서원과 같이 해봐요'],['혼주 가이드를 부모님께 드리기','부모님도 그날 순서를 미리 알 수 있어요'],['도와줄 사람 정하기','반지 담당 · 가방 들어줄 사람 · 축의대 맡을 사람'],['이름을 휴대폰 메모장에 적어두기','역할별 이름과 연락처를 한곳에 모아요']]},
+ {k:'check',t:'전날',why:'새로 준비할 건 없어요. 챙기고 일찍 자요.',key:'fg3',items:[['대기실 파우치 챙기기','간식 · 빨대 · 작은 생수 · 손수건 2장 · 밴드 · 옷핀'],['아침에 먹을 것 정해두기','바나나, 죽, 주먹밥처럼 부담 없는 것'],['일찍 자기','술은 피해요']]}]},
 {id:'parents',g:'가장 많이 묻는 걱정',mc:'서두르지 않고 기다려요. 필요하면 하객 박수로 그 시간을 채워요.',plan:['인사하고 안아드리기','눈물이 나면 할 일'],q:'부모님 인사 때 울 것 같아요',tag:'부모님 인사',ic:'arm',c:'부모님 얼굴을 보는 순간\n지난 시간이 한꺼번에 떠올라요',s:'울어도 되도록\n다음 동작을 정해둬요',meta:'동작 6개 · 약 2분',end:'울어도 괜찮아요.\n몸이 기억해요',endx:'인사하고, 안아드리기. 이 한 동작만 기억해요.',steps:[
  {k:'do',t:'인사하고 안아드리기',why:'할 일이 정해져 있으면 울면서도 움직여요.',how:[['부모님 앞에 서서\n두 발을 붙여요','feet','신부 측 먼저, 그다음 신랑 측이에요','서기'],['깊이\n인사해요','bow','천천히 숙였다 올라왔어요','인사'],['두 팔을 벌려\n꼭 안아드려요','arm','인사에서 안기까지 멈추지 않았어요','안기']]},
  {k:'do',t:'눈물이 나면 이렇게',why:'눈물은 막는다고 막아지지 않아요.',how:[['참지 말고\n그대로 둬요','smile','숨을 참고 있지 않아요','그대로'],['신랑이 손수건으로\n닦아줘요','hands','손수건이 신랑 주머니에 있어요','손수건'],['"후—" 한 번 내쉬고\n다음 인사로 가요','breath','숨을 끝까지 내쉬었어요','후—']]}]},
@@ -206,12 +208,12 @@ var G=[
  {t:'어떻게 움직일지 모르겠어요',sub:'걸음 · 인사 · 아버지와 입장',ic:'steps',ids:['walk','bow','father']},
  {t:'떨리거나 울까 봐 걱정이에요',sub:'입장 전 떨림 · 서약 · 부모님 인사',ic:'breath',ids:['shake','vow','parents']},
  {t:'실수할까 봐 걱정이에요',sub:'삐끗했을 때 · 하객 챙기기',ic:'smile',ids:['mistake','guest']},
- {t:'빠뜨릴까 봐 걱정이에요',sub:'준비물 · 컨디션 · 식이 끝난 뒤',ic:'list',ids:['forget','cond','after']}
+ {t:'빠뜨릴까 봐 걱정이에요',sub:'시기별 준비 · 컨디션 · 식이 끝난 뒤',ic:'list',ids:['forget','cond','after']}
 ];
 function wi(id){for(var i=0;i<W.length;i++)if(W[i].id===id)return i}
 function optHTML(icn,t,sub,ok,attr){return '<button class="opt'+(ok?' ok':'')+'" '+attr+'><span class="ic">'+I[icn]+'</span><span>'+t+'<small>'+sub+'</small></span><em>'+(ok?'✓':'›')+'</em></button>'}
 function home(){clearT();P=null;sh.scrollTop=0;
- sh.innerHTML='<div class="pg" style="padding-bottom:44px"><div class="brand">프리미엄 결혼식 사회자 현모양처 • 서원</div>'+card('하나만 골라주세요','지금 가장 걱정되는 건\n무엇인가요?','고르면 원인 → 해결 방법 → 연습 순서로 안내해요.')+'<div class="opts">'+G.map(function(g,i){var ok=g.ids.every(function(d){return S.solved[d]});return optHTML(g.ic,g.t,g.sub,ok,'data-g="'+i+'"')}).join('')+'</div><div class="foot serif">결혼식, 무조건 잘 끝나요.</div></div>';
+ sh.innerHTML='<div class="pg" style="padding-bottom:44px"><div class="brand">프리미엄 결혼식 사회자 현모양처 • 서원</div><div class="ptitle serif">편안해지는 결혼식 연습실</div>'+card('하나만 골라주세요','지금 가장 걱정되는 건\n무엇인가요?','고르면 원인 → 해결 방법 → 연습 순서로 안내해요.')+'<div class="opts">'+G.map(function(g,i){var ok=g.ids.every(function(d){return S.solved[d]});return optHTML(g.ic,g.t,g.sub,ok,'data-g="'+i+'"')}).join('')+'</div><div class="foot serif">결혼식, 무조건 잘 끝나요.</div></div>';
  setCTA('',null);
  Array.prototype.forEach.call(sh.querySelectorAll('.opt'),function(o){o.onclick=function(){pick(+o.dataset.g)}})}
 function pick(gi){var g=G[gi];if(g.ids.length===1)return cause(wi(g.ids[0]));

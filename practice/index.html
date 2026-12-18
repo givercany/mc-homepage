@@ -272,8 +272,10 @@ var ROL=[['hwa','화촉 점화'],['esc','함께 입장 · 부케 전달'],['flow
 var RIN='flex:1;min-width:0;font:inherit;font-size:16px;padding:14px;border-radius:16px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff';
 
 var LSEEN=false;
-function letter(){clearT();P=null;LSEEN=true;rhLoad();var n=dleft(),td=n===0;
- var nm=(RN.g&&RN.b)?RN.g+'님, '+RN.b+'님':'두 분';
+function lname(s){s=String(s||'').replace(/\s+/g,'').replace(/(님|씨|군|양)+$/,'');return s.replace(/[<>&"']/g,'')}
+function letter(){try{letter0()}catch(e){LSEEN=true;home()}}
+function letter0(){clearT();P=null;LSEEN=true;try{rhLoad()}catch(e){}var n=dleft(),td=n===0;
+ var g=lname(RN.g),b=lname(RN.b),nm=(g&&b)?g+'님, '+b+'님':'우리 신랑, 신부님';
  var tip=function(ic,t,d,x){return '<div style="display:flex;gap:12px;margin-top:16px;align-items:flex-start"><span style="flex:0 0 46px;height:46px;border-radius:50%;background:#F3E6DC;display:flex;align-items:center;justify-content:center">'+I[ic].replace('<svg','<svg width="26" height="26"')+'</span><div><b style="font-size:16px">'+t+'</b><div style="font-size:14.5px;line-height:1.75;margin-top:2px">'+d+'</div>'+(x?'<div style="font-size:12.5px;color:#9a7d6f;margin-top:3px">'+x+'</div>':'')+'</div></div>'};
  sh.scrollTop=0;sh.innerHTML='<div class="pg" style="padding-bottom:120px"><div class="brand">프리미엄 결혼식 사회자 현모양처 • 서원</div>'+
  '<div style="background:#FBF6EE;color:#4a3329;border-radius:22px;padding:26px 22px 24px;box-shadow:0 10px 30px rgba(0,0,0,.18);font-family:\'Gowun Batang\',serif;background-image:repeating-linear-gradient(transparent 0 33px,rgba(163,90,68,.10) 33px 34px)">'+

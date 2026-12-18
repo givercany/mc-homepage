@@ -307,7 +307,9 @@ function rh0(){clearT();P=null;var had=rhLoad();
  Array.prototype.forEach.call(sh.querySelectorAll('.rho'),function(e){e.onclick=function(){var k=e.dataset.o;RO[k]=!RO[k];e.classList.toggle('on');e.querySelector('b').textContent=RO[k]?'✓ 있어요':'없어요';$('#rol').textContent=rhOrder().map(function(s){return s.t}).join(' → ')}});
  setCTA(had&&nm?'바로 리허설 시작':'리허설 시작',function(){RN.g=($('#rg').value||'').trim();RN.b=($('#rb').value||'').trim();RN.e=($('#re').value||'').trim();rhSave();RL=rhOrder();rhs(0)})}
 function rmc(s){var e=(RN.e||'아버님').replace(/^아버지$/,'아버님').replace(/^어머니$/,'어머님'),en=/님$/.test(e)?e:e+'님';return s.replace(/\{G\}/g,RN.g||'○○').replace(/\{B\}/g,RN.b||'○○').replace(/\{BR\}/g,RO.esc?'신부님, '+en+'과 함께 입장하겠습니다!':'신부 입장!').replace(/\{E\}/g,en)}
-function rspeak(t){try{var u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function rvoice(){try{var v=speechSynthesis.getVoices().filter(function(x){return /^ko/i.test(x.lang)});return v.filter(function(x){return /male|남|InJoon|Hyunsu|Minsu|Jun|Bong|Seoyun-?M/i.test(x.name)&&!/female|여/i.test(x.name)})[0]||null}catch(e){return null}}
+function rspeak(t){try{var u=new SpeechSynthesisUtterance(t),m=rvoice();u.lang='ko-KR';u.rate=.95;if(m){u.voice=m;u.pitch=1}else{u.pitch=.55}speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){}}catch(e){}
 var RK={m:['🎤','사회자'],s:['🎵','이 말 뒤에 음악이 나와요'],g:['🚶','이 말이 들리면 움직여요']};
 function rhs(i){var s=RL[i],ls=s.L.map(function(l){return [l[0],rmc(l[1])]});
  var go=ls.filter(function(l){return l[0]==='g'}),rest=ls.filter(function(l){return l[0]!=='g'});

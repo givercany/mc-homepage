@@ -33,7 +33,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 #nx:active{transform:scale(.98)}#nx.wait{opacity:.55}
 #pv{flex:0 0 88px;border:1.5px solid rgba(255,255,255,.55);color:#fff;font-weight:500;font-size:15px}
 #gc::placeholder{color:rgba(255,255,255,.75);letter-spacing:.04em}
-.rho.on{background:#fff;color:var(--t)}.rho:not(.on){background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border:1.5px dashed rgba(255,255,255,.5)}#rg::placeholder,#rb::placeholder{color:rgba(255,255,255,.75)}.rho b{font-size:14px}
+.rho.on{background:#fff;color:var(--t)}.rho:not(.on){background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border:1.5px dashed rgba(255,255,255,.5)}#rg::placeholder,#rb::placeholder,#re::placeholder{color:rgba(255,255,255,.75)}.rho b{font-size:14px}
 </style>
 </head>
 <body>
@@ -213,10 +213,10 @@ var G=[
 ];
 function wi(id){for(var i=0;i<W.length;i++)if(W[i].id===id)return i}
 function optHTML(icn,t,sub,ok,attr){return '<button class="opt'+(ok?' ok':'')+'" '+attr+'><span class="ic">'+I[icn]+'</span><span>'+t+'<small>'+sub+'</small></span><em>'+(ok?'✓':'›')+'</em></button>'}
-function home(){clearT();P=null;sh.scrollTop=0;
- sh.innerHTML='<div class="pg" style="padding-bottom:44px"><div class="brand">프리미엄 결혼식 사회자 현모양처 • 서원</div><div class="ptitle serif">편안해지는 결혼식 연습실</div>'+(function(){var n=dleft();return n===null?'':'<div style="text-align:center;margin:-2px 0 12px"><span style="display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:5px 14px;font-size:13.5px;font-weight:700">'+(n>0?'결혼식까지 D-'+n:n===0?'오늘 결혼식이에요. 무조건 잘 끝나요':'결혼 축하드려요')+'</span></div>'})()+card('하나만 골라주세요','지금 가장 걱정되는 건\n무엇인가요?','고르면 원인 → 해결 방법 → 연습 순서로 안내해요.')+'<div class="opts">'+G.map(function(g,i){var ok=g.ids.every(function(d){return S.solved[d]});return optHTML(g.ic,g.t,g.sub,ok,'data-g="'+i+'"')}).join('')+'</div><button class="opt rhb" id="rhb" style="margin-top:14px;background:#fff;color:var(--t);justify-content:center;font-weight:700">▶ 실제 결혼식처럼 리허설 해보기</button><div class="foot serif">결혼식, 무조건 잘 끝나요.</div></div>';
+function home(){clearT();P=null;sh.scrollTop=0;var dn=dleft();if(dn!==null&&dn>=0&&dn<=1&&!LSEEN)return letter();
+ sh.innerHTML='<div class="pg" style="padding-bottom:44px"><div class="brand">프리미엄 결혼식 사회자 현모양처 • 서원</div><div class="ptitle serif">편안해지는 결혼식 연습실</div>'+(function(){var n=dleft();return n===null?'':'<div style="text-align:center;margin:-2px 0 12px"><span style="display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:5px 14px;font-size:13.5px;font-weight:700">'+(n>0?'결혼식까지 D-'+n:n===0?'오늘 결혼식이에요. 무조건 잘 끝나요':'결혼 축하드려요')+'</span><div style="font-size:12.5px;opacity:.85;margin-top:6px">'+(function(){var w=wdGet(),e=new Date(w.getFullYear(),w.getMonth(),w.getDate()+GRACE);return (e.getMonth()+1)+'월 '+e.getDate()+'일까지 열려요'})()+'</div>'+(n>=0&&n<=1?'<button id="lagain" style="margin-top:8px;font:inherit;font-size:13px;background:#fff;color:var(--t);border:0;border-radius:99px;padding:6px 14px;font-weight:700">✉ 서원의 편지 다시 보기</button>':'')+'</div>'})()+card('하나만 골라주세요','지금 가장 걱정되는 건\n무엇인가요?','고르면 원인 → 해결 방법 → 연습 순서로 안내해요.')+(function(){var t=0;G.forEach(function(g){if(g.ids.every(function(d){return S.solved[d]}))t++});return t?'<div style="text-align:center;font-size:13.5px;margin-top:14px;font-weight:700">5개 중 '+t+'개 해결했어요</div>':''})()+'<div class="opts">'+G.map(function(g,i){var ok=g.ids.every(function(d){return S.solved[d]}),k=g.ids.filter(function(d){return S.solved[d]}).length;return optHTML(g.ic,g.t,(k&&!ok?g.ids.length+'개 중 '+k+'개 해결 · ':'')+g.sub,ok,'data-g="'+i+'"')}).join('')+'</div><button class="opt rhb" id="rhb" style="margin-top:14px;background:#fff;color:var(--t);justify-content:center;font-weight:700">▶ 실제 결혼식처럼 리허설 해보기</button><div class="foot serif">결혼식, 무조건 잘 끝나요.</div></div>';
  setCTA('',null);
- Array.prototype.forEach.call(sh.querySelectorAll('.opt[data-g]'),function(o){o.onclick=function(){pick(+o.dataset.g)}});$('#rhb').onclick=rh0}
+ Array.prototype.forEach.call(sh.querySelectorAll('.opt[data-g]'),function(o){o.onclick=function(){pick(+o.dataset.g)}});$('#rhb').onclick=rh0;var la=$('#lagain');if(la)la.onclick=letter}
 function pick(gi){var g=G[gi];if(g.ids.length===1)return cause(wi(g.ids[0]));
  frame(['순서','움직임','떨림 · 눈물','실수','준비'][gi],card('한 번 더 골라주세요','어떤 게\n가장 걱정되나요?')+'<div class="opts">'+g.ids.map(function(d){var w=W[wi(d)];return optHTML(w.ic,w.q,w.meta.split(' · ').pop(),S.solved[d],'data-i="'+wi(d)+'"')}).join('')+'</div>');
  setCTA('',null);
@@ -270,18 +270,48 @@ var RH=[
 var RO={hwa:1,esc:1,flower:0,ring:1,decl:0,speech:0,song:1,cake:0,video:0},RN={g:'',b:'',e:''},RL=[];
 var ROL=[['hwa','화촉 점화'],['esc','함께 입장 · 부케 전달'],['flower','화동 · 화견'],['ring','예물 교환'],['decl','성혼선언'],['speech','축사'],['song','축가'],['cake','케이크 커팅'],['video','부모님 감사영상']];
 var RIN='flex:1;min-width:0;font:inherit;font-size:16px;padding:14px;border-radius:16px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff';
-function rh0(){clearT();P=null;
- frame('리허설',card('실제 대본 그대로','사회자 말을 듣고\n그대로 움직여 봐요','두 분 식에 있는 순서만 켜주세요. 이름을 넣으면 멘트에 들어가요.')+
- '<div style="margin-top:16px;display:flex;flex-direction:column;gap:10px">'+ROL.map(function(x){return '<button class="opt rho'+(RO[x[0]]?' on':'')+'" data-o="'+x[0]+'" style="justify-content:space-between"><span>'+x[1]+'</span><b>'+(RO[x[0]]?'✓ 있어요':'없어요')+'</b></button>'}).join('')+
- '<div style="display:flex;gap:10px"><input id="rg" placeholder="신랑 이름" value="'+RN.g+'" style="'+RIN+'"><input id="rb" placeholder="신부 이름" value="'+RN.b+'" style="'+RIN+'"></div><input id="re" placeholder="함께 입장하는 분 (예: 아버님)" value="'+RN.e+'" style="'+RIN+'"></div>');
- Array.prototype.forEach.call(sh.querySelectorAll('.rho'),function(e){e.onclick=function(){var k=e.dataset.o;RO[k]=!RO[k];e.classList.toggle('on');e.querySelector('b').textContent=RO[k]?'✓ 있어요':'없어요'}});
- setCTA('리허설 시작',function(){RN.g=($('#rg').value||'').trim();RN.b=($('#rb').value||'').trim();RN.e=($('#re').value||'').trim();RL=RH.filter(function(s){return !s.o||RO[s.o]});rhs(0)})}
+
+var LSEEN=false;
+function letter(){clearT();P=null;LSEEN=true;rhLoad();var n=dleft(),td=n===0;
+ var nm=(RN.g&&RN.b)?RN.g+'님, '+RN.b+'님':'두 분';
+ var tip=function(ic,t,d,x){return '<div style="display:flex;gap:12px;margin-top:16px;align-items:flex-start"><span style="flex:0 0 46px;height:46px;border-radius:50%;background:#F3E6DC;display:flex;align-items:center;justify-content:center">'+I[ic].replace('<svg','<svg width="26" height="26"')+'</span><div><b style="font-size:16px">'+t+'</b><div style="font-size:14.5px;line-height:1.75;margin-top:2px">'+d+'</div>'+(x?'<div style="font-size:12.5px;color:#9a7d6f;margin-top:3px">'+x+'</div>':'')+'</div></div>'};
+ sh.scrollTop=0;sh.innerHTML='<div class="pg" style="padding-bottom:120px"><div class="brand">프리미엄 결혼식 사회자 현모양처 • 서원</div>'+
+ '<div style="background:#FBF6EE;color:#4a3329;border-radius:22px;padding:26px 22px 24px;box-shadow:0 10px 30px rgba(0,0,0,.18);font-family:\'Gowun Batang\',serif;background-image:repeating-linear-gradient(transparent 0 33px,rgba(163,90,68,.10) 33px 34px)">'+
+ '<div style="font-size:12.5px;letter-spacing:.18em;color:#B5674A;font-family:Pretendard,sans-serif;font-weight:700">'+(td?'결혼식 당일 · 편지':'결혼식 전날 · 편지')+'</div>'+
+ '<div style="font-size:21px;font-weight:700;margin-top:10px;line-height:1.6">'+nm+',<br>'+(td?'드디어 오늘이에요.':'드디어 내일이네요.')+'</div>'+
+ '<p style="font-size:15.5px;line-height:2.15;margin:12px 0 0">준비하시느라 정말 수고 많으셨어요.<br>결혼식이 처음이다 보니 긴장되는 게 당연해요.<br>하지만 '+(td?'오늘은':'내일은')+' 분명히 잘 끝날 거예요.</p>'+
+ '<p style="font-size:15.5px;line-height:2.15;margin:10px 0 0">결혼식을 즐기실 수 있도록,<br><b>청심환보다 더 효과 좋을 수 있는 3가지</b>를 준비했어요.</p>'+
+ tip('eye','1. 시선은 멀리, 넓게','등장 전, 오신 하객분들을 천천히 둘러보세요. 두 분을 축하하러 온 얼굴들을 눈과 마음에 담아주세요.','전체가 보이면 어떤 일이 벌어질지 예측할 수 있어서 뇌가 안정을 느껴요.')+
+ tip('breath','2. 숨 4 · 5 · 6','코로 4초 마시고, 5초 멈추고, 6초 동안 입으로 길게 내쉬어요.','길게 내쉬는 게 핵심이에요.')+
+ tip('smile','3. 웃으면서 힘차게 등장','이왕 하는 거 자신 있게 들어가세요. 모두가 두 분을 응원하고 있어요. 떨리면 사회자를 바라보세요. 사회자는 두 분 편이에요.','')+
+ '<p style="font-size:15.5px;line-height:2.15;margin:18px 0 0">무슨 일이 생겨도 결혼식은 잘 흘러가요.<br>두 분은 즐기기만 하세요.<br>'+(td?'오늘':'내일')+' 가장 행복한 하루 보내세요!</p>'+
+ '<div style="text-align:right;margin-top:16px;font-size:14px">프리미엄 결혼식 사회자<br><b style="font-size:17px">현모양처 서원</b> 드림</div></div>'+
+ '<button id="lbr" class="opt" style="margin-top:16px;background:#fff;color:var(--t);justify-content:center;font-weight:700">숨 4 · 5 · 6 같이 하기</button></div>';
+ $('#lbr').onclick=function(){cause(wi('shake'))};
+ setCTA('연습실로 가기',home)}
+function rhLoad(){try{var o=JSON.parse(localStorage.getItem('hmyc_rh')||'null');if(o){for(var k in o.o)RO[k]=o.o[k];for(k in o.n)RN[k]=o.n[k];return true}}catch(e){}return false}
+function rhSave(){try{localStorage.setItem('hmyc_rh',JSON.stringify({o:RO,n:RN}))}catch(e){}}
+function rhOrder(){return RH.filter(function(s){return !s.o||RO[s.o]})}
+function rh0(){clearT();P=null;var had=rhLoad();
+ var nm=(RN.g&&RN.b)?RN.g+' ♥ '+RN.b+'의 결혼식':'';
+ var list=rhOrder().map(function(s){return s.t}).join(' → ');
+ frame('리허설',card(had&&nm?'다시 오셨네요':'실제 대본 그대로',had&&nm?nm+'\n그대로 이어서 해볼까요?':'사회자 말을 듣고\n그대로 움직여 봐요','보통 이 순서로 진행돼요. 잘 모르겠으면 그대로 시작하세요.')+
+ '<div style="margin-top:14px;font-size:13.5px;line-height:1.7;background:rgba(255,255,255,.12);border-radius:16px;padding:12px 14px" id="rol">'+list+'</div>'+
+ '<div style="display:flex;gap:10px;margin-top:12px"><input id="rg" placeholder="신랑 이름" value="'+RN.g+'" style="'+RIN+'"><input id="rb" placeholder="신부 이름" value="'+RN.b+'" style="'+RIN+'"></div>'+
+ '<button id="rmore" style="margin-top:14px;width:100%;font:inherit;font-size:14.5px;background:none;border:0;color:#fff;text-decoration:underline;text-underline-offset:4px">▽ 우리 식은 순서가 조금 달라요</button>'+
+ '<div id="rbox" hidden><div style="margin-top:10px;display:flex;flex-direction:column;gap:10px">'+ROL.map(function(x){return '<button class="opt rho'+(RO[x[0]]?' on':'')+'" data-o="'+x[0]+'" style="justify-content:space-between"><span>'+x[1]+'</span><b>'+(RO[x[0]]?'✓ 있어요':'없어요')+'</b></button>'}).join('')+
+ '<input id="re" placeholder="함께 입장하는 분 (예: 아버님)" value="'+RN.e+'" style="'+RIN+'"></div></div>');
+ $('#rmore').onclick=function(){var b=$('#rbox');b.hidden=!b.hidden;this.textContent=(b.hidden?'▽':'△')+' 우리 식은 순서가 조금 달라요'};
+ Array.prototype.forEach.call(sh.querySelectorAll('.rho'),function(e){e.onclick=function(){var k=e.dataset.o;RO[k]=!RO[k];e.classList.toggle('on');e.querySelector('b').textContent=RO[k]?'✓ 있어요':'없어요';$('#rol').textContent=rhOrder().map(function(s){return s.t}).join(' → ')}});
+ setCTA(had&&nm?'바로 리허설 시작':'리허설 시작',function(){RN.g=($('#rg').value||'').trim();RN.b=($('#rb').value||'').trim();RN.e=($('#re').value||'').trim();rhSave();RL=rhOrder();rhs(0)})}
 function rmc(s){var e=(RN.e||'아버님').replace(/^아버지$/,'아버님').replace(/^어머니$/,'어머님'),en=/님$/.test(e)?e:e+'님';return s.replace(/\{G\}/g,RN.g||'○○').replace(/\{B\}/g,RN.b||'○○').replace(/\{BR\}/g,RO.esc?'신부님, '+en+'과 함께 입장하겠습니다!':'신부 입장!').replace(/\{E\}/g,en)}
 function rspeak(t){try{var u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 var RK={m:['🎤','사회자'],s:['🎵','이 말 뒤에 음악이 나와요'],g:['🚶','이 말이 들리면 움직여요']};
 function rhs(i){var s=RL[i],ls=s.L.map(function(l){return [l[0],rmc(l[1])]});
- var lh=ls.map(function(l){var k=RK[l[0]],go=l[0]==='g';return '<div style="text-align:left;padding:10px 12px;border-radius:14px;margin-top:8px;'+(go?'background:var(--t);color:#fff':'background:rgba(163,90,68,.07)')+'"><div style="font-size:12px;font-weight:700;opacity:.85;margin-bottom:3px">'+k[0]+' '+k[1]+'</div><div style="font-size:15.5px;line-height:1.55">“'+l[1]+'”</div></div>'}).join('');
- frame('리허설 '+(i+1)+' / '+RL.length,'<div class="card"><span class="pill">'+s.t+' · 사회자가 이렇게 말해요</span>'+lh+'<button id="rsp" style="margin-top:12px;font:inherit;font-size:13.5px;border:1px solid rgba(163,90,68,.35);background:none;color:var(--t);border-radius:99px;padding:7px 14px">▶ 소리로 듣기 (기계 음성)</button></div><div class="rows" style="margin-top:12px"><div class="rw lab"><i>눈</i><span><small>어디를 봐요</small>'+rmc(s.eye)+'</span></div><div class="rw lab"><i>몸</i><span><small>무엇을 해요</small>'+rmc(s.body)+'</span></div></div>',bar(RL.length,i+1));
+ var go=ls.filter(function(l){return l[0]==='g'}),rest=ls.filter(function(l){return l[0]!=='g'});
+ var gh=go.map(function(l){return '<div style="font-family:\'Gowun Batang\',serif;font-weight:700;font-size:22px;line-height:1.5;margin-top:10px;color:var(--t)">“'+l[1]+'”</div>'}).join('');
+ var rh=rest.length?'<details style="margin-top:14px;text-align:left"><summary style="font-size:13.5px;color:var(--sub,#8a6f62);cursor:pointer;list-style:none;text-align:center">▽ 앞뒤 사회자 멘트 보기</summary>'+ls.map(function(l){var k=RK[l[0]];return '<div style="padding:9px 12px;border-radius:12px;margin-top:8px;background:'+(l[0]==='g'?'rgba(163,90,68,.16)':'rgba(163,90,68,.06)')+'"><div style="font-size:12px;font-weight:700;color:var(--t);margin-bottom:2px">'+k[0]+' '+k[1]+'</div><div style="font-size:14.5px;line-height:1.55">“'+l[1]+'”</div></div>'}).join('')+'</details>':'';
+ frame('리허설 '+(i+1)+' / '+RL.length,'<div class="card"><span class="pill">'+s.t+'</span><div style="font-size:13px;font-weight:700;color:var(--t);margin-top:12px">🚶 사회자가 이렇게 말하면 움직여요</div>'+gh+rh+'<button id="rsp" style="margin-top:12px;font:inherit;font-size:13px;border:1px solid rgba(163,90,68,.35);background:none;color:var(--t);border-radius:99px;padding:6px 13px">▶ 소리로 듣기 (기계 음성)</button></div><div class="rows" style="margin-top:12px"><div class="rw lab"><i>눈</i><span><small>어디를 봐요</small>'+rmc(s.eye)+'</span></div><div class="rw lab"><i>몸</i><span><small>무엇을 해요</small>'+rmc(s.body)+'</span></div></div>',bar(RL.length,i+1));
  $('#rsp').onclick=function(){rspeak(ls.map(function(l){return l[1].replace(/…/g,' ')}).join(' '))};
  setCTA(i<RL.length-1?'했어요 · 다음 순서':'리허설 끝',function(){try{speechSynthesis.cancel()}catch(e){}i<RL.length-1?rhs(i+1):rhend()},{prev:i>0?function(){rhs(i-1)}:null})}
 function rhend(){try{speechSynthesis.cancel()}catch(e){}

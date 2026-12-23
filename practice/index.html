@@ -5,6 +5,12 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>편안해지는 결혼식 연습실</title>
+<meta name="theme-color" content="#A35A44">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="결혼식 연습실">
 <meta name="claude:search" content="결혼식 사회자 현모양처가 신랑·신부에게 주는 홈 연습 프로그램. 열면 지금 가장 걱정되는 것 하나를 고르고, 왜 그런지와 해결 방법을 그림과 함께 본 뒤, 그 걱정을 푸는 연습을 한 화면에 한 동작씩 그림과 '잘하고 있는지 확인하는 기준'을 보며 따라 해요. 순서, 움직임, 떨림과 눈물, 실수, 준비 다섯 가지 걱정을 다뤄요. 부드러운 테라코타 바탕에 크림색 카드와 명조 제목. 웨딩 리허설 가이드, 연습 앱과 비슷해요.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
@@ -94,6 +100,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 // 저장소가 막힌 환경(미리보기·일부 인앱 브라우저)에서도 멈추지 않게: 안 되면 이번 방문 동안만 기억
 var LS=(function(){var m={},ok=false;try{window.localStorage.setItem('_t','1');window.localStorage.removeItem('_t');ok=true}catch(e){}return{getItem:function(k){var v=null;if(ok){try{v=window.localStorage.getItem(k)}catch(e){}}return v!=null?v:(k in m?m[k]:null)},setItem:function(k,v){m[k]=String(v);if(ok){try{window.localStorage.setItem(k,v)}catch(e){}}}}})();
 var S={solved:{},chk:{}};
+var DEMO=/[?&#]demo/.test(location.search+location.hash);
+function buy(){location.href='../shop/'}
+function lock(){frame('무료 체험',card('여기부터는 구매 후 열려요','연습 '+W.length+'개와 리허설이\n모두 열려요','가이드북 PDF와 함께 49,000원이에요. 받아보고 3일 안에 만족스럽지 않으면 100% 환불해드려요.'));setCTA('구매 안내 보기',buy)}
 function save(){try{LS.setItem('hmyc2',JSON.stringify(S))}catch(e){}}
 function load(){try{return JSON.parse(LS.getItem('hmyc2')||'{}')}catch(e){return{}}}
 var $=function(s){return document.querySelector(s)};
@@ -234,7 +243,7 @@ function wi(id){for(var i=0;i<W.length;i++)if(W[i].id===id)return i}
 function optHTML(icn,t,sub,ok,attr){return '<button class="opt'+(ok?' ok':'')+'" '+attr+'><span class="ic">'+I[icn]+'</span><span>'+t+'<small>'+sub+'</small></span><em>'+(ok?'✓':'›')+'</em></button>'}
 function home(){clearT();P=null;sh.scrollTop=0;if(HST){HST=false;HSKIP=true;try{history.back()}catch(e){HSKIP=false}}var dn=dleft();if(dn===1&&!LSEEN){var lk='hmyc_lt_'+wdGet().toDateString(),seen=false;try{seen=LS.getItem(lk)==='1';LS.setItem(lk,'1')}catch(e){}if(!seen)return letter();}
  if(!MCG())return mcAsk();
- sh.innerHTML='<div class="pg" style="padding-bottom:44px"><div class="brand">프리미엄 결혼식 사회자 현모양처 • 서원</div><div class="ptitle serif">편안해지는 결혼식 연습실</div>'+(function(){var n=dleft();return n===null?'':'<div style="text-align:center;margin:-2px 0 12px"><span style="display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:5px 14px;font-size:13.5px;font-weight:700">'+(n>0?'결혼식까지 D-'+n:n===0?'오늘 결혼식이에요. 무조건 잘 끝나요':'결혼 축하드려요')+'</span><div style="font-size:12.5px;opacity:.85;margin-top:6px">'+(function(){var w=wdGet(),e=new Date(w.getFullYear(),w.getMonth(),w.getDate()+GRACE);return (e.getMonth()+1)+'월 '+e.getDate()+'일까지 열려요'})()+'</div>'+(n===1?'<button id="lagain" style="margin-top:8px;font:inherit;font-size:13px;background:#fff;color:var(--t);border:0;border-radius:99px;padding:6px 14px;font-weight:700">✉ 서원의 편지 다시 보기</button>':'')+'</div>'})()+recHTML()+card(REC?'또는 직접 골라요':'하나만 골라주세요','지금 가장 걱정되는 건\n무엇인가요?','고르면 원인 → 해결 방법 → 연습 순서로 안내해요.')+(function(){var t=0;W.forEach(function(w){if(S.solved[w.id])t++});return t?'<div style="margin-top:14px;text-align:center;font-size:13.5px;font-weight:700">연습 '+W.length+'개 중 '+t+'개 했어요'+(t===W.length?' · 다 했어요 ✓':'')+'<div style="height:6px;border-radius:6px;background:rgba(255,255,255,.25);margin:8px 18px 0;overflow:hidden"><div style="height:100%;width:'+Math.round(t/W.length*100)+'%;background:#fff;border-radius:6px"></div></div></div>':''})()+'<div class="opts">'+G.map(function(g,i){var ok=g.ids.every(function(d){return S.solved[d]}),k=g.ids.filter(function(d){return S.solved[d]}).length;return optHTML(g.ic,g.t,(k&&!ok?g.ids.length+'개 중 '+k+'개 해결 · ':'')+g.sub,ok,'data-g="'+i+'"')}).join('')+'</div><button class="opt rhb" id="rhb" style="margin-top:14px;background:#fff;color:var(--t);justify-content:center;font-weight:700">▶ 실제 결혼식처럼 리허설 해보기</button><div class="foot serif">결혼식, 무조건 잘 끝나요.</div><button class="mcl" id="mcl">'+(MCO()?'우리 사회자: 다른 분':'우리 사회자: 서원')+' · 바꾸기</button></div>';
+ sh.innerHTML='<div class="pg" style="padding-bottom:44px"><div class="brand">프리미엄 결혼식 사회자 현모양처 • 서원</div><div class="ptitle serif">편안해지는 결혼식 연습실</div>'+(function(){var n=dleft();return n===null?'':'<div style="text-align:center;margin:-2px 0 12px"><span style="display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:5px 14px;font-size:13.5px;font-weight:700">'+(n>0?'결혼식까지 D-'+n:n===0?'오늘 결혼식이에요. 무조건 잘 끝나요':'결혼 축하드려요')+'</span><div style="font-size:12.5px;opacity:.85;margin-top:6px">'+(function(){var w=wdGet(),e=new Date(w.getFullYear(),w.getMonth(),w.getDate()+GRACE);return (e.getMonth()+1)+'월 '+e.getDate()+'일까지 열려요'})()+'</div>'+(n===1?'<button id="lagain" style="margin-top:8px;font:inherit;font-size:13px;background:#fff;color:var(--t);border:0;border-radius:99px;padding:6px 14px;font-weight:700">✉ 서원의 편지 다시 보기</button>':'')+'</div>'})()+recHTML()+card(REC?'또는 직접 골라요':'하나만 골라주세요','지금 가장 걱정되는 건\n무엇인가요?','고르면 원인 → 해결 방법 → 연습 순서로 안내해요.')+(function(){var t=0;W.forEach(function(w){if(S.solved[w.id])t++});return t?'<div style="margin-top:14px;text-align:center;font-size:13.5px;font-weight:700">연습 '+W.length+'개 중 '+t+'개 했어요'+(t===W.length?' · 다 했어요 ✓':'')+'<div style="height:6px;border-radius:6px;background:rgba(255,255,255,.25);margin:8px 18px 0;overflow:hidden"><div style="height:100%;width:'+Math.round(t/W.length*100)+'%;background:#fff;border-radius:6px"></div></div></div>':''})()+'<div class="opts">'+G.map(function(g,i){var ok=g.ids.every(function(d){return S.solved[d]}),k=g.ids.filter(function(d){return S.solved[d]}).length;return optHTML(g.ic,g.t,(k&&!ok?g.ids.length+'개 중 '+k+'개 해결 · ':'')+g.sub,ok,'data-g="'+i+'"')}).join('')+'</div><button class="opt rhb" id="rhb" style="margin-top:14px;background:#fff;color:var(--t);justify-content:center;font-weight:700">▶ 실제 결혼식처럼 리허설 해보기</button><div class="foot serif">결혼식, 무조건 잘 끝나요.</div><button class="mcl" id="mcl">'+(MCO()?'우리 사회자: 다른 분':'우리 사회자: 서원')+' · 바꾸기</button>'+'<div style="text-align:center;margin-top:6px">'+(DEMO?'<a href="../shop/" style="color:#fff;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px;padding:0 8px;font-size:14.5px">구매 안내 보기 ›</a><a href="./" style="color:#fff;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px;padding:0 8px;font-size:14.5px">비밀번호가 있어요 ›</a>':'<a href="https://open.kakao.com/o/sDh56s7g" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px;padding:0 8px;font-size:14.5px">막히는 게 있으면 서원에게 카카오톡 ›</a>')+'</div>'+((DEMO||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone)?'':'<details style="margin:4px 0 0;text-align:center;font-size:13.5px;opacity:.92"><summary style="list-style:none;min-height:44px;display:inline-flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:4px">홈 화면에 추가하면 바로 열려요 · 방법 보기</summary><div style="background:rgba(255,255,255,.14);border-radius:14px;padding:12px 14px;line-height:1.7;text-align:left"><b>아이폰</b> 사파리 아래 공유 버튼 → 홈 화면에 추가<br><b>안드로이드</b> 크롬 오른쪽 위 ⋮ → 홈 화면에 추가<br>한 번 열어 두면 식장에서 인터넷이 약해도 열려요.</div></details>')+'</div>';
  setCTA('',null);$('#mcl').onclick=mcAsk;var rc=$('#rec');if(rc)rc.onclick=function(){if(REC.rh)rh0();else cause(wi(REC.id))};
  Array.prototype.forEach.call(sh.querySelectorAll('.opt[data-g]'),function(o){o.onclick=function(){pick(+o.dataset.g)}});$('#rhb').onclick=rh0;var la=$('#lagain');if(la)la.onclick=letter}
 function pick(gi){var g=G[gi];if(g.ids.length===1)return cause(wi(g.ids[0]));
@@ -242,13 +251,14 @@ function pick(gi){var g=G[gi];if(g.ids.length===1)return cause(wi(g.ids[0]));
  setCTA('',null);
  Array.prototype.forEach.call(sh.querySelectorAll('.opt'),function(o){o.onclick=function(){cause(+o.dataset.i)}})}
 function fstart(){var n=dleft();return n===null||n>21?0:n>7?1:n>1?2:3}
-function cause(i){var w=W[i];P={w:i,i:-1};
+function cause(i){var w=W[i];if(DEMO&&w.id!=='shake')return lock();P={w:i,i:-1};
  frame(w.tag,'<div class="card"><span class="pill">왜 그럴까요?</span><div class="ill">'+I[w.ic]+'</div><div class="tt" style="font-size:18px;font-weight:400">'+br(w.c)+'</div></div><div class="arrow">↓</div><div class="card sol"><span class="pill" style="background:var(--t);color:#fff">그래서 이렇게 해요</span><div class="tt">'+br(w.s)+'</div><div class="plan">'+w.plan.map(function(x,i){return '<div><i>'+(i+1)+'</i>'+x+'</div>'}).join('')+'</div><div class="meta">'+w.meta+'</div></div>',bar(w.steps.length,0));
  setCTA('시작하기',function(){go(w.id==='forget'?fstart():0)})}
 function go(i){clearT();var w=W[P.w];if(i>=w.steps.length)return fin();if(i<0)return cause(P.w);P.i=i;step()}
 function fin(){var w=W[P.w];S.solved[w.id]=true;save();P.i=w.steps.length;frame(w.tag,'<div class="endw"><div class="disc">'+I.check+'</div><div class="et">'+br(w.end)+'</div><p>'+w.endx+'</p><div class="okl" style="margin-top:22px"><b>'+(MCO()?'사회자에게 이렇게 부탁해 두세요':'당일에 서원은')+'</b>'+(MCO()?ASK[w.id]||'':w.mc)+'</div></div>',bar(w.steps.length,w.steps.length));
  var nx=recPick(),nid=nx&&nx.id?nx.id:null;if(!nid&&!(nx&&nx.rh)){G.forEach(function(g){if(!nid&&g.ids.indexOf(w.id)>-1)g.ids.forEach(function(d){if(!nid&&!S.solved[d])nid=d})})}
- if(nx&&nx.rh&&!nid)setCTA('다음: 리허설 해보기',rh0);else if(nid)setCTA('다음 연습: '+W[wi(nid)].tag,function(){cause(wi(nid))});else setCTA('다른 걱정 보기',home)}
+ if(nx&&nx.rh&&!nid)setCTA('다음: 리허설 해보기',rh0);else if(nid)setCTA('다음 연습: '+W[wi(nid)].tag,function(){cause(wi(nid))});else setCTA('다른 걱정 보기',home);if(DEMO)setCTA('전체 연습 열기 · 49,000원',buy)}
+
 function step(){var w=W[P.w],s=w.steps[P.i],n=w.steps.length,b='',btn='다음',fn=function(){go(P.i+1)},O={prev:function(){go(P.i-1)}};
  if(s.k==='do'){var m=s.how.length;
   b=card('지금 할 일',s.t,s.why)+'<div class="mid"><div class="road" id="rd">'+s.how.map(function(x,i){return (i?'<em>›</em>':'')+'<span class="'+(i?'':'on')+'">'+x[3]+'</span>'}).join('')+'</div><div class="stage"><div class="disc" id="dc">'+I[s.how[0][1]]+'</div></div><div class="now" id="nw">'+br(s.how[0][0])+'</div>'+okl(s.how[0][2])+'<button class="mcl" id="skp" style="margin-top:14px">이 연습은 건너뛰기</button></div>';btn='했어요';
@@ -298,7 +308,7 @@ var ROL=[['hwa','화촉 점화'],['esc','함께 입장 · 부케 전달'],['flow
 var RIN='flex:1;min-width:0;font:inherit;font-size:16px;padding:14px;border-radius:16px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff';
 
 // ── 우리 사회자: 서원(s) / 다른 분(o) ──
-function MCG(){try{return LS.getItem('hmyc_mc')||''}catch(e){return window.__mc||''}}
+function MCG(){if(DEMO)return 'o';try{return LS.getItem('hmyc_mc')||''}catch(e){return window.__mc||''}}
 function MCO(){return MCG()==='o'}
 var ASK={order:'"막이 바뀔 때마다 다음 순서를 말로 먼저 알려주세요."',walk:'"박수를 먼저 모은 뒤에 입장 신호를 주세요."',shake:'"문 앞에서 시작 신호를 주세요. 순서를 잊으면 말로 이끌어 주세요."',vow:'"서약이 막히면 다음 구절을 작게 불러주세요."',oops:'"돌발 상황이 생기면 멘트로 자연스럽게 넘겨주세요."',mistake:'"실수가 나오면 다 같이 웃을 수 있게 한마디 해주세요."',forget:'"사전 미팅 때 빠진 준비가 없는지 같이 확인해 주세요."',parents:'"부모님 인사 때는 서두르지 말고 기다려 주세요."',bow:'"인사할 때마다 먼저 신호를 주세요."',father:'"건네는 순서를 멘트로 먼저 안내해 주세요."',guest:'"폐식 때 기념 촬영 순서와 식사 장소를 안내해 주세요."',cond:'"당일 몇 분 전에 오시는지, 어디서 만나는지 알려주세요."',after:'"식이 끝난 뒤 저희가 챙길 일이 있으면 미리 알려주세요."',guide:'"순서마다 먼저 말로 알려주세요."'};
 var MCR=[[/서원은 예식 50분 전에 도착해 있어요\./g,'사회자가 몇 분 전에 오는지 미리 물어봐 두세요.'],[/부모님 곁은 서원이 챙겨요\./g,'부모님 인사 순서는 사회자가 안내해요.'],[/나머지는 서원이 곁에서 챙겨요\./g,'나머지는 사회자와 도와주는 분들께 맡겨요.'],[/비운 칸은 사전 미팅에서 같이 채워요\./g,'비운 칸은 사회자와 미팅할 때 같이 채워요.'],[/서원이 문자로 보낸 리스트예요\. 가볍게 적어 보내요/g,'사회자가 양식을 주면 그 양식에, 없으면 메모장에 적어 보내요'],[/올인원 준비 리스트 적어 보내기/g,'식순 · 음악 · 소개할 분 정리해 사회자에게 보내기'],[/서원이/g,'사회자가'],[/서원은/g,'사회자는'],[/서원을/g,'사회자를'],[/서원과/g,'사회자와'],[/서원/g,'사회자']];
@@ -319,7 +329,7 @@ function recPick(){var n=dleft();if(n===null)return null;var L,why;
  else{L=['forget','order','guide'];why='아직 여유 있어요. 준비 목록부터 봐요'}
  for(var i=0;i<L.length;i++){if(L[i]==='RH'){if(!S.chk.rhdone)return{rh:1,why:why}}else if(!S.solved[L[i]])return{id:L[i],why:why}}
  return{done:1,why:why}}
-function recHTML(){REC=recPick();if(!REC)return '';var n=dleft(),d=n>0?'D-'+n:n===0?'오늘':'식 이후';
+function recHTML(){if(DEMO){REC={id:'shake',why:''};return '<button class="rec" id="rec"><b>무료 체험 · 약 1분</b><span>'+W[wi('shake')].q+' ›</span><small>이 연습 하나를 끝까지 해볼 수 있어요. 나머지는 구매 후 열려요.</small></button>'}REC=recPick();if(!REC)return '';var n=dleft(),d=n>0?'D-'+n:n===0?'오늘':'식 이후';
  if(REC.done){REC=null;return '<div class="rec" style="text-align:center"><b>오늘 할 연습 · '+d+'</b><span>이 시기에 할 연습은 다 했어요 ✓</span><small>걱정되는 게 남았다면 아래에서 골라요</small></div>'}
  var t,m;if(REC.rh){t='실제 결혼식처럼 리허설 해보기';m='사회자 말을 듣고 그대로 움직여요'}else{var w=W[wi(REC.id)];t=w.q;m=w.meta}
  return '<button class="rec" id="rec"><b>오늘은 이것부터 · '+d+'</b><span>'+t+' ›</span><small>'+REC.why+' · '+m+'</small></button>'}
@@ -347,7 +357,7 @@ function letter0(){clearT();P=null;LSEEN=true;try{rhLoad()}catch(e){}var n=dleft
 function rhLoad(){try{var o=JSON.parse(LS.getItem('hmyc_rh')||'null');if(o){for(var k in o.o)RO[k]=o.o[k];for(k in o.n)RN[k]=o.n[k];return true}}catch(e){}return false}
 function rhSave(){try{LS.setItem('hmyc_rh',JSON.stringify({o:RO,n:RN}))}catch(e){}}
 function rhOrder(){return RH.filter(function(s){return !s.o||RO[s.o]})}
-function rh0(){clearT();P=null;var had=rhLoad();
+function rh0(){if(DEMO)return lock();clearT();P=null;var had=rhLoad();
  var nm=(RN.g&&RN.b)?RN.g+' ♥ '+RN.b+'의 결혼식':'';
  var list=rhOrder().map(function(s){return s.t}).join(' → ');
  frame('리허설',card(had&&nm?'다시 오셨네요':'실제 대본 그대로',had&&nm?nm+'\n그대로 이어서 해볼까요?':'사회자 말을 듣고\n그대로 움직여 봐요','보통 이 순서로 진행돼요. 잘 모르겠으면 그대로 시작하세요.')+
@@ -387,7 +397,7 @@ function hc(s){var x=5381;for(var i=0;i<s.length;i++)x=((x*33)^s.charCodeAt(i))>
 var PRE=[1535227400,105067107],GRACE=7;
 function d0(){var t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())}
 function wdGet(){try{var s=LS.getItem('hmyc_wd');if(!s)return null;var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2])}catch(e){return null}}
-function okd(){var w=wdGet();if(!w)return false;return d0()<=new Date(w.getFullYear(),w.getMonth(),w.getDate()+GRACE)}
+function okd(){if(DEMO)return true;var w=wdGet();if(!w)return false;return d0()<=new Date(w.getFullYear(),w.getMonth(),w.getDate()+GRACE)}
 function dleft(){var w=wdGet();return w?Math.round((w-d0())/864e5):null}
 function parseCode(v){v=v.replace(/[\s.\-\/!~,_*#@년월일]/g,'').toUpperCase();var m=v.match(/^(.*?)(\d{8}|\d{6}|\d{4})$/);if(!m||PRE.indexOf(hc(m[1]))<0)return null;
  var t=d0(),y,mo,da;if(m[2].length===8){y=+m[2].slice(0,4);mo=+m[2].slice(4,6);da=+m[2].slice(6)}else if(m[2].length===6){y=2000+(+m[2].slice(0,2));mo=+m[2].slice(2,4);da=+m[2].slice(4)}else{mo=+m[2].slice(0,2);da=+m[2].slice(2);y=t.getFullYear()}
@@ -396,11 +406,13 @@ function parseCode(v){v=v.replace(/[\s.\-\/!~,_*#@년월일]/g,'').toUpperCase()
  if(new Date(w.getFullYear(),w.getMonth(),w.getDate()+GRACE)<t)return 'past';
  if((w-t)/864e5>400)return null;return w}
 function gate(){sh.scrollTop=0;
- sh.innerHTML='<div class="pg"><div class="brand">프리미엄 결혼식 사회자 현모양처 • 서원</div><div class="ptitle serif">편안해지는 결혼식 연습실</div>'+(wdGet()?card('결혼 축하드려요','연습실 이용 기간이\n끝났어요','결혼식 다음 주까지 열려 있었어요. 두 분의 새 시작을 응원해요.'):card('구매하신 분만 들어올 수 있어요','비밀번호를\n입력해 주세요','카카오톡으로 받으신 비밀번호예요. 한 번만 넣으면 결혼식 다음 주까지 열려요.'))+'<input id="gc" autocomplete="off" autocapitalize="characters" placeholder="비밀번호 입력" style="margin-top:18px;width:100%;box-sizing:border-box;font:inherit;font-size:18px;text-align:center;letter-spacing:.12em;padding:16px;border-radius:18px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;outline:none"><div id="ge" style="text-align:center;font-size:14px;margin-top:10px;min-height:20px"></div><div class="foot serif">결혼식, 무조건 잘 끝나요.</div></div>';
+ sh.innerHTML='<div class="pg"><div class="brand">프리미엄 결혼식 사회자 현모양처 • 서원</div><div class="ptitle serif">편안해지는 결혼식 연습실</div>'+(wdGet()?card('결혼 축하드려요','연습실 이용 기간이\n끝났어요','결혼식 다음 주까지 열려 있었어요. 두 분의 새 시작을 응원해요.'):card('구매하신 분만 들어올 수 있어요','비밀번호를\n입력해 주세요','카카오톡으로 받으신 비밀번호예요. 한 번만 넣으면 결혼식 다음 주까지 열려요.'))+'<input id="gc" autocomplete="off" autocapitalize="characters" placeholder="비밀번호 입력" style="margin-top:18px;width:100%;box-sizing:border-box;font:inherit;font-size:18px;text-align:center;letter-spacing:.12em;padding:16px;border-radius:18px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;outline:none"><div id="ge" style="text-align:center;font-size:14px;margin-top:10px;min-height:20px"></div><div style="text-align:center;margin-top:14px;line-height:1.2"><a href="?demo=1" style="color:#fff;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px;padding:0 8px;font-size:14.5px;font-weight:700">아직 구매 전이라면 · 1분 무료 체험 ›</a><br><a href="../shop/" style="color:#fff;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px;padding:0 8px;font-size:14.5px">소개 보기</a><a href="https://open.kakao.com/o/sDh56s7g" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px;padding:0 8px;font-size:14.5px">비밀번호를 잊었어요</a></div><div class="foot serif">결혼식, 무조건 잘 끝나요.</div></div>';
  var go=function(){var w=parseCode($('#gc').value||'');if(w&&w!=='past'){try{LS.setItem('hmyc_wd',w.getFullYear()+'-'+(w.getMonth()+1)+'-'+w.getDate())}catch(e){}home()}else{$('#ge').textContent=w==='past'?'결혼식 날짜가 이미 지난 비밀번호예요.':'비밀번호가 맞지 않아요. 카카오톡으로 받은 비밀번호를 다시 확인해 주세요.'}};
  $('#gc').onkeydown=function(e){if(e.key==='Enter')go()};setCTA('들어가기',go)}
 function start(d){var a=load(),k;for(k in a)if(k in S)S[k]=a[k];if(d)for(k in d)if(k in S)S[k]=d[k];if(okd())home();else gate()}
 try{var H=window.claude&&window.claude.hot;if(H&&H.snapshot)H.snapshot(function(){return S});if(H&&H.ready)H.ready(start);else start(null)}catch(e){start(null)}
+
+if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 </script>
 </body>
 </html>

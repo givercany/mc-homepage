@@ -5,6 +5,12 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>편안해지는 결혼식 연습실</title>
+<meta name="theme-color" content="#A35A44">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="결혼식 연습실">
 <meta name="claude:search" content="결혼식 사회자 현모양처가 신랑·신부에게 주는 홈 연습 프로그램. 열면 지금 가장 걱정되는 것 하나를 고르고, 왜 그런지와 해결 방법을 그림과 함께 본 뒤, 그 걱정을 푸는 연습을 한 화면에 한 동작씩 그림과 '잘하고 있는지 확인하는 기준'을 보며 따라 해요. 순서, 움직임, 떨림과 눈물, 실수, 준비 다섯 가지 걱정을 다뤄요. 부드러운 테라코타 바탕에 크림색 카드와 명조 제목. 웨딩 리허설 가이드, 연습 앱과 비슷해요.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
@@ -435,12 +441,14 @@ function parseCode(v){v=v.replace(/[\s.\-\/!~,_*#@년월일]/g,'').toUpperCase()
  if(new Date(w.getFullYear(),w.getMonth(),w.getDate()+GRACE)<t)return 'past';
  if((w-t)/864e5>400)return null;return w}
 function gate(){sh.scrollTop=0;
- sh.innerHTML='<div class="pg"><div class="brand">프리미엄 결혼식 사회자 현모양처 • 서원</div><div class="ptitle serif">편안해지는 결혼식 연습실</div>'+(wdGet()?card('결혼 축하드려요','연습실 이용 기간이\n끝났어요','결혼식 다음 주까지 열려 있었어요. 두 분의 새 시작을 응원해요.'):card('구매하신 분만 들어올 수 있어요','비밀번호를\n입력해 주세요','카카오톡으로 받으신 비밀번호예요. 한 번만 넣으면 결혼식 다음 주까지 열려요.'))+'<input id="gc" autocomplete="off" autocapitalize="characters" placeholder="비밀번호 입력" style="margin-top:18px;width:100%;box-sizing:border-box;font:inherit;font-size:18px;text-align:center;letter-spacing:.12em;padding:16px;border-radius:18px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;outline:none"><div id="ge" style="text-align:center;font-size:14px;margin-top:10px;min-height:20px"></div>'+(DEMO?'<button class="mcl" id="gdm">‹ 무료 체험으로 돌아가기</button>':'')+'<div class="foot serif">결혼식, 무조건 잘 끝나요.</div></div>';
+ sh.innerHTML='<div class="pg"><div class="brand">프리미엄 결혼식 사회자 현모양처 • 서원</div><div class="ptitle serif">편안해지는 결혼식 연습실</div>'+(wdGet()?card('결혼 축하드려요','연습실 이용 기간이\n끝났어요','결혼식 다음 주까지 열려 있었어요. 두 분의 새 시작을 응원해요.'):card('구매하신 분만 들어올 수 있어요','비밀번호를\n입력해 주세요','카카오톡으로 받으신 비밀번호예요. 한 번만 넣으면 결혼식 다음 주까지 열려요.'))+'<input id="gc" autocomplete="off" autocapitalize="characters" placeholder="비밀번호 입력" style="margin-top:18px;width:100%;box-sizing:border-box;font:inherit;font-size:18px;text-align:center;letter-spacing:.12em;padding:16px;border-radius:18px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;outline:none"><div id="ge" style="text-align:center;font-size:14px;margin-top:10px;min-height:20px"></div><div style="text-align:center;margin-top:14px;line-height:1.2">'+(DEMO?'<button class="mcl" id="gdm" style="margin-top:0">‹ 무료 체험으로 돌아가기</button>':'<a href="?demo=1" style="color:#fff;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px;padding:0 8px;font-size:14.5px;font-weight:700">아직 구매 전이라면 · 2분 무료 체험 ›</a>')+'<br><a href="../shop/" style="color:#fff;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px;padding:0 8px;font-size:14.5px">소개 보기</a><a href="https://open.kakao.com/o/sDh56s7g" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px;padding:0 8px;font-size:14.5px">비밀번호를 잊었어요</a></div><div class="foot serif">결혼식, 무조건 잘 끝나요.</div></div>';
  var gd=$('#gdm');if(gd)gd.onclick=demoHome;
  var go=function(){var w=parseCode($('#gc').value||'');if(w&&w!=='past'){try{LS.setItem('hmyc_wd',w.getFullYear()+'-'+(w.getMonth()+1)+'-'+w.getDate())}catch(e){}home()}else{$('#ge').textContent=w==='past'?'결혼식 날짜가 이미 지난 비밀번호예요.':'비밀번호가 맞지 않아요. 카카오톡으로 받은 비밀번호를 다시 확인해 주세요.'}};
  $('#gc').onkeydown=function(e){if(e.key==='Enter')go()};setCTA('들어가기',go)}
 function start(d){var a=load(),k;for(k in a)if(k in S)S[k]=a[k];if(d)for(k in d)if(k in S)S[k]=d[k];if(okd())home();else if(DEMO)demoHome();else gate()}
 try{var H=window.claude&&window.claude.hot;if(H&&H.snapshot)H.snapshot(function(){return S});if(H&&H.ready)H.ready(start);else start(null)}catch(e){start(null)}
+
+if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 </script>
 </body>
 </html>

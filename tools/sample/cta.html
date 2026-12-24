@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>떨지 않고, 즐기게 되는 결혼식 가이드북</title>
+<style>
+@page { size: 148mm 210mm; margin: 13mm 12mm 14mm 12mm;
+  @bottom-center { content: counter(page); font-family: "Noto Sans CJK KR"; font-size: 9.5pt; color: #B5654A; }
+}
+@page cover { margin: 0; @bottom-center { content: none; } }
+@page full { margin: 0; @bottom-center { content: none; } }
+:root { --terra:#B5654A; --terra-l:#E9C9B8; --beige:#F6F0E7; --sand:#EADFCF; --ink:#2B211B; --mute:#5E4F44; }
+* { box-sizing: border-box; }
+html, body { margin:0; padding:0; }
+body { font-family: "Noto Sans CJK KR", sans-serif; color: var(--ink); font-size: 11.1pt; line-height: 1.8; font-weight: 500; letter-spacing: .02em; word-break: keep-all; }
+.serif { font-family: "Noto Serif CJK KR", serif; }
+section { break-before: page; }
+section:first-child { break-before: auto; }
+h1, h2, h3 { font-family: "Noto Serif CJK KR", serif; font-weight: 600; margin: 0; }
+.kicker { font-size: 8.9pt; letter-spacing: .16em; color: var(--terra); font-weight: 700; margin-bottom: 2.5mm; }
+h2 { font-size: 17.5pt; line-height: 1.4; letter-spacing: .01em; margin-bottom: 3.5mm; }
+h3 { font-size: 12.5pt; margin: 4mm 0 1.5mm; }
+p { margin: 0 0 3.2mm; }
+.lead { font-size: 11.5pt; }
+.mute { color: var(--mute); font-size: 10.1pt; }
+.rule { width: 12mm; height: 1.2mm; background: var(--terra); margin: 0 0 4mm; border-radius: 1mm; }
+.box { background: var(--beige); border-radius: 3mm; padding: 3.2mm 4mm; margin: 2.5mm 0; }
+.box.line { background: transparent; border: .35mm solid var(--terra-l); }
+.box.terra { background: var(--terra); color:#fff; }
+.say { border-left: 1mm solid var(--terra); padding: 1mm 0 1mm 3.5mm; margin: 2.5mm 0; font-family: "Noto Serif CJK KR", serif; font-size: 11.3pt; font-weight: 600; }
+.tag { display:inline-block; background: var(--terra-l); color: #7A3A26; font-size: 8.9pt; font-weight:700; padding: .3mm 2.2mm; border-radius: 3mm; margin-right: 1.5mm; vertical-align: middle; }
+ul, ol { margin: 0 0 2.4mm; padding-left: 4.8mm; }
+li { margin-bottom: 1.8mm; }
+table { width: 100%; border-collapse: collapse; font-size: 10.5pt; margin: 2mm 0 3mm; }
+td, th { padding: 2.4mm 2mm; vertical-align: top; border-bottom: .25mm solid var(--sand); text-align: left; }
+th { color: var(--terra); font-size: 9.5pt; }
+td.t { width: 16mm; font-weight: 700; color: var(--terra); white-space: nowrap; }
+.num { display:inline-flex; align-items:center; justify-content:center; width: 5.4mm; height: 5.4mm; border-radius: 50%; background: var(--terra); color:#fff; font-size: 8.4pt; font-weight:700; }
+.step { display:flex; align-items:flex-start; gap: 2.4mm; margin-bottom: 2.8mm; }
+.step .num { flex: 0 0 5.4mm; margin-top: .5mm; }
+.two { display:flex; gap: 3mm; }
+.two > div { flex: 1; }
+.check { padding-left: 5.5mm; }
+.check li { list-style: none; position: relative; }
+.check li::before { content: ""; position: absolute; left: -5mm; top: 1.5mm; width: 2.8mm; height: 2.8mm; border: .3mm solid var(--terra); border-radius: .6mm; }
+.lines div { border-bottom: .25mm solid var(--sand); height: 9mm; }
+
+/* worry-first blocks */
+.worry { background: var(--beige); border-radius: 4mm 4mm 4mm 1mm; padding: 3mm 4mm; margin: 0 0 3.5mm; font-family:"Noto Serif CJK KR",serif; font-size: 11.6pt; font-weight:600; position: relative; }
+.worry::before { content: "고객의 걱정"; display:block; font-family:"Noto Sans CJK KR"; font-size: 8.4pt; color: var(--terra); letter-spacing:.12em; font-weight:700; margin-bottom: .6mm; }
+.lbl { display:flex; align-items:center; gap: 2mm; font-size: 9.4pt; font-weight: 700; color: var(--terra); letter-spacing: .06em; margin: 4.2mm 0 1.8mm; }
+.lbl::after { content:""; flex:1; height:.25mm; background: var(--terra-l); }
+.picture { background: #FBF7F1; border: .35mm dashed var(--terra); border-radius: 3mm; padding: 3mm 4mm; margin: 1.5mm 0 2.5mm; font-family:"Noto Serif CJK KR",serif; font-size: 11pt; line-height: 1.65; }
+.with { font-size: 10.1pt; color: var(--mute); border-top: .25mm solid var(--sand); padding-top: 2mm; margin-top: 3mm; }
+.with b { color: var(--terra); }
+
+/* icons cards */
+.cards4 { display:grid; grid-template-columns: 1fr 1fr; gap: 3mm; margin-top: 2mm; }
+.card { background: var(--beige); border-radius: 3mm; padding: 3mm; text-align:center; }
+.card svg { width: 19mm; height: 19mm; }
+.card b { display:block; font-family:"Noto Serif CJK KR"; font-size: 12.5pt; margin: 1mm 0 .5mm; }
+.card span { font-size: 9.8pt; color: var(--mute); line-height:1.45; display:block; }
+.iconrow { display:flex; align-items:center; gap: 3mm; margin: 2mm 0 2.5mm; }
+.iconrow svg { flex: 0 0 15mm; width:15mm; height:15mm; }
+
+/* acts */
+.acts { display:flex; gap: 1.6mm; margin: 3mm 0; }
+.act { flex:1; background: var(--beige); border-radius: 3mm; padding: 2.6mm 1.6mm; text-align: center; }
+.act .n { font-size: 8.4pt; color: var(--terra); font-weight: 700; }
+.act b { display:block; font-family:"Noto Serif CJK KR"; font-size: 13pt; margin: .5mm 0 1mm; }
+.act span { font-size: 9pt; color: var(--mute); line-height: 1.4; display:block; }
+.act.on { background: var(--terra); color:#fff; } .act.on .n, .act.on span { color:#fff; opacity:.9; }
+
+/* cover & dividers */
+.cover { page: cover; height: 210mm; background: var(--beige); position: relative; padding: 26mm 16mm; }
+.cover .top { font-size: 8.5pt; letter-spacing: .25em; color: var(--terra); font-weight: 700; }
+.cover h1 { font-size: 25pt; line-height: 1.35; margin-top: 18mm; }
+.cover h1 em { font-style: normal; color: var(--terra); }
+.cover .sub { margin-top: 7mm; font-size: 11.5pt; color: var(--mute); line-height: 1.7; }
+.cover .arc { position:absolute; right:-30mm; bottom: 30mm; width: 110mm; height:110mm; border-radius:50%; border: 1mm solid var(--terra-l); }
+.cover .arc2 { position:absolute; right:-10mm; bottom: 52mm; width: 70mm; height:70mm; border-radius:50%; background: var(--terra-l); opacity:.55; }
+.cover .brand { position:absolute; left:16mm; bottom: 20mm; font-family:"Noto Serif CJK KR"; font-size: 11pt; }
+.cover .brand small { display:block; font-family:"Noto Sans CJK KR"; font-size: 8.5pt; color: var(--mute); margin-top: 1mm; }
+.divider { page: full; height: 210mm; background: var(--terra); color: #fff; padding: 0 16mm; display:flex; flex-direction:column; justify-content:center; }
+.divider .no { font-size: 8.8pt; letter-spacing: .25em; opacity: .85; margin-bottom: 5mm; }
+.divider .q { font-family:"Noto Serif CJK KR"; font-size: 19pt; line-height:1.45; margin-bottom: 7mm; }
+.divider .q::before { content:"“"; display:block; font-size: 34pt; line-height: .8; opacity:.6; }
+.divider p { opacity: .95; font-size: 11.5pt; }
+.cutline { border-top: .4mm dashed var(--terra); margin: 0 0 3.5mm; padding-top: 1.5mm; font-size: 8.5pt; color: var(--terra); }
+.end { page: full; height: 210mm; background: var(--beige); padding: 30mm 16mm; position: relative; }
+.map { width: 100%; height: auto; display:block; margin: 1mm 0 2mm; }
+.ill { width:100%; height:auto; display:block; border-radius: 3mm; }
+.scene { margin: 1.5mm 0 3mm; }
+.scene .cap { font-family:"Noto Serif CJK KR",serif; font-size: 10.6pt; line-height:1.7; color: var(--ink); margin-top: 2mm; padding-left: 3mm; border-left: .8mm solid var(--terra-l); }
+.legend { display:grid; grid-template-columns: 1fr 1fr; gap: 1.6mm 4mm; font-size: 10pt; line-height:1.5; margin-top: 2mm; }
+.legend span.n { display:inline-flex; width:4.6mm; height:4.6mm; border-radius:50%; background:var(--terra); color:#fff; font-size:7.6pt; font-weight:700; align-items:center; justify-content:center; margin-right:1.5mm; vertical-align: 1px; }
+.spot { display:flex; gap:3mm; align-items:flex-start; margin-bottom: 3.2mm; }
+.spot .n { flex:0 0 6.5mm; height:6.5mm; border-radius:50%; background:var(--terra); color:#fff; font-weight:700; font-size:9.5pt; display:flex; align-items:center; justify-content:center; margin-top:.4mm; }
+.spot b.hook { font-family:"Noto Serif CJK KR",serif; color: var(--terra); font-size: 11.8pt; }
+.sq td:first-child { width: 17mm; }
+.sq td { font-size: 10.2pt; }
+.tight td, .tight th { padding: 1.5mm 2mm; }
+.acth { color: var(--terra); font-weight: 700; padding-top: 2.4mm !important; }
+.acth span { color: var(--mute); font-weight: 500; font-size: 9.2pt; margin-left: 1.5mm; }
+.sq em, .optk { font-style: normal; font-size: 7.6pt; color: #fff; background: var(--terra-l); color: var(--terra); border-radius: 2mm; padding: 0 1.4mm; font-weight: 700; }
+.sq td { font-size: 9.9pt; line-height: 1.6; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+.two h4 { font-size: 10.2pt; color: var(--terra); margin: 1.5mm 0 .5mm; }
+ul.chk { list-style: none; padding-left: 0; margin: 0 0 1mm; }
+ul.chk li { font-size: 9.9pt; line-height: 1.6; padding-left: 4.5mm; position: relative; margin-bottom: .6mm; }
+ul.chk li::before { content: ""; position: absolute; left: 0; top: 1.3mm; width: 2.6mm; height: 2.6mm; border: .3mm solid var(--terra); border-radius: .6mm; }
+.qa { margin-bottom: 3mm; }
+.qq { font-weight: 700; color: var(--ink); font-size: 10.8pt; line-height: 1.55; display:flex; gap: 2mm; }
+.qq span { flex: none; width: 5.2mm; height: 5.2mm; border-radius: 50%; background: var(--terra); color:#fff; font-size: 8.6pt; display:flex; align-items:center; justify-content:center; margin-top: .4mm; }
+.aa { font-size: 10.1pt; line-height: 1.7; color: var(--mute); padding-left: 7.2mm; margin-top: .8mm; }
+.toc td { padding: 1.1mm 2mm !important; }
+.gift { page: full; height: 210mm; background: var(--beige); padding: 0 18mm; display:flex; flex-direction:column; justify-content:center; text-align:center; }
+.gift .gno { font-size: 8.8pt; letter-spacing:.25em; color: var(--terra); font-weight:700; margin-bottom: 8mm; }
+.gift .gt { font-family:"Noto Serif CJK KR"; font-size: 20pt; line-height:1.5; color: var(--ink); }
+.gift .gline { width: 14mm; height: .6mm; background: var(--terra); margin: 8mm auto; }
+.gift p { font-size: 11.3pt; line-height: 1.9; }
+.gift p b { color: var(--terra); }
+.gift .gitems { margin-top: 8mm; display:flex; flex-direction:column; gap: 2.5mm; align-items:center; }
+.gift .gitems span { background:#fff; border: .3mm solid var(--terra-l); border-radius: 20mm; padding: 2mm 6mm; font-size: 10.2pt; color: var(--terra); }
+.gift .gsign { margin-top: 12mm; font-size: 9.5pt; color: var(--mute); }
+.assure { page: full; height: 210mm; background: var(--beige); padding: 18mm 15mm; }
+.promise { display:flex; justify-content:space-between; align-items:center; background:#fff; border-radius: 3mm; padding: 2.6mm 4mm; margin-bottom: 2mm; font-size: 10.6pt; }
+.promise span { color: var(--mute); }
+.promise b { color: var(--terra); font-family:"Noto Serif CJK KR",serif; font-size: 11.3pt; }
+.evtt { margin: 0; } .evtt td { border-bottom: .25mm solid var(--sand); padding: 2.2mm 0; vertical-align: middle; }
+.evtt td.ei { width: 50mm; padding-right: 3.5mm; } .evtt .ill { border-radius: 2.2mm; }
+.evtt .et { font-family: "Noto Serif CJK KR", serif; font-size: 10.8pt; line-height: 1.5; }
+.evtt .en { display:inline-block; width: 4.8mm; height: 4.8mm; line-height: 4.8mm; text-align:center; border-radius:50%; background: var(--terra); color:#fff; font-size:7.8pt; font-weight:700; margin-right:1.6mm; vertical-align: 1px; font-family: "Noto Sans CJK KR", sans-serif; }
+.evtt .ed { font-size: 9.6pt; line-height: 1.5; color: var(--mute); } .evtt .ec { font-size: 8.4pt; color: var(--terra); font-weight: 700; line-height: 1.6; }
+table.pick td { border-bottom: .25mm solid var(--terra-l); padding: 1.4mm 1mm; height: 7.4mm; } table.pick td.t { width: 22mm; }
+.vw { margin: 0 0 3.6mm; padding-bottom: 3mm; border-bottom: .25mm solid var(--sand); }
+.vw .vt { display:block; font-family: "Noto Serif CJK KR", serif; font-size: 11.2pt; color: var(--ink); margin-bottom: 1.4mm; }
+.vw .vs { font-size: 10.1pt; line-height: 1.7; margin-bottom: 1.3mm; padding-left: 1mm; }
+.vw .vl { display:inline-block; font-size: 7.8pt; font-weight:700; color: var(--terra); background: var(--beige); border-radius: 2mm; padding: 0 1.8mm; margin-right: 1.2mm; vertical-align: 1px; }
+.evtt .en { display:inline; width:auto; height:auto; line-height:inherit; background:none; color: var(--terra); font-size: inherit; font-weight:700; margin-right:.4mm; vertical-align: baseline; font-family: "Noto Serif CJK KR", serif; }
+
+/* ===== 6차 추가 ===== */
+:root{--a1:#B5654A;--a2:#5F7F5A;--a3:#B07A1E;--a4:#4F7488;}
+.acth.a1,.acth.a2,.acth.a3,.acth.a4{color:#fff !important;font-size:12.6pt;letter-spacing:.04em;padding:2.4mm 3mm !important;border-top:3.2mm solid #fff;border-bottom:none}
+.acth.a1{background:var(--a1)} .acth.a2{background:var(--a2)} .acth.a3{background:var(--a3)} .acth.a4{background:var(--a4)}
+.acth.a1 span,.acth.a2 span,.acth.a3 span,.acth.a4 span{color:#fff !important;opacity:.92;font-size:9.4pt}
+.acth.a0{background:var(--sand);color:var(--ink) !important;font-size:11pt;border-top:2mm solid #fff}
+.act.a1{border-top:1.8mm solid var(--a1)} .act.a2{border-top:1.8mm solid var(--a2)} .act.a3{border-top:1.8mm solid var(--a3)} .act.a4{border-top:1.8mm solid var(--a4)}
+.act .n{display:inline-block;color:#fff !important;border-radius:3mm;padding:.3mm 3.2mm;font-size:12.2pt !important;letter-spacing:.06em}
+.act.a1 .n{background:var(--a1)} .act.a2 .n{background:var(--a2)} .act.a3 .n{background:var(--a3)} .act.a4 .n{background:var(--a4)}
+.act .alias{display:block;font-size:8pt;color:var(--mute);margin-bottom:1mm;line-height:1.3}
+.actbar{display:flex;align-items:center;gap:2.6mm;border-radius:2.6mm;padding:1mm 3.4mm;margin:0 0 2.6mm;color:#fff}
+.actbar .no{font-family:"Noto Serif CJK KR",serif;font-weight:700;font-size:15pt;letter-spacing:.06em}
+.actbar .nm{font-family:"Noto Serif CJK KR",serif;font-weight:600;font-size:13pt}
+.actbar .sub{margin-left:auto;font-size:8.4pt;opacity:.95;text-align:right}
+.actpg .scene svg,.actpg svg.ill{width:82% !important;display:block;margin:0 auto}
+.actpg .lbl{margin:3.2mm 0 1.4mm}
+.tl svg.ill{width:64% !important;display:block;margin:0 auto}
+.tl table.tight td{padding:1.35mm 2mm}
+.tl .lbl{margin:3mm 0 1mm}
+.s20 .scene svg{width:54% !important}
+.pp svg.ill{width:72% !important;display:block;margin:0 auto}
+.pp td,.pp th{padding:1.9mm 2mm}
+.actbar.a1{background:var(--a1)} .actbar.a2{background:var(--a2)} .actbar.a3{background:var(--a3)} .actbar.a4{background:var(--a4)}
+.cpage .vname{display:inline-block;font-size:9pt;font-weight:700;color:#fff;background:var(--terra);border-radius:2mm;padding:.2mm 2.6mm;margin:2.4mm 0 1mm}
+.cpage .vname.bride{background:#8C5B6B} .cpage .vname.both{background:var(--a2)}
+.cpage .vp{font-family:"Noto Serif CJK KR",serif;font-size:11pt;line-height:1.75;margin:0 0 2.4mm;font-weight:500}
+.cpage .vp.sm{font-size:11pt;line-height:1.72;margin:0 0 2.2mm}
+.cpage .cdesc{font-size:9.8pt;line-height:1.6;color:var(--mute);background:var(--beige);border-radius:2.4mm;padding:1.6mm 3mm;margin-bottom:1mm}
+.cpage .cnote{font-size:8.4pt;color:var(--mute);margin-top:1.5mm}
+.cpage .dbox{border-top:.3mm solid var(--terra-l);padding-top:2mm;margin-top:2.2mm}
+.cpage .dbox:first-of-type{border-top:none;padding-top:0;margin-top:0}
+.cpage .dt{font-weight:700;font-size:10.4pt;color:var(--ink);margin-bottom:.6mm;line-height:1.45}
+.cpage .dn{display:inline-block;background:var(--terra);color:#fff;border-radius:2mm;padding:0 2mm;font-size:9pt;margin-right:1mm}
+.cpage .dh{font-size:8.8pt;color:var(--mute);margin-bottom:1mm}
+.aq{margin:0 0 3.2mm}
+.aqh{font-weight:700;color:var(--terra);font-size:10.6pt;margin:3.4mm 0 1.6mm;border-bottom:.3mm solid var(--terra-l);padding-bottom:.8mm}
+.aqt{font-size:10.2pt;font-weight:700;line-height:1.45}
+.aqs{font-size:8.6pt;color:var(--mute);line-height:1.4}
+.aqa{border-bottom:.3mm solid var(--sand);height:11.5mm}
+.mus{display:flex;flex-wrap:wrap;gap:1.2mm 2mm;margin-top:1mm;font-size:9.6pt}
+.mus span{font-weight:700;color:var(--terra)} .mus i{flex:0 0 17mm;border-bottom:.3mm solid var(--sand);height:7mm;margin-right:3mm}
+table.pickfin{width:100%;border-collapse:collapse}
+table.pickfin td{padding:3.4mm 2mm;border-bottom:.25mm solid var(--sand);font-size:10.4pt}
+table.pickfin td.wr{width:24mm;border-bottom:.3mm solid var(--terra)}
+.cpage.v1 .vp{font-size:10.2pt;line-height:1.6;margin-bottom:1.4mm}
+.cpage.v1 .sign{margin-top:2mm}
+.sign{text-align:right;margin-top:4mm;font-family:'Noto Serif CJK KR',serif;font-size:10.8pt;line-height:1.7;font-weight:600;color:var(--terra)}
+.sign.sm{margin-top:1.6mm;font-size:9.6pt}
+.end2{page:full;height:210mm;background:var(--beige);padding:24mm 16mm}
+
+
+.qq{font-size:11.4pt}.aa{font-size:10.9pt;line-height:1.72}.qa{margin-bottom:3.4mm}
+.sq td{font-size:10.7pt;line-height:1.55}.sq th{font-size:10pt}.acth span{font-size:9.8pt}
+.pband{background:var(--terra);color:#fff;border-radius:3mm;padding:2.2mm 4.4mm;margin:0 0 3.2mm;display:flex;gap:3.4mm;align-items:center}
+.pband span{flex:none;font-size:8.6pt;letter-spacing:.18em;opacity:.92;font-weight:700}
+.pband+.kicker{display:none}.tl .with,.pp .with{margin-top:1.6mm;padding:1.8mm 3mm;font-size:9.6pt;line-height:1.5}
+.tl table.tight td{padding:.9mm 2mm!important}.tl p{margin-bottom:1mm}.tl .lbl,.pp .lbl{margin:1.6mm 0 1mm}
+.pp .scene svg{max-height:34mm;width:auto;max-width:100%;display:block;margin:0 auto}.pp .box{padding:1.8mm 3mm}.pband b{font-family:"Noto Serif CJK KR",serif;font-size:11.8pt;line-height:1.4;font-weight:600}
+.mv{margin-bottom:3.4mm}.mv .iconrow{margin-bottom:1.6mm}.mv h2{font-size:14.5pt!important}
+.mv p{font-size:10.3pt;line-height:1.58;margin:0 0 1.4mm}
+.mv .scene{margin:1.4mm 0}.mv .scene svg{max-height:22mm;width:auto;max-width:100%;display:block;margin:0 auto}
+.mv .cap{font-size:9.4pt;margin-top:1mm}
+.mv .step,.mv li{font-size:10.2pt}
+.mv .box{font-size:10.4pt;padding:2mm 3mm}
+.mv hr{border:none;border-top:.3mm dashed var(--terra-l);margin:2mm 0 3mm}
+.cpage .vp,.cpage .vp.sm,.cpage.v1 .vp{font-size:12.2pt;line-height:1.75;margin:0 0 2.6mm}
+
+.road .lead2{font-size:11.8pt;line-height:1.7;margin:0 0 3mm}
+.road h2{font-size:15pt}
+.rg{margin:0 0 4mm}
+.rg .rgt{font-size:9.6pt;font-weight:700;color:var(--terra);letter-spacing:.04em;margin:0 0 1mm;display:flex;align-items:center;gap:1.6mm}
+.rg .rgt:after{content:"";flex:1;height:.3mm;background:var(--terra-l)}
+.road ul.check li{font-size:11.4pt;line-height:1.6;margin-bottom:2.2mm;padding-left:6mm}
+.road ul.check li::before{width:3.4mm;height:3.4mm;top:1.2mm;border-width:.4mm}
+.road ul.check li em{font-style:normal;font-size:8.4pt;font-weight:700;color:#fff;background:var(--terra);border-radius:2mm;padding:0 1.6mm;margin-left:1mm;white-space:nowrap}
+.road .tipbox{background:var(--beige);border-radius:3mm;padding:3mm 4mm;font-size:11pt;line-height:1.6;margin:1mm 0 2.6mm}
+.road .tipbox b{color:var(--terra)}
+.road .with2{border-top:.3mm solid var(--terra-l);padding-top:2.4mm;font-size:10.8pt;line-height:1.6;color:var(--mute)}
+.road .with2 b{color:var(--terra)}
+.road .faq{margin:2mm 0 3mm}.road .faq .fq{font-weight:700;font-size:10.8pt;margin:0}.road .faq .fa{font-size:10.6pt;line-height:1.6;color:var(--mute);margin:0 0 2mm}.road .faq .fh{font-size:9.6pt;font-weight:700;color:var(--terra);margin:0 0 1.4mm}
+.rmap{margin-top:2mm}
+.rph{display:flex;align-items:center;gap:2.4mm;color:#fff;border-radius:2.6mm;padding:1.6mm 3.4mm;margin:3mm 0 1.6mm;font-weight:700;font-size:10.4pt}
+.rph small{font-weight:500;font-size:8.8pt;opacity:.95;margin-left:auto}
+.rph.p1{background:var(--a1)}.rph.p2{background:var(--a2)}.rph.p3{background:var(--a3)}.rph.p4{background:var(--a4)}
+.rrow{display:flex;gap:3mm;align-items:baseline;border-bottom:.25mm solid var(--sand);padding:1.5mm 1mm;font-size:10.2pt;line-height:1.5}
+.rrow b{flex:0 0 24mm;color:var(--ink)}
+.rrow span{flex:1}.rrow i{flex:none;font-style:normal;font-size:9pt;color:var(--terra);font-weight:700}
+
+
+.hcards{display:flex;flex-direction:column;gap:3mm;margin-top:2.5mm}
+.hc{border:.35mm dashed var(--terra);border-radius:3mm;padding:2.6mm 3.4mm 2.4mm}
+.hc .hn{font-family:"Noto Serif CJK KR";font-weight:700;font-size:11.6pt;color:var(--terra);margin-bottom:.8mm}
+.hc .hl{font-size:9.6pt;line-height:1.62}
+.hc .hl b{color:var(--ink)}
+.hc .hf{margin-top:1.4mm;font-size:8.8pt;color:var(--mute);border-top:.25mm solid var(--sand);padding-top:1.2mm}
+.mcq td.t{width:41%;font-size:9.6pt;color:var(--terra)}
+.oops td.t{width:34%}
+.tm{border-left:.8mm solid var(--terra-l);padding:1.4mm 0 1.4mm 3mm;margin:0 0 2.6mm;font-size:9.8pt;line-height:1.66}
+.tm small{display:block;font-size:8.4pt;color:var(--terra);font-weight:700;margin-bottom:.4mm}
+
+.scp{font-size:9.5pt;line-height:1.62}
+.scp .sh{font-family:"Noto Serif CJK KR",serif;font-weight:700;font-size:11.4pt;color:var(--terra);border-top:.35mm solid var(--terra-l);padding-top:2mm;margin:3.2mm 0 1.2mm}
+.scp .ss{font-weight:700;font-size:9.8pt;color:var(--ink);margin:2.4mm 0 .6mm}
+.scp .sp{margin:0 0 .5mm}
+.scp .sc{font-size:8.6pt;color:var(--terra);margin:.6mm 0}
+.scp .sn{font-size:8.4pt;color:var(--mute);margin:.4mm 0}
+.scp .sq{background:var(--terra);color:#fff;border-radius:1.6mm;padding:1mm 2.4mm;margin:.8mm 0;font-weight:700}
+.scp .sk{font-size:8.8pt;color:var(--ink);margin:.6mm 0}
+.scp .sw{font-size:8.6pt;color:var(--mute);border-bottom:.25mm solid var(--sand);height:7mm;margin:.6mm 0 1mm}
+.scp .si td{padding:.6mm 1.5mm;font-size:9pt}
+.leg{display:flex;flex-direction:column;gap:1.6mm;margin:2mm 0}
+.leg div{font-size:9.6pt;line-height:1.55}
+</style>
+</head>
+<body>
+
+<!-- 표지 -->
+<section style="page:full;height:210mm;box-sizing:border-box;padding:11mm 13mm 8mm">
+  <div style="font-size:8.6pt;letter-spacing:.2em;color:var(--terra)">샘플 10쪽은 여기까지예요</div>
+  <h2 style="font-size:15pt;margin-top:1.5mm">나머지 106쪽에는<br>그날의 모든 장면이 있어요</h2>
+  <div class="rule"></div>
+  <table style="font-size:9.6pt">
+    <tr><td class="t">PART 1~6</td><td>순서 · 움직임 · 떨림 · 실수 · 준비 · 하객. 걱정마다 원인과 해결</td></tr>
+    <tr><td class="t">실제 대본</td><td>현모양처 서원이 실제 결혼식에서 쓰는 사회자 대본 전문. 이름만 채우면 우리 대본</td></tr>
+    <tr><td class="t">잘라 쓰는 카드</td><td>부모님 · 도우미 · 축사와 축가 하실 분께 그대로 보내는 카드</td></tr>
+    <tr><td class="t">서약 · 선언문</td><td>혼인서약서 5가지, 성혼선언문, 입장 멘트, 순서별 음악 추천. 고르기만 하면 돼요</td></tr>
+    <tr><td class="t">바로 쓰는 시트</td><td>우리 결혼식 한 장 요약 · 사회자에게 물어볼 질문 10 · Q&amp;A 15</td></tr>
+  </table>
+  <div class="box" style="margin-top:3mm"><b>+ 편안해지는 결혼식 연습실</b><br>휴대폰으로 걱정 하나를 고르면 원인 → 해결 → 연습까지. 실제 사회 멘트를 듣고 움직여 보는 리허설도 있어요.</div>
+  <div style="margin-top:4mm;text-align:center;background:var(--terra);color:#fff;border-radius:3mm;padding:4mm 3mm">
+    <div style="font-size:9.6pt;opacity:.92">가이드북 + 연습실, 두 가지를 한 번에</div><div style="margin-top:1mm"><span style="text-decoration:line-through;opacity:.75;font-size:12pt">79,000원</span> <span style="background:#fff;color:var(--terra);font-weight:700;font-size:9pt;border-radius:99px;padding:.4mm 2.4mm;margin-left:1.5mm;vertical-align:middle">38% 할인</span></div><div style="font-family:'Noto Serif CJK KR';font-size:20pt;font-weight:700;line-height:1.3">49,000원</div>
+    <div style="font-size:9.8pt;margin-top:1mm">받아보시고 3일 안에 만족스럽지 않으면 100% 환불해드려요</div>
+  </div>
+  <p style="text-align:center;font-size:8.6pt;color:var(--mute);margin-top:5mm">프리미엄 결혼식 사회자 현모양처 · 서원</p>
+</section></body></html>

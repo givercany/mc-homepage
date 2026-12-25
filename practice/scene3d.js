@@ -352,6 +352,17 @@ S.qClap={dur:5,hall:1,cam:stageCam(3.8,.25),f:t=>[mix(CP.G,{hl:'link',look:[sin(
 S.qWait={dur:6,hall:1,cam:()=>({c:[0,.95,5.2],d:3.4,yaw:PI-.4,p:.12}),f:t=>[{w:'G',z:5.3,x:-.31,yaw:PI,hl:'side',hr:'link',eye:t>2?.3:1},{w:'B',z:5.3,x:.3,yaw:PI,hr:'bq',hl:'side',gl:{w:'G',s:'r',p:.22},bq:'r'},mc({talk:tk(t)})],fx:()=>[{k:'pause'}],cap:()=>'그 자리에서 웃으며 기다려요'};
 S.qRing=mix(S.ring,{dur:6,f:t=>S.ring.f(1).map(c=>mix(c,{look:t>2.4?(c.w==='G'?[.4,1.45,SZ]:[-.4,1.5,SZ]):c.look,eye:t>2.4?.2:1})),ringAt:()=>['G','r'],fx:t=>t>2.4?[{k:'heart',w:'G'},{k:'heart',w:'B'}]:[],cap:t=>t<2.4?'들어간 데까지만 끼우고':'서로 보며 웃고 넘어가요',pov:null});
 
+// ── 내가 걷는 만큼 나아가는 버진로드 ── WK.n: 걸은 걸음, WK.of: 전체 걸음
+var WK={n:0,of:10,z:5.7,v:0,p:0,w:'G'};
+function wkZ(){var N=performance.now(),d=min(.1,max(0,(N-WK.p)/1000));WK.p=N;var end=WK.w==='G'?SZ:-2.1,to=lerp(5.7,end,cl(WK.n/WK.of)),dz=(to-WK.z)*(still?1:1-M.exp(-d*2.1));WK.z+=dz;WK.v=d>0?cl(abs(dz)/d/.9):0;return WK.z}
+S.me={dur:1e6,hall:1,live:1,cam:()=>({c:[0,1,WK.z],d:3.6,yaw:PI-.5,p:.14}),
+ f:t=>{var z=wkZ(),g=WK.w==='G',end=WK.n>=WK.of&&abs(z-(g?SZ:-2.1))<.25;return g?[{w:'G',x:0,z:z,yaw:end?0:PI,v:end?0:WK.v,gone:5.7-z,cyc:1.06,look:null},mc({talk:WK.n<1?.3:0})]:[{w:'B',x:0,z:z,yaw:PI,v:end?0:WK.v,gone:5.7-z,cyc:.78,hl:'bq',hr:'bq',bq:'r'},{w:'G',x:0,z:-3.35,yaw:0,look:[0,1.35,z],hl:end?'give':'side',eye:end?.25:1},mc()]},
+ fx:t=>WK.n>=WK.of?(WK.w==='G'?[{k:'clap'},{k:'petal'}]:[{k:'petal'},{k:'heart',w:'G'}]):[],
+ pov:t=>({w:WK.w,to:WK.w==='G'?(WK.n>=WK.of&&abs(WK.z-SZ)<.25?[0,1,2]:[0,1.35,WK.z-4]):[0,1.28,min(-3.35,WK.z-2)]})};
+// ── 하객 앞에서 서약 읽기 ──
+var VW={end:0,w:'G'};
+S.vowMe={dur:24,hall:1,live:1,cam:stageCam(4),f:t=>coupleLink({z:SZ,hr:'belly'},{z:SZ,hl:'bq'}).concat([mc()]),fx:()=>VW.end?[{k:'clap'},{k:'petal'}]:[],pov:t=>({w:VW.w,to:[1.5*sin(t*PI/12),1.02,-.2]})};
+
 /* ═════ 어떤 연습에 어떤 장면을 ═════ */
 var DO={
  walk:[['lookG','walkG','bow3'],['lookB','walkB','nodB'],['arm','sides','march']],
@@ -370,7 +381,7 @@ var DO={
 /* ═════ 한 장면 그리기 ═════ */
 var cur=null,cast={},t0=0,last=0,W=0,H=0,raf=0,pov=false,drag=0,camS=null,DPR=1,slowN=0,still=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 var ph={on:0,k:0,t:0,d:4,v:()=>{var e=cl((performance.now()-ph.t)/1000/ph.d);return ph.k===0?sm(0,1,e):ph.k===1?1:1-sm(0,1,e)}};
-var hint=null,view,capE,povB,EY=[0,0,9];
+var wasLive=false,hint=null,view,capE,povB,EY=[0,0,9];
 function build(){
  box3=document.createElement('div');box3.className='s3';box3.innerHTML='<div class="s3v"><canvas aria-hidden="true"></canvas><canvas role="img" aria-label="연습 동작을 보여주는 움직이는 3D 그림"></canvas><button class="s3p" type="button" hidden></button><span class="s3h">↔ 밀면 돌아가요</span></div><div class="s3c" hidden></div>';view=box3.children[0];
  cv3=view.children[0];cv2=view.children[1];capE=box3.children[1];povB=view.children[2];hint=view.children[3];g=cv2.getContext('2d');
@@ -457,7 +468,7 @@ function loop(now){raf=0;if(!cur||!box3.isConnected){cur=null;ph.on=0;return}
  if(!document.hidden&&W&&!window.__w3dfreeze){var r=box3.getBoundingClientRect();if(r.bottom>0&&r.top<(window.innerHeight||9999)){var a=performance.now();try{frame(now)}catch(e){window.W3E=e;S[cur.k]=null;cur=null;box3.dispatchEvent(new CustomEvent('w3dfail',{bubbles:true}));return}avg=avg*.95+(now-(loop.p||now-16))*.05;if(avg>45&&slowN<3&&now-(loop.q||0)>1500){slowN++;loop.q=now;size()}}loop.p=now}
  raf=requestAnimationFrame(loop)}
 var okv=null;
-window.H3={has:k=>!!S[k]&&W3D.ok(),mount:(el,k,o)=>W3D.show(el,k,{role:o}),breathe:(k,d)=>W3D.phase(k>2?null:k,d),cover:(id,o)=>W3D.cover(id,o)};
+window.H3={has:k=>!!S[k]&&W3D.ok(),mount:(el,k,o)=>W3D.show(el,k,{role:o}),breathe:(k,d)=>W3D.phase(k>2?null:k,d),cover:(id,o)=>W3D.cover(id,o),walk:(w,n,of)=>{WK.w=w==='b'?'B':'G';WK.n=n;WK.of=of||10;if(!n){WK.z=5.7;WK.p=performance.now();camS=null}if(still&&cur)frame(performance.now(),1)},vow:(w,end)=>{VW.w=w==='b'?'B':'G';VW.end=end?1:0}};
 window.W3D={
  ok:function(){if(broken)return false;if(okv!==null)return okv;try{var c=document.createElement('canvas');okv=!!c.getContext('webgl2')&&typeof Symbol!=='undefined'}catch(e){okv=false}return okv},
  has:function(k){return !!S[k]},
@@ -465,7 +476,7 @@ window.W3D={
  rh:function(t){return RHM[t]||null},
  cover:function(id,r){return{order:'bin',walk:r==='b'?'bin':'gin',shake:'doorW',vow:'vow',oops:'qDress',mistake:'smileP',parents:'pHug',bow:'allBow',father:'dadWalk',guest:'eye2',guide:'toStage'}[id]||null},
  show:function(el,k,o){if(!this.ok()||!S[k]||!el)return false;try{if(!box3)build();role=(o&&o.role)||'both';if(role!=='g'&&role!=='b')role='both';if(box3.parentNode!==el){el.innerHTML='';el.appendChild(box3)}
-   ph.on=0;cur={k:k,sc:S[k],c:null};cast={};t0=last=performance.now();drag=0;camS=null;var hasP=!!S[k].pov;if(!hasP)pov=false;povB.hidden=!hasP;povL();capE.hidden=!S[k].cap;size();frame(t0,1);if(!raf&&!still)raf=requestAnimationFrame(loop);if(hint&&!hint.q){hint.q=1;setTimeout(()=>{if(hint){hint.remove();hint=null}},4500)}return true}catch(e){window.W3E=e;if(!prP)broken=true;else S[k]=null;if(window.__w3dbg)throw e;return false}},
+   ph.on=0;cur={k:k,sc:S[k],c:null};cast={};t0=last=performance.now();drag=0;camS=null;var hasP=!!S[k].pov,lv=!!S[k].live;if(!hasP||wasLive)pov=false;if(lv)pov=true;wasLive=lv;povB.hidden=!hasP||lv;view.classList.toggle('lv',lv);povL();capE.hidden=!S[k].cap;size();frame(t0,1);if(!raf&&!still)raf=requestAnimationFrame(loop);if(hint&&!hint.q){hint.q=1;setTimeout(()=>{if(hint){hint.remove();hint=null}},4500)}return true}catch(e){window.W3E=e;if(!prP)broken=true;else S[k]=null;if(window.__w3dbg)throw e;return false}},
  phase:function(k,d){if(!cur)return;if(k===null){ph.on=0;return}ph.on=1;ph.k=k;ph.t=performance.now();ph.d=d},
  at:function(sec,pv){if(!cur)return;pov=!!pv;povL();camS=null;var n=performance.now();for(var i=0;i<16;i++){last=n-60;t0=n-sec*1000;frame(n)}}, // 점검용
  keys:function(){return Object.keys(S)},scenes:S

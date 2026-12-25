@@ -245,7 +245,7 @@ var W=[
 function br(s){return s.replace(/\n/g,'<br>')}
 function setCTA(label,fn,o){o=o||{};var c=$('#cta'),nx=$('#nx'),pv=$('#pv');c.hidden=!label;nx.textContent=label||'';nx.className=o.wait?'wait':'';nx.onclick=fn||null;pv.hidden=!o.prev;pv.textContent=o.pl||'이전';pv.onclick=o.prev||null}
 var sh=$('#sheet'),P=null,T=[];
-function clearT(){T.forEach(function(x){clearInterval(x);clearTimeout(x)});T=[];try{metStop();mirStop();voStop()}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
+function clearT(){RTK++;T.forEach(function(x){clearInterval(x);clearTimeout(x)});T=[];try{metStop();mirStop();voStop()}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
 function card(pill,t,why){return '<div class="card"><span class="pill">'+pill+'</span><div class="tt">'+br(t)+'</div>'+(why?'<div class="whyl">'+(pill==='지금 할 일'?'<b>왜</b>':'')+why+'</div>':'')+'</div>'}
 function okl(t){return '<div class="okl" id="ok"><b>✓ 이러면 잘하고 있는 거예요</b><span id="okt">'+t+'</span></div>'}
 function bar(n,f){var s='';for(var i=0;i<n;i++)s+='<i class="'+(i<f?'on':'')+'"></i>';return '<div class="pbar">'+s+'</div>'}
@@ -527,6 +527,7 @@ function alarm(){clearT();P=null;
  frame('매일 알림',card('하루 한 번','몇 시에\n알려드릴까요?','결혼식 전날까지 매일 한 번, 휴대폰 달력이 알려줘요.')+'<div class="opts">'+[['아침 8시',8,0],['점심 12시 30분',12,30],['저녁 9시',21,0]].map(function(x){return '<button class="opt" data-h="'+x[1]+'" data-mm="'+x[2]+'"><span>'+x[0]+'</span><em>›</em></button>'}).join('')+'</div><div id="shn" class="msg"></div>');
  setCTA('처음으로',home);Array.prototype.forEach.call(sh.querySelectorAll('[data-h]'),function(b){b.onclick=function(){var n=$('#shn');
   if(/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV/i.test(navigator.userAgent)){n.textContent='여기서는 달력을 열 수 없어요. 오른쪽 위나 아래 메뉴에서 "다른 브라우저로 열기"를 누른 뒤 다시 해주세요.';return}
+  if(window.claude){n.textContent='미리보기 화면에서는 달력을 열 수 없어요. 고객용 주소에서 해주세요.';return}
   try{var u=URL.createObjectURL(new Blob([icsText(+b.dataset.h,+b.dataset.mm)],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='wedding-practice.ics';document.body.appendChild(a);a.click();a.parentNode.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u)},8000);S.t.al=1;save();n.textContent='달력 파일을 만들었어요. 파일을 열고 "추가"를 누르면 끝이에요.'}catch(e){n.textContent='이 브라우저에서는 만들 수 없어요. 크롬이나 사파리에서 다시 해주세요.'}}})}
 // ── 내 변화 ──
 function myChange(){clearT();P=null;var L={},dn=0,o='';S.feel.forEach(function(f){if(!L[f.id])L[f.id]={a:f.a};L[f.id].b=f.b});Object.keys(L).forEach(function(k){if(wi(k)===undefined)return;var x=L[k];if(x.b<x.a)dn++;o+='<div class="rw chg"><span>'+W[wi(k)].q+'</span><div class="delta s"><div>'+circ(x.a)+'<em>→</em>'+circ(x.b)+'</div></div></div>'});
@@ -535,13 +536,13 @@ function myChange(){clearT();P=null;var L={},dn=0,o='';S.feel.forEach(function(f
 var GLO=[['화촉','양가 어머님이 초에 불을 켜는 순서예요'],['개식사','결혼식을 시작하는 말이에요'],['단상','앞쪽에 있는 무대예요'],['화동','반지나 꽃을 들고 오는 아이예요. 화견은 강아지예요'],['예물','서로 반지를 끼워주는 순서예요'],['혼인서약','서로에게 하는 약속을 읽는 순서예요'],['성혼선언','두 사람이 부부가 됐다고 알리는 순서예요'],['축사','축하하는 말을 해주는 순서예요'],['축가','축하 노래를 불러주는 순서예요'],['덕담','잘 살라고 해주는 따뜻한 말이에요'],['행진','둘이 함께 걸어 나가는 순서예요'],['폐식','결혼식을 마치는 말이에요'],['부케','신부가 드는 꽃다발이에요']];
 function glo(t){for(var i=0;i<GLO.length;i++)if(t.indexOf(GLO[i][0])>-1)return GLO[i][1];return ''}
 // ── 폰 내려놓고 하는 리허설: 말하고, 기다리고, 저절로 넘어가요 ──
-var RA=false,WLK=null,RWT={'신랑 입장':20,'신부 입장':20,'부케 전달':15,'단상으로 · 하객 인사':15,'혼인서약':30,'부모님께 인사':20,'행진':20};
+var RTK=0,RA=false,WLK=null,RWT={'신랑 입장':20,'신부 입장':20,'부케 전달':15,'단상으로 · 하객 인사':15,'혼인서약':30,'부모님께 인사':20,'행진':20};
 function wake(on){try{if(on&&navigator.wakeLock)navigator.wakeLock.request('screen').then(function(l){WLK=l},function(){});else if(WLK){WLK.release();WLK=null}}catch(e){}}
 function sayAll(txt,vk,cb){var hit=false,end=function(){if(!hit){hit=true;cb()}},tts=function(){try{if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined')throw 0;var u=new SpeechSynthesisUtterance(txt),m=rvoice(),st=false;u.lang='ko-KR';u.rate=.95;if(m)u.voice=m;else u.pitch=.55;u.onstart=function(){st=true};u.onend=end;u.onerror=end;speechSynthesis.cancel();speechSynthesis.speak(u);T.push(setTimeout(function(){if(!st)rnote()},3000))}catch(e){rnote()}};
  T.push(setTimeout(end,window.__fast?30:4000+txt.length*260));
  if(vk&&VO&&VO[vk]){try{var a=new Audio('voice/'+vk+'.'+VOX);VAU=a;a.onended=end;a.onerror=tts;var p=a.play();if(p&&p.catch)p.catch(tts)}catch(e){tts()}}else tts()}
-function rauto(i,ls,vk){var s=RL[i],nx=$('#nx'),b=$('#rsp'),go=nx.onclick;b.textContent='■ 저절로 넘기기 끄기';b.onclick=function(){RA=false;wake(false);rhs(i)};nx.textContent='사회자가 말하는 중';
- sayAll(ls.map(function(l){return l[1].replace(/…/g,' ')}).join(' '),vk,function(){if(!RA||!$('#rsp'))return;var l=RWT[s.t]||8,show=function(){nx.textContent='움직여요 · '+l+'초 뒤 다음'};show();var iv=setInterval(function(){l--;if(l<=0){clearInterval(iv);go()}else show()},window.__fast?5:1000);T.push(iv)})}
+function rauto(i,ls,vk){var tk=RTK,s=RL[i],nx=$('#nx'),b=$('#rsp'),go=nx.onclick;b.textContent='■ 저절로 넘기기 끄기';b.onclick=function(){RA=false;wake(false);rhs(i)};nx.textContent='사회자가 말하는 중';
+ sayAll(ls.map(function(l){return l[1].replace(/…/g,' ')}).join(' '),vk,function(){if(tk!==RTK||!RA||!$('#rsp'))return;var l=RWT[s.t]||8,show=function(){nx.textContent='움직여요 · '+l+'초 뒤 다음'};show();var iv=setInterval(function(){l--;if(l<=0){clearInterval(iv);go()}else show()},window.__fast?5:1000);T.push(iv)})}
 // ── 연습한 날 기록 · 짝꿍에게 보내기 ──
 function dkey(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function dayMark(){var k=dkey(d0());if(!S.days||!S.days.pop)S.days=[];if(S.days.indexOf(k)<0)S.days.push(k);if(S.days.length>60)S.days=S.days.slice(-60)}

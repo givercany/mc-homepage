@@ -15,7 +15,7 @@ var LKO={
 },LKD={g:{h:0,c:0,k:1,s:0,l:0},b:{h:0,c:1,k:0,s:0,v:1,l:0}};
 function lookPage(next,lab,skip,who){clearT();P=null;lkLoad();next=typeof next==='function'?next:myRoom;var w=who||(ROLE()==='b'?'b':'g'),
  val=function(k){var v=LK[w][k];return v===undefined?LKD[w][k]:v};
- frame('우리 둘 꾸미기',(has3('duo')?box3('duo','stk'):'')+'<div class="lkt" role="tablist">'+[['g','신랑'],['b','신부']].map(function(x){return '<button role="tab" data-w="'+x[0]+'" aria-selected="'+(w===x[0])+'">'+x[1]+'</button>'}).join('')+'</div><div class="lkb">'+LKO[w].map(function(r){return '<div class="lkr"><b>'+r[1]+'</b><div'+(r[3]?' class="sws"':'')+'>'+r[2].map(function(o,i){var on=val(r[0])===i;return r[3]?'<button class="sw" data-k="'+r[0]+'" data-v="'+i+'" aria-label="'+r[4][i]+'" aria-pressed="'+on+'"><i style="background:'+o+'"></i></button>':'<button class="ch" data-k="'+r[0]+'" data-v="'+i+'" aria-pressed="'+on+'">'+o+'</button>'}).join('')+'</div></div>'}).join('')+'</div>');
+ frame('우리 둘 꾸미기',head('두 사람을 닮게 꾸며요','고른 모습이 모든 연습에 그대로 나와요.')+(has3('duo')?box3('duo','stk'):'')+'<div class="lkt" role="tablist">'+[['g','신랑'],['b','신부']].map(function(x){return '<button role="tab" data-w="'+x[0]+'" aria-selected="'+(w===x[0])+'">'+x[1]+'</button>'}).join('')+'</div><div class="lkb">'+LKO[w].map(function(r){return '<div class="lkr"><b>'+r[1]+'</b><div'+(r[3]?' class="sws"':'')+'>'+r[2].map(function(o,i){var on=val(r[0])===i;return r[3]?'<button class="sw" data-k="'+r[0]+'" data-v="'+i+'" aria-label="'+r[4][i]+'" aria-pressed="'+on+'"><i style="background:'+o+'"></i></button>':'<button class="ch" data-k="'+r[0]+'" data-v="'+i+'" aria-pressed="'+on+'">'+o+'</button>'}).join('')+'</div></div>'}).join('')+'</div>');
  show3('duo');
  Array.prototype.forEach.call(sh.querySelectorAll('[data-w]'),function(b){b.onclick=function(){var y=sh.scrollTop;lookPage(next,lab,skip,b.dataset.w);sh.scrollTop=y}});
  Array.prototype.forEach.call(sh.querySelectorAll('[data-k]'),function(b){b.onclick=function(){LK[w][b.dataset.k]=+b.dataset.v;lkSave();Array.prototype.forEach.call(sh.querySelectorAll('[data-k="'+b.dataset.k+'"]'),function(x){x.setAttribute('aria-pressed',x===b)})}});
@@ -25,7 +25,7 @@ function nmBox(){try{rhLoad()}catch(e){}return '<div class="nmb"><label>신랑 �
 function nmWire(){['g','b'].forEach(function(k){var e=$('#n'+k);if(e)e.oninput=function(){RN[k]=lname(e.value);rhSave()}})}
 // ── 만들어서 간직하기 ──
 function makeHub(){clearT();P=null;outFree();
- frame('간직하기',(has3('duo')?box3('duo')+'<div class="et" style="text-align:center;font-size:21px;margin-top:14px">무엇을 만들어 볼까요?</div>':card('만들어서 간직하기','무엇을\n만들어 볼까요?'))+'<div class="opts">'+
+ frame('간직하기',head('무엇을 만들어 볼까요?','만든 건 휴대폰에 저장하거나 보낼 수 있어요.')+box3('duo','sm')+'<div class="opts">'+
  (has3D()?optHTML('film','우리 결혼식 미리보기 영상','21초 · 두 사람이 주인공이에요',false,'id="k1"')+optHTML('cam','오늘의 우리 사진',(function(){var n=dleft();return n>0?'D-'+n+' 사진 · 매일 장면이 바뀌어요':'날마다 장면이 바뀌어요'})(),false,'id="k2"'):'')+
  optHTML('list','그날 한 장','우리 식순과 할 일을 사진 한 장으로',false,'id="k3"')+
  optHTML('paper','서약서 카드',vcount()?'지금까지 쓴 '+vcount()+'줄로 만들어요':'먼저 한 줄을 써요',false,'id="k4"')+
@@ -50,9 +50,9 @@ function outShare(blob,name,title){var n=$('#shn'),say=function(m){if(n)n.textCo
   try{var a=document.createElement('a');a.href=OUTU;a.download=name;document.body.appendChild(a);a.click();a.parentNode.removeChild(a);say('휴대폰에 저장했어요. 사진첩이나 다운로드 폴더를 봐주세요.')}catch(e){say('저장이 안 돼요. 크롬이나 사파리에서 다시 해주세요.')}};
  try{f=new File([blob],name,{type:blob.type.split(';')[0]});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:title}).then(function(){say('보냈어요.')},function(e){if(!e||e.name!=='AbortError')dl()});return}}catch(e){}dl()}
 function outPage(tag,title,sub,blob,name,back,more){outFree();OUTU=URL.createObjectURL(blob);var v=/^video/.test(blob.type);
- frame(tag,'<div class="outw">'+(v?'<video id="ov" src="'+OUTU+'" controls playsinline loop></video>':'<img id="ov" src="'+OUTU+'" alt="'+esc(title)+'">')+'</div><div class="et" style="text-align:center;font-size:22px;margin-top:14px">'+title+'</div><div class="msg" id="shn" style="margin-top:6px">'+sub+'</div>'+(more||''));
+ frame(tag,head(title.replace(/<br>/g,'\n'),sub)+'<div class="outw">'+(v?'<video id="ov" src="'+OUTU+'" controls playsinline loop></video>':'<img id="ov" src="'+OUTU+'" alt="'+esc(title.replace(/<[^>]+>/g,' '))+'">')+'</div><div class="msg" id="shn" style="margin-top:6px"></div>'+(more||''));
  setCTA('보내기 · 저장하기',function(){outShare(blob,name,title.replace(/<[^>]+>/g,' '))},{prev:back,pl:'돌아가기'});if(v){try{var p=$('#ov').play();if(p&&p.catch)p.catch(function(){})}catch(e){}}}
-function outBusy(tag,t){frame(tag,'<div class="endw"><div class="et">'+t+'</div><p>잠깐만 기다려 주세요.</p></div>');setCTA('',null)}
+function outBusy(tag,t){frame(tag,'<div class="endw">'+head(t,'잠깐만 기다려 주세요.')+'</div>');setCTA('',null)}
 function outImg(tag,title,sub,name,back,draw,more){clearT();P=null;var tk=++MKX;outBusy(tag,'그리고 있어요');fontsUp(function(){setTimeout(function(){if(tk!==MKX||!sh.querySelector('.endw'))return;var c=null;try{c=draw()}catch(e){window.MKE=e}
   if(!c){frame(tag,'<div class="endw"><div class="et">그림을 만들지 못했어요</div><p>화면을 새로 연 뒤 다시 해주세요.</p></div>');return setCTA('돌아가기',back)}
   c.toBlob(function(b){if(tk!==MKX)return;outPage(tag,title,sub,b,name,back,more)},'image/jpeg',.92)},30)})}
@@ -99,7 +99,7 @@ function filmType(){if(typeof MediaRecorder==='undefined'||!HTMLCanvasElement.pr
 function filmCuts(){try{rhLoad()}catch(e){}var v=VL(),l='';for(var i=0;i<VQ.length&&!l;i++)if(v[i])l=vline(i);if(l.length>34)l='';
  return[['duo',.9,2.6,1.75,'',''],['gin',1.7,3.1,1.45,'신랑 입장','걷고, 멈춰서, 인사해요'],[RO.esc||isDemo()?'bin':'binS',.6,3.1,1.5,'신부 입장','신랑 얼굴을 보며 천천히'],['vow',5.5,3.3,1.65,'혼인서약',l||'마지막 줄은 서로를 보며'],['pHug',.7,3,1.9,'부모님께 인사','두 팔을 벌려 꼭'],['out',5.6,3.1,1.55,'행진','웃으며 걸어 나가요'],['duo',4.9,2.8,1.75,'','']]}
 function filmAsk(back,after){clearT();P=null;back=typeof back==='function'?back:makeHub;if(!has3D()){return photoPage(back)}
- var ok=!!filmType();frame('미리보기 영상',(has3('out')?box3('out')+'<div style="height:12px"></div>':'')+card('우리 결혼식 미리보기','두 사람이 주인공인\n21초 영상이에요','입장부터 행진까지 이어져요. 만드는 동안 화면을 켜 두세요.')+nmBox()+(ok?'':'<div class="msg">이 브라우저는 영상을 만들 수 없어서 사진으로 만들어 드려요.</div>'));
+ var ok=!!filmType();frame('미리보기 영상',head('두 사람이 주인공인\n21초 영상이에요','입장부터 행진까지 이어져요. 만드는 동안 화면을 켜 두세요.')+box3('out','quiet')+nmBox()+(ok?'':'<div class="msg">이 브라우저는 영상을 만들 수 없어서 사진으로 만들어 드려요.</div>'));
  show3('out');nmWire();setCTA(ok?'영상 만들기':'사진 만들기',function(){if(ok)filmMake(back,after);else photoPage(back)},{prev:back,pl:'이전'})}
 function filmMusic(ac,dst,len){ // 직접 만든 잔잔한 오르골 가락 (저작권 걱정이 없어요)
  var g=ac.createGain();g.gain.value=.22;g.connect(dst);var C=[[60,64,67,72],[67,71,74,79],[69,72,76,81],[65,69,72,77]],M=[76,79,84,83,81,79,76,74,72,76,81,79,77,76,74,72],b=.36,n=0,t0=ac.currentTime+.05;
@@ -107,7 +107,7 @@ function filmMusic(ac,dst,len){ // 직접 만든 잔잔한 오르골 가락 (저
  for(var t=0;t<len-1.6;t+=b,n++){var c=C[(n>>3)%4];note(c[[0,2,1,3,2,1,3,2][n%8]],t0+t,.32,1.3);if(n%8===0)note(c[0]-12,t0+t,.4,2.6);if(n%2===0)note(M[(n/2)%16],t0+t,.5,1.8)}
  [60,64,67,72,76].forEach(function(m,i){note(m,t0+len-1.5+i*.05,.42,1.4)});g.gain.setValueAtTime(.22,t0+len-.5);g.gain.linearRampToValueAtTime(.0001,t0+len)}
 function filmMake(back,after){clearT();P=null;lkUse();var tk=++MKX,K=filmCuts(),W=720,H=1280,c=cvs(W,H),x=c.getContext('2d'),ty=filmType(),A=[],tot=0,cur=-1,st=0,rec=null,ch=[],ac=null,dead=false,done=false,dem=isDemo();K.forEach(function(k){A.push(tot);tot+=k[2]});if(window.__fast&&!window.__film)tot=Math.min(tot,99);
- frame('미리보기 영상','<div class="filmw"><div id="h3" class="h3 filmb"></div></div><div class="et" style="text-align:center;font-size:20px;margin-top:12px">찍고 있어요</div><div class="fbar"><i id="fb"></i></div><div class="msg" id="shn">화면을 켜 둔 채로 21초만 기다려 주세요.</div>');
+ frame('미리보기 영상',head('찍고 있어요','화면을 켜 둔 채로 21초만 기다려 주세요.')+'<div class="filmw"><div id="h3" class="h3 filmb"></div></div><div class="fbar"><i id="fb"></i></div><div class="msg" id="shn"></div>');
  c.className='filmc';c.setAttribute('role','img');c.setAttribute('aria-label','만들고 있는 결혼식 미리보기 영상');sh.querySelector('.filmw').appendChild(c);
  var stop=function(){dead=true;clearInterval(tm);document.removeEventListener('visibilitychange',hid);W3D.film(null);if(ac)try{ac.close()}catch(e){}},
  bad=function(m){if(dead)return;stop();try{if(rec&&rec.state!=='inactive'){rec.onstop=null;rec.stop()}}catch(e){}if(tk!==MKX)return;frame('미리보기 영상','<div class="endw"><div class="et">'+m+'</div><p>버튼을 누르면 처음부터 다시 만들어요.</p></div>');setCTA('다시 만들기',function(){filmMake(back,after)},{prev:back,pl:'돌아가기'})},
@@ -129,7 +129,7 @@ function filmMake(back,after){clearT();P=null;lkUse();var tk=++MKX,K=filmCuts(),
  try{FAC=new(window.AudioContext||window.webkitAudioContext)();if(FAC.resume)FAC.resume()}catch(e){FAC=null}
  setCTA('',null)}
 var FAC=null,outAfter=null;
-I.film=ic('<rect x="24" y="34" width="72" height="52" rx="10"/><path d="M53 49v22l19-11z"/>');I.cam=ic('<path d="M24 46h18l7-10h22l7 10h18v40H24z"/><circle cx="60" cy="65" r="12"/>');
+I.film=ic('<rect x="24" y="34" width="72" height="52" rx="10"/><path d="M53 49v22l19-11z"/>');I.bell=ic('<path d="M38 78h44c-6-6-6-12-6-22a16 16 0 0 0-32 0c0 10 0 16-6 22z"/><path d="M54 86a6 6 0 0 0 12 0"/>');I.cam=ic('<path d="M24 46h18l7-10h22l7 10h18v40H24z"/><circle cx="60" cy="65" r="12"/>');
 // ── 무료 체험: 우리 둘 꾸미고 영상까지 ──
 function demoMake(){lookPage(function(){filmAsk(demoMake0,demoAfter)},'이대로 영상 만들기',demoHome)}
 function demoMake0(){demoMake()}

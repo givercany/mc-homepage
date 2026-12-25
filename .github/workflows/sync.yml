@@ -29,3 +29,6 @@ jobs:
           git commit -qam "자동 맞춤: 바뀐 내용을 다른 페이지에도 반영"
           git pull -q --rebase && git push -q
           gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
+      - name: 연습실이 매주 배운 내용 검사
+        if: always()
+        run: python3 tools/learn_check.py

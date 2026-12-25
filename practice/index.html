@@ -40,8 +40,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 #nx{flex:1;background:var(--cream);color:var(--td);box-shadow:0 10px 24px rgba(70,28,12,.2);transition:transform .12s}
 #nx:active{transform:scale(.98)}#nx.wait{opacity:.55}
 #pv{flex:0 0 88px;border:1.5px solid rgba(255,255,255,.55);color:#fff;font-weight:500;font-size:15px}
-#gc::placeholder{color:rgba(255,255,255,.75);letter-spacing:.04em}
-.rho.on{background:#fff;color:var(--t)}.rho:not(.on){background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border:1.5px dashed rgba(255,255,255,.5)}#rg::placeholder,#rb::placeholder,#re::placeholder{color:rgba(255,255,255,.75)}.rho b{font-size:14px}
+#gc::placeholder{color:#9a7d6f;letter-spacing:.04em}
+.rho.on{background:#fff;color:var(--t)}.rho:not(.on){background:rgba(255,255,255,.12);color:#fff;box-shadow:none;border:1.5px dashed rgba(255,255,255,.5)}#rg::placeholder,#rb::placeholder,#re::placeholder{color:#9a7d6f}.rho b{font-size:14px}
 </style>
 </head>
 <body>
@@ -50,7 +50,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .opts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
 .opt{display:flex;align-items:center;gap:14px;width:100%;background:var(--cream);color:var(--ink);border-radius:22px;padding:12px 16px;font-size:16.5px;font-weight:500;text-align:left;box-shadow:0 8px 20px rgba(70,28,12,.12);transition:transform .12s}
 .opt:active{transform:scale(.985)}
-.opt.qo{font-size:16px;line-height:1.5;padding:14px 16px;margin-top:10px}.opt.qg{box-shadow:0 0 0 3px var(--t),0 8px 20px rgba(70,28,12,.12);font-weight:700}.opt.qb{opacity:.75;text-decoration:line-through}.opt.qx{opacity:.45}
+.opt.qo{font-size:16px;line-height:1.5;padding:12px 16px}.opt.qg{box-shadow:0 0 0 3px var(--t),0 8px 20px rgba(70,28,12,.12);font-weight:700}.opt.qb{opacity:.75;text-decoration:line-through}.opt.qx{opacity:.45}
 .opt .ic{flex:none;width:44px;height:44px;border-radius:50%;background:var(--tl);display:flex;align-items:center;justify-content:center}
 .opt .ic svg{width:30px;height:30px}
 .opt em{margin-left:auto;font-style:normal;color:#C9B5A8;font-size:18px;flex:none}
@@ -85,7 +85,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .rw{display:flex;gap:13px;align-items:center;background:var(--cream);color:var(--ink);border-radius:20px;padding:14px 16px;font-size:16px;font-weight:500;line-height:1.45;text-align:left}
 .rw i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--tl);color:var(--td);font-style:normal;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
 .rw small{display:block;font-size:13.5px;color:var(--sub)}
-.rw.lab i{width:46px;height:30px;border-radius:99px;background:var(--t);color:#fff}.rw.lab span{font-weight:600;font-size:16.5px}.rw.lab small{font-weight:500;margin-bottom:1px}.rw.mcr{background:rgba(255,248,241,.18);color:#fff;border:1px solid rgba(255,255,255,.35)}.rw.mcr small{color:#fff;opacity:.85}.rw.mcr i{background:#3A2B24}.rw.mcr span{font-weight:500}
+.rw.lab i{width:46px;height:30px;border-radius:99px;background:var(--t);color:#fff}.rw.lab span{font-weight:600;font-size:16.5px}.rw.lab small{font-weight:500;margin-bottom:1px}
 .rw.chk{cursor:pointer}.rw.chk i{color:transparent}.rw.chk.on i{background:#7E9A77;color:#fff}.rw.chk.on span{color:var(--sub)}
 .endw{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding-bottom:4vh}
 .endw .et{font-family:"Gowun Batang",serif;font-weight:700;font-size:26px;line-height:1.5;margin-top:26px}
@@ -106,15 +106,15 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .delta{margin-top:16px;text-align:center}.delta div{display:flex;gap:14px;align-items:center;justify-content:center;min-height:42px}.delta i{display:block;flex:none;border-radius:50%;background:var(--cream)}.delta em{font-style:normal;opacity:.8}.delta b{display:block;font-size:17px;margin-top:4px}.delta span{display:block;font-size:14.5px;margin-top:2px}.delta.s{margin:0 0 0 auto;flex:none}.delta.s div{gap:7px}.delta.s i{background:var(--t)!important;width:auto}
 .rw.chg{justify-content:space-between}.rw.chg .delta i{background:var(--t)}
 .vprev{font-family:"Gowun Batang",serif;font-size:18px;line-height:1.6;text-align:center;margin:16px 4px 4px;min-height:58px}.vprev b{border-radius:8px;background:rgba(255,255,255,.2);padding:1px 6px}
-.chips{display:flex;flex-direction:column;gap:8px}.chip{min-height:48px;border-radius:16px;background:var(--cream);color:var(--ink);font-size:16px;font-weight:500;padding:8px 14px}.chip.on{background:var(--ink);color:#fff;font-weight:700}
-.inp{margin-top:8px;width:100%;font:inherit;font-size:16px;text-align:center;padding:12px;border-radius:16px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;outline:none}.inp::placeholder{color:rgba(255,255,255,.8)}
+.chips{display:flex;flex-direction:column;gap:8px}.chip{min-height:50px;border-radius:22px;background:var(--cream);color:var(--ink);font-size:16px;font-weight:500;padding:9px 16px;text-align:left;box-shadow:0 8px 20px rgba(70,28,12,.12)}.chip.on{box-shadow:0 0 0 3px var(--t),0 8px 20px rgba(70,28,12,.12);font-weight:700}
+.inp{margin-top:8px;width:100%;font:inherit;font-size:16px;text-align:left;padding:12px 16px;min-height:50px;border-radius:22px;border:0;background:#fff;color:var(--ink);outline:none}.inp::placeholder{color:#9a7d6f}
 .vpaper{width:100%;background:#FBF6EE;color:#4a3329;border-radius:20px;padding:16px 18px;margin-top:16px;font-family:"Gowun Batang",serif;font-size:16px;line-height:1.85;text-align:left}.vpaper.big{font-size:19px;padding:10px 20px}.vpaper.big div,.vpaper.big button{display:block;width:100%;text-align:left;font-family:inherit;line-height:1.6;padding:9px 0;min-height:44px}
 .msg{text-align:center;font-size:14px;line-height:1.6;margin-top:12px}
 .tb{display:inline-flex!important;gap:4px;float:right;margin-top:6px}.tb i{width:18px;height:6px;border-radius:9px;background:var(--tl)}.tb i.on{background:var(--t)}
 .h3{width:100%;flex:none}.h3.mt{margin-top:14px}.h3>.disc{margin:0 auto}
 .s3v{position:relative;height:min(236px,30vh);height:min(236px,30dvh);min-height:168px;border-radius:24px;overflow:hidden;background:#F6EADD;box-shadow:0 12px 28px rgba(70,28,12,.18)}.h3.big .s3v{height:min(280px,38vh);height:min(280px,38dvh)}
 .s3v canvas{position:absolute;left:0;top:0;width:100%;height:100%;touch-action:pan-y;display:block}
-.h3.huge .s3v{height:54vh;height:54dvh}
+.h3.huge .s3v{height:46vh;height:46dvh}
 .lkt{display:flex;gap:8px;margin-top:12px}.lkt button{flex:1;min-height:46px;border:0;border-radius:99px;font:inherit;font-weight:700;background:rgba(255,248,241,.18);color:#fff}.lkt button[aria-selected=true]{background:#fff;color:var(--td)}
 .lkb{background:var(--cream);color:var(--ink);border-radius:24px;padding:6px 16px;margin-top:10px}.lkr{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid rgba(181,103,74,.16)}.lkr:first-child{border-top:0}.lkr>b{flex:none;width:58px;font-size:14px;color:var(--td)}.lkr>div{flex:1;min-width:0;display:flex;flex-wrap:wrap;gap:6px}.lkr>div.sws{flex-wrap:nowrap;gap:2px}.h3.stk{position:sticky;top:6px;z-index:3}
 .lkr .ch{border:1.5px solid rgba(181,103,74,.3);background:#fff;color:var(--ink);border-radius:99px;font:inherit;font-size:14.5px;font-weight:600;min-height:44px;padding:4px 13px}.lkr .ch[aria-pressed=true]{background:var(--t);border-color:var(--t);color:#fff}
@@ -124,14 +124,14 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .filmw{position:relative;width:min(270px,32vh);width:min(270px,32dvh);aspect-ratio:9/16;margin:0 auto;border-radius:22px;overflow:hidden;box-shadow:0 14px 34px rgba(70,28,12,.3);background:#F6EADD}.filmw .h3,.filmw .s3,.h3.filmb .s3v{height:100%;min-height:0;border-radius:0}.filmc{position:absolute;inset:0;width:100%;height:100%}
 .fbar{height:8px;border-radius:9px;background:rgba(255,255,255,.25);margin:12px auto 0;max-width:270px;overflow:hidden}.fbar i{display:block;height:100%;width:0;background:#fff;border-radius:9px}
 .s3c{min-height:23px;margin-top:7px;font-size:15px;font-weight:600;line-height:1.5;text-align:center}.s3c[hidden]{display:none}
-.s3p{position:absolute;right:8px;bottom:8px;min-height:36px;padding:0 13px;border-radius:99px;background:rgba(255,253,249,.95);color:var(--td);font-size:13px;font-weight:700;box-shadow:0 3px 10px rgba(70,28,12,.2)}.s3p::after{content:"";position:absolute;inset:-6px}.s3p.on{background:var(--td);color:#fff}.s3p[hidden]{display:none}.s3v.lv .s3h{display:none}
+.s3p{position:absolute;right:8px;bottom:8px;min-height:44px;padding:0 13px;border-radius:99px;background:rgba(255,253,249,.95);color:var(--td);font-size:13px;font-weight:700;box-shadow:0 3px 10px rgba(70,28,12,.2)}.s3p.on{background:var(--td);color:#fff}.s3p[hidden]{display:none}.s3v.lv .s3h{display:none}
 .s3h{position:absolute;left:10px;bottom:12px;font-size:12px;font-weight:600;color:var(--td);background:rgba(255,253,249,.8);border-radius:99px;padding:2px 9px;pointer-events:none}
 .card .h3{margin-top:14px}.card .s3v{height:min(150px,18vh);height:min(150px,18dvh);min-height:120px;border-radius:18px;box-shadow:none}.card .s3c{color:var(--td);font-size:14px;margin-top:5px}
-.dot3{text-align:center;margin:-2px 4px 12px}.dot3 b{display:block;font-family:"Gowun Batang",serif;font-size:20px;line-height:1.4}.dot3 span{display:block;font-size:14px;line-height:1.5;opacity:.92;margin-top:3px}
+.dot3{text-align:center;margin:0 4px 12px}.dot3+.opts,.dot3+.rows{margin-top:4px}.road.rd2{margin:12px 0 0;gap:3px}.road.rd2 span{padding:4px 9px}.h3.sm .s3v{height:min(172px,22vh);height:min(172px,22dvh);min-height:138px}.hallb .s3h,.nohint .s3h,.sm .s3c,.sm .s3p,.sm .s3h,.quiet .s3c,.quiet .s3p,.quiet .s3h{display:none}.newi{align-self:center}.srcl{display:block;font-size:12.5px;opacity:.85;margin-top:3px}.brand+.dot3{margin-top:14px}.dot3 b{display:block;font-family:"Gowun Batang",serif;font-size:20px;line-height:1.4}.dot3 span{display:block;font-size:14px;line-height:1.5;opacity:.92;margin-top:3px}
 .mid.m3{min-height:0;padding:12px 0 4px;justify-content:flex-start}.mid.m3 .now{margin-top:6px;font-size:20px}.mid.m3 .okl{margin-top:10px}.mid.m3 .road{margin-bottom:2px}
 #vwv{position:fixed;inset:0;z-index:60;background:#A35A44;overflow:auto;padding:18px 20px 100px}#vwv button{position:fixed;left:20px;right:20px;bottom:calc(18px + env(safe-area-inset-bottom,0px));min-height:54px;border-radius:99px;background:#fff;color:var(--t);font-size:17px;font-weight:700}
 @media (max-height:760px){.hall{width:auto;max-width:100%;height:128px;margin:0 auto}}
-@media (max-height:700px){.hallb .hall{height:92px}.hm .foot,.hm .brand{display:none}.hm .ptitle{font-size:21px;margin-bottom:10px}.hm .opt{padding:9px 14px}.hm .opts{margin-top:10px;gap:8px}}
+@media (max-height:700px){.h3:not(.huge):not(.filmb) .s3v{height:158px;min-height:130px}.h3.sm .s3v{height:124px;min-height:110px}.hallb .h3 .s3v{height:128px;min-height:120px}.hallb .hall{height:92px}.hm .foot,.hm .brand{display:none}.hm .ptitle{font-size:21px;margin-bottom:10px}.hm .opt{padding:9px 14px}.hm .opts{margin-top:10px;gap:8px}}
 #mirv{position:fixed;inset:0;z-index:60;background:#000;display:flex;flex-direction:column}#mirv video{flex:1;min-height:0;width:100%;object-fit:cover;transform:scaleX(-1)}#mirv .mt{position:absolute;left:0;right:0;top:0;padding:14px 18px;color:#fff;font-size:15px;font-weight:700;text-align:center;background:linear-gradient(rgba(0,0,0,.55),transparent);line-height:1.5}#mirv button{position:absolute;left:18px;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));min-height:54px;border-radius:99px;background:#fff;color:var(--t);font-size:17px;font-weight:700}
 @media (max-height:760px){.tls{margin-top:6px}.tl{min-height:40px}.mid:has(.tls:not(:empty)) .stage{width:76px;height:76px}.mid:has(.tls:not(:empty)) .disc{width:68px;height:68px}.mid:has(.tls:not(:empty)) .disc svg{width:40px;height:40px}}
 @media (max-height:600px){.mid:has(.tls:not(:empty)) .stage{width:52px;height:52px}.mid:has(.tls:not(:empty)) .disc{width:48px;height:48px}.mid:has(.tls:not(:empty)) .disc svg{width:28px;height:28px}}
@@ -139,7 +139,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 <div id="sheet"></div>
 <div class="cta" id="cta"><div class="in"><button id="pv" hidden>이전</button><button id="nx"></button></div></div>
 
-<script src="scene3d.js?v=4"></script>
+<script src="scene3d.js?v=5"></script>
 <script>
 // 저장소가 막힌 환경(미리보기·일부 인앱 브라우저)에서도 멈추지 않게: 안 되면 이번 방문 동안만 기억
 var LS=(function(){var m={},ok=false;try{window.localStorage.setItem('_t','1');window.localStorage.removeItem('_t');ok=true}catch(e){}return{getItem:function(k){var v=null;if(ok){try{v=window.localStorage.getItem(k)}catch(e){}}return v!=null?v:(k in m?m[k]:null)},setItem:function(k,v){m[k]=String(v);if(ok){try{window.localStorage.setItem(k,v)}catch(e){}}}}})();
@@ -260,13 +260,42 @@ var W=[
  {k:'g',act:'4막 · 나가요',t:'기념 촬영',eye:'카메라',body:'웃고 서 있으면 돼요. 가족 · 친지 다음에 동료 · 지인 순서예요',mc:'촬영 순서와 식사 장소를 안내해요'}]}
 ];
 </script>
-<script src="make.js?v=1"></script>
+<script src="learn.js"></script>
+<script src="make.js?v=2"></script>
 <script>
 function br(s){return s.replace(/\n/g,'<br>')}
-function setCTA(label,fn,o){o=o||{};var c=$('#cta'),nx=$('#nx'),pv=$('#pv');c.hidden=!label;nx.textContent=label||'';nx.className=o.wait?'wait':'';nx.onclick=fn||null;pv.hidden=!o.prev;pv.textContent=o.pl||'이전';pv.onclick=o.prev||null}
+function setCTA(label,fn,o){o=o||{};var c=$('#cta'),nx=$('#nx'),pv=$('#pv');c.hidden=!label;nx.textContent=label||'';nx.className=o.wait?'wait':'';nx.onclick=fn||null;pv.hidden=!o.prev;pv.textContent=o.pl||'이전';pv.onclick=o.prev||null;try{unify()}catch(e){window.UE=e}}
 var sh=$('#sheet'),P=null,T=[];
 function clearT(){RTK++;T.forEach(function(x){clearInterval(x);clearTimeout(x)});T=[];try{metStop();mirStop();voStop()}catch(e){}try{mvStop();rdStop()}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
-function card(pill,t,why){return '<div class="card"><span class="pill">'+pill+'</span><div class="tt">'+br(t)+'</div>'+(why?'<div class="whyl">'+(pill==='지금 할 일'?'<b>왜</b>':'')+why+'</div>':'')+'</div>'}
+// ══ 매주 새로 배운 내용(learn.js)을 연습에 더하기 ══ 파일이 없거나 틀려도 원래 연습은 그대로 돼요
+var LN=window.LEARN||{};
+function wx(id){for(var i=0;i<W.length;i++)if(W[i].id===id)return W[i];return null}
+function learnIn(){try{(LN.extra||[]).forEach(function(x){var w=wx(x.to);if(!w||!x.step)return;w.steps.push(x.step);(SH[x.to]=SH[x.to]||[])[w.steps.length-1]=x.sc||[];if(x.plan)w.plan.push(x.plan);if(x.meta)w.meta=x.meta});
+ var c=LN.check||{};W.forEach(function(w){w.steps.forEach(function(s){if(s.k==='check'&&c[s.key])s.items=s.items.concat(c[s.key])})});
+ (LN.worries||[]).forEach(function(x){if(wx(x.id)||!x.steps)return;x.learned=1;W.push(x);SH[x.id]=x.sc||[];ASK[x.id]=x.ask;if(G[x.g])G[x.g].ids.push(x.id);EARLY.push(x.id)});
+ (LN.quiz||[]).forEach(function(q){QB.push(q)})}catch(e){window.LE=e}}
+function isNew(w){if(!w||!w.on)return false;var d=w.on.split('-');return (d0()-new Date(+d[0],d[1]-1,+d[2]))/864e5<=21}
+function coverOf(id){var k=(SH[id]&&wx(id)&&wx(id).learned)?SH[id][0][0]:window.H3?H3.cover(id,ROLE()):null;return has3(k)?k:has3('duo')?'duo':null}
+function whyHTML(id){var y=(LN.why||{})[id];return y?'<div class="okl"><b>이 방법을 쓰는 이유</b>'+esc(y.t)+'<span class="srcl">'+esc(y.s)+'</span></div>':''}
+function srcList(){var o=[],u={};Object.keys(LN.why||{}).map(function(k){return LN.why[k]}).concat(LN.more||[]).forEach(function(y){if(!u[y.u]){u[y.u]=1;o.push(y)}});return o}
+function srcPage(){clearT();P=null;frame('연습의 근거',head('왜 이렇게 연습할까요?','사람들을 모아 실제로 해본 연구를 보고 만들었어요. 매주 새 연구를 찾아 고쳐요.')+box3('smileP','sm')+'<div class="opts">'+srcList().map(function(y,i){return '<button class="opt" data-u="'+esc(y.u)+'"><span>'+esc(y.t)+'<small>'+esc(y.s)+'</small></span><em>›</em></button>'}).join('')+'</div><div class="msg">누르면 논문 원문이 열려요. 연구는 여러 사람의 평균이라, 나에게 맞는 정도는 다를 수 있어요.</div>');
+ setCTA('처음으로',home,{prev:mySet});show3('smileP');Array.prototype.forEach.call(sh.querySelectorAll('[data-u]'),function(b){b.onclick=function(){var u='https://doi.org/'+b.dataset.u,w=null;try{w=window.open(u,'_blank')}catch(e){}if(!w)location.href=u}})}
+// 한 연습이 끝나면 몸으로 이어가기
+function linkOf(id){var rh=['mic','이어서 · 리허설 해보기','사회자 말을 듣고 그대로 움직여요',function(){rh0()}],L={walk:['steps','이어서 · 버진로드 걷기','휴대폰을 들고 걸으면 화면 속 식장을 걸어가요',function(){walkMe(home)}],vow:['voice','이어서 · 서약 읽기','빠르기와 숨 쉰 횟수를 알려드려요',function(){readMe(home)}],mistake:['smile','이어서 · 돌발 상황 골라보기','이런 일이 생기면 어떻게 할지 골라요',function(){cause(wi('oops'))}],guest:['list','이어서 · 부모님께 보내는 한 장','부모님이 하실 일만 모아드려요',function(){parCard(home)}],forget:['list','이어서 · 그날 한 장 받기','우리 식순과 할 일을 사진 한 장으로',function(){dayCard(home)}],x_smile:['film','이어서 · 미리보기 영상 만들기','두 사람이 주인공인 21초 영상이에요',function(){filmAsk(home)}]};
+ L.father=L.walk;if(id==='cond'||id==='after'||id==='shake'||id==='x_room')return null;return L[id]||rh}
+// 여기에 없는 걱정: 서원에게 보내면 다음 연습이 돼요 (누르기 전에는 아무것도 보내지 않아요)
+function askPage(back){clearT();P=null;frame('걱정 보내기',head('어떤 게 걱정되세요?','한 줄이면 돼요. 서원이 읽고 답해드리고, 다음 연습으로 만들어요.')+box3('open','sm')+'<textarea id="aq" class="inp" rows="3" maxlength="200" placeholder="예: 걷다가 구두가 벗겨질까 봐 걱정돼요" aria-label="걱정 적기"></textarea><div id="shn" class="msg">카카오톡 채팅창에 직접 붙여넣기 전에는 아무것도 보내지 않아요.</div>');
+ setCTA('복사하고 카카오톡 열기',function(){var v=$('#aq').value.trim(),n=$('#shn');if(!v){n.textContent='걱정을 한 줄만 적어 주세요.';$('#aq').focus();return}var x='[연습실 걱정]\n'+v,go=function(){n.textContent='복사했어요. 채팅창에 붙여넣기만 하면 돼요.';var u='https://open.kakao.com/o/sDh56s7g',w=null;try{w=window.open(u,'_blank')}catch(e){}if(!w)location.href=u},no=function(){n.textContent='복사가 안 돼요. 적은 글을 길게 눌러 복사해 주세요.'};try{navigator.clipboard.writeText(x).then(go,no)}catch(e){no()}},{prev:back});show3('open')}
+var OQ=['lookB','lookG','stand','ring','cry','song','stand','wait'];
+// 모든 화면의 한 가지 틀: 제목 → 이유 한 줄 → 그림 → 지금 할 일 → 버튼. 새 화면도 head() 하나로 시작해요
+function head(t,why){return '<div class="dot3"><b>'+br(t)+'</b>'+(why?'<span>'+why+'</span>':'')+'</div>'}
+function card(pill,t,why){return head(t,why)}
+var ICO={lk:'smile',mk:'film',vow:'paper',mcn:'mic',chg:'check',set:'list',alm:'bell',shr:'arm',mov:'steps',mcl:'mic',rol:'smile',src:'eye',mco:'mic',vrd:'voice',vcd:'paper',vsh:'arm',pcd:'arm',dcd:'list',tph:'cam',al:'bell',dgo:'smile',dwk:'steps',dop:'list',dpk:'paper',dpw:'check',gdm:'smile',gkk:'mic',dfull:'list',pnx:'cam',rmore:'list',rau:'voice',nx1:'steps',oth:'voice'};
+function unify(){var pg=sh.firstElementChild;if(!pg||pg.dataset.nomc)return;var d=pg.querySelector('.dot3'),h=pg.querySelector('#h3');
+ if(d&&h&&!h.closest('button')&&d.compareDocumentPosition(h)&2){var s=h.nextElementSibling;h.parentNode.insertBefore(d,h);if(s&&!s.className&&!s.textContent&&/height/.test(s.getAttribute('style')||''))s.parentNode.removeChild(s)}
+ Array.prototype.forEach.call(pg.querySelectorAll('.opt'),function(o){var k=ICO[o.id]||(o.dataset.f?'breath':'');if(k&&I[k]&&!o.querySelector('.ic'))o.insertAdjacentHTML('afterbegin','<span class="ic">'+I[k]+'</span>')});
+ if(h&&h.dataset.hall!==undefined&&!h.firstChild)show3('home')}
+function roadHTML(L,i){return '<div class="road rd2">'+L.map(function(x,k){return (k?'<em>›</em>':'')+'<span class="'+(k===i?'on':k<i?'done':'')+'">'+(k<i&&L.length<5?'✓ ':'')+x+'</span>'}).join('')+'</div>'}
 function okl(t){return '<div class="okl" id="ok"><b>✓ 이러면 잘하고 있는 거예요</b><span id="okt">'+t+'</span></div>'}
 function bar(n,f){var s='';for(var i=0;i<n;i++)s+='<i class="'+(i<f?'on':'')+'"></i>';return '<div class="pbar">'+s+'</div>'}
 var HST=false,HSKIP=false;
@@ -292,60 +321,61 @@ function home(){clearT();P=null;sh.scrollTop=0;if(HST){HST=false;HSKIP=true;try{
  setCTA('',null);$('#wor').onclick=worry;$('#rhb').onclick=realHub;$('#myr').onclick=myRoom;var rs=$('#rsm');if(rs)rs.onclick=posGo;var rc=$('#rec');$('#hall').onclick=myChange;if(rc)rc.onclick=function(){if(REC.fn)REC.fn();else if(REC.rh)rh0();else cause(wi(REC.id))};var la=$('#lagain');if(la)la.onclick=letter}
 // ── 실제처럼 해보기: 걷기 · 읽기 · 리허설 ──
 function realHub(){clearT();P=null;var w=S.t.wk,d=S.t.rd;
- frame('실제처럼',box3('out')+(has3('out')?'<div style="height:12px"></div>':'')+card('몸으로 해보기','오늘은 무엇을\n해볼까요?')+'<div class="opts">'+
+ frame('실제처럼',box3('out','quiet')+head('실제 결혼식처럼 해봐요','한 번 겪어 본 자리는 덜 떨려요.')+'<div class="opts">'+
   optHTML('steps','버진로드 걷기 · 1분',w?'지난번 한 걸음에 '+w.s+'초':'휴대폰을 들고 걸으면 화면 속 식장을 걸어가요',false,'id="hw"')+
   optHTML('voice','서약 소리 내어 읽기 · 1분',d?'지난번 1분에 '+d.r+'자':'빠르기와 숨 쉰 횟수를 알려드려요',false,'id="hr"')+
   optHTML('mic','처음부터 끝까지 리허설',S.chk.rhdone?'한 번 해봤어요 ✓':'사회자 말을 듣고 그대로 움직여요',false,'id="hh"')+'</div>');
  setCTA('',null);show3('out');$('#hw').onclick=function(){walkMe(realHub)};$('#hr').onclick=function(){readMe(realHub)};$('#hh').onclick=rh0}
 // ── 걱정 고르기 ──
 function worry(){clearT();P=null;
- frame('걱정 고르기',card('하나만 골라주세요','지금 가장 걱정되는 건\n무엇인가요?')+'<div class="opts">'+G.map(function(g,i){var ok=g.ids.every(function(d){return S.solved[d]}),k=g.ids.filter(function(d){return S.solved[d]}).length;return optHTML(g.ic,g.t,(k&&!ok?g.ids.length+'개 중 '+k+'개 해결 · ':'')+g.sub,ok,'data-g="'+i+'"')}).join('')+'</div>');
- setCTA('',null);Array.prototype.forEach.call(sh.querySelectorAll('.opt[data-g]'),function(o){o.onclick=function(){pick(+o.dataset.g)}})}
+ frame('걱정 고르기',box3('wait','sm')+head('지금 가장 걱정되는 건\n무엇인가요?','하나만 고르면 돼요. 이유와 푸는 방법을 바로 보여드려요.')+'<div class="opts">'+G.map(function(g,i){var ok=g.ids.every(function(d){return S.solved[d]}),k=g.ids.filter(function(d){return S.solved[d]}).length;return optHTML(g.ic,g.t,(k&&!ok?g.ids.length+'개 중 '+k+'개 해결 · ':'')+g.sub,ok,'data-g="'+i+'"')}).join('')+optHTML('voice','여기에 없는 걱정이 있어요','적어 보내면 연습으로 만들어요',false,'id="oth"')+'</div>');
+ setCTA('',null);show3('wait');$('#oth').onclick=function(){askPage(worry)};Array.prototype.forEach.call(sh.querySelectorAll('.opt[data-g]'),function(o){o.onclick=function(){pick(+o.dataset.g)}})}
 // ── 내 연습실: 보내기 · 옮기기 · 설정 ──
 function myRoom(){clearT();P=null;var v=vcount();
- frame('내 연습실','<div class="opts">'+(has3D()?'<button class="opt" id="lk"><span>우리 둘 꾸미기<small>머리 · 옷 · 안경을 두 사람과 닮게 바꿔요</small></span><em>›</em></button>':'')+'<button class="opt" id="mk"><span>만들어서 간직하기<small>미리보기 영상 · 그날 한 장 · 부모님께 한 장</small></span><em>›</em></button><button class="opt" id="vow"><span>우리 서약서<small>'+(v===VQ.length?'완성했어요 ✓':v?VQ.length+'줄 중 '+v+'줄 썼어요':'하루 한 줄이면 완성돼요')+'</small></span><em>›</em></button><button class="opt" id="mcn"><span>서원에게 우리 정보 보내기<small>식순 · 걱정 · 연습 결과를 한 장으로 모아드려요</small></span><em>›</em></button><button class="opt" id="chg"><span>내 변화<small>걱정이 얼마나 작아졌는지 봐요</small></span><em>›</em></button><button class="opt" id="set"><span>설정<small>'+(dleft()>=2?'매일 알림 · ':'')+'짝꿍에게 보내기 · 기록 옮기기</small></span><em>›</em></button>'+(MCG()==='n'?mcOffer():'')+'</div>');
- setCTA('',null);var l=$('#lk');if(l)l.onclick=function(){lookPage(myRoom)};$('#mk').onclick=makeHub;$('#mcn').onclick=mcNote;$('#vow').onclick=vowPage;$('#chg').onclick=myChange;$('#set').onclick=mySet;mcOfferWire()}
+ frame('내 연습실',box3('duo','sm')+head('두 분의 연습실이에요','꾸미고, 만들고, 보내는 건 여기서 해요.')+'<div class="opts">'+(has3D()?'<button class="opt" id="lk"><span>우리 둘 꾸미기<small>머리 · 옷 · 안경을 두 사람과 닮게 바꿔요</small></span><em>›</em></button>':'')+'<button class="opt" id="mk"><span>만들어서 간직하기<small>미리보기 영상 · 그날 한 장 · 부모님께 한 장</small></span><em>›</em></button><button class="opt" id="vow"><span>우리 서약서<small>'+(v===VQ.length?'완성했어요 ✓':v?VQ.length+'줄 중 '+v+'줄 썼어요':'하루 한 줄이면 완성돼요')+'</small></span><em>›</em></button><button class="opt" id="mcn"><span>서원에게 우리 정보 보내기<small>식순 · 걱정 · 연습 결과를 한 장으로 모아드려요</small></span><em>›</em></button><button class="opt" id="chg"><span>내 변화<small>걱정이 얼마나 작아졌는지 봐요</small></span><em>›</em></button><button class="opt" id="set"><span>설정<small>'+(dleft()>=2?'매일 알림 · ':'')+'짝꿍에게 보내기 · 기록 옮기기</small></span><em>›</em></button>'+(MCG()==='n'?mcOffer():'')+'</div>');
+ setCTA('',null);show3('duo');var l=$('#lk');if(l)l.onclick=function(){lookPage(myRoom)};$('#mk').onclick=makeHub;$('#mcn').onclick=mcNote;$('#vow').onclick=vowPage;$('#chg').onclick=myChange;$('#set').onclick=mySet;mcOfferWire()}
 function mySet(){clearT();P=null;var w=wdGet(),e=w?new Date(w.getFullYear(),w.getMonth(),w.getDate()+GRACE):null;
- frame('설정','<div class="opts">'+(dleft()>=2?'<button class="opt" id="alm"><span>매일 알림 받기<small>휴대폰 달력에 넣어드려요</small></span><em>›</em></button>':'')+'<button class="opt" id="shr"><span>짝꿍에게 연습실 보내기<small>링크를 보내서 같이 연습해요</small></span><em>›</em></button><button class="opt" id="mov"><span>연습 기록 옮기기<small>다른 휴대폰 · 브라우저에서 이어서 해요</small></span><em>›</em></button><button class="opt" id="mcl"><span>우리 사회자<small>'+({s:'서원',o:'다른 분',n:'아직 못 정했어요'})[MCG()]+' · 누르면 바꿀 수 있어요</small></span><em>›</em></button><button class="opt" id="rol"><span>연습하는 사람<small>'+({g:'신랑',b:'신부',both:'둘이 같이'})[ROLE()]+' · 누르면 바꿀 수 있어요</small></span><em>›</em></button></div><div id="shn" class="msg"></div>'+(e?'<div class="msg">이 연습실은 '+(e.getMonth()+1)+'월 '+e.getDate()+'일까지 열려요</div>':''));
- setCTA('',null);var a=$('#alm');if(a)a.onclick=alarm;$('#shr').onclick=shareIt;$('#mcl').onclick=mcAsk;$('#rol').onclick=roleAsk;$('#mov').onclick=moveOut}
+ frame('설정',box3('wait','sm')+head('두 분에게 맞춰 드려요','누르면 바꿀 수 있어요.')+'<div class="opts">'+(dleft()>=2?'<button class="opt" id="alm"><span>매일 알림 받기<small>휴대폰 달력에 넣어드려요</small></span><em>›</em></button>':'')+'<button class="opt" id="shr"><span>짝꿍에게 연습실 보내기<small>링크를 보내서 같이 연습해요</small></span><em>›</em></button><button class="opt" id="mov"><span>연습 기록 옮기기<small>다른 휴대폰 · 브라우저에서 이어서 해요</small></span><em>›</em></button><button class="opt" id="mcl"><span>우리 사회자<small>'+({s:'서원',o:'다른 분',n:'아직 못 정했어요'})[MCG()]+'</small></span><em>›</em></button><button class="opt" id="rol"><span>연습하는 사람<small>'+({g:'신랑',b:'신부',both:'둘이 같이'})[ROLE()]+'</small></span><em>›</em></button><button class="opt" id="src"><span>연습의 근거<small>연구 '+srcList().length+'편을 쉬운 말로 모았어요</small></span><em>›</em></button></div><div id="shn" class="msg"></div>'+(e?'<div class="msg">이 연습실은 '+(e.getMonth()+1)+'월 '+e.getDate()+'일까지 열려요</div>':''));
+ setCTA('',null);show3('wait');$('#src').onclick=srcPage;var a=$('#alm');if(a)a.onclick=alarm;$('#shr').onclick=shareIt;$('#mcl').onclick=mcAsk;$('#rol').onclick=roleAsk;$('#mov').onclick=moveOut}
 function mcOffer(){return '<button class="opt" id="mco"><span>사회자를 아직 못 정하셨나요?<small>이 대본으로 진행하는 서원을 만나보세요</small></span><em>›</em></button>'}
 function mcOfferWire(){var b=$('#mco');if(b)b.onclick=function(){var u='https://givercany.github.io/mc-homepage/wedding/',w=null;try{w=window.open(u,'_blank')}catch(e){}if(!w)location.href=u}}
 function pick(gi){var g=G[gi];if(g.ids.length===1)return cause(wi(g.ids[0]));
- frame(['순서','움직임','떨림 · 눈물','실수','준비'][gi],card('한 번 더 골라주세요','어떤 게\n가장 걱정되나요?')+'<div class="opts">'+g.ids.map(function(d){var w=W[wi(d)];return optHTML(w.ic,w.q,w.meta.split(' · ').pop(),S.solved[d],'data-i="'+wi(d)+'"')}).join('')+'</div>');
- setCTA('',null);
+ frame(['순서','움직임','떨림 · 눈물','실수','준비'][gi],box3(coverOf(g.ids[0]),'sm')+head('어떤 게\n가장 걱정되나요?',g.t)+'<div class="opts">'+g.ids.map(function(d){var w=W[wi(d)];return optHTML(w.ic,w.q,(isNew(w)?'새로 더한 연습 · ':'')+w.meta.split(' · ').pop(),S.solved[d],'data-i="'+wi(d)+'"')}).join('')+'</div>');
+ setCTA('',null);show3(coverOf(g.ids[0]));
  Array.prototype.forEach.call(sh.querySelectorAll('.opt'),function(o){o.onclick=function(){cause(+o.dataset.i)}})}
 function fstart(){var n=dleft();return n===null||n>21?0:n>7?1:n>1?2:3}
-function cause(i){var w=W[i];if(isDemo()&&DFREE.indexOf(w.id)<0)return demoPick();P={w:i,i:-1};var CV=window.H3?H3.cover(w.id,ROLE()):null;
- frame(w.tag,'<div class="card"><span class="pill">왜 그럴까요?</span>'+(has3(CV)?box3(CV):'<div class="ill">'+I[w.ic]+'</div>')+'<div class="tt" style="font-size:18px;font-weight:400">'+br(w.c)+'</div></div><div class="arrow">↓</div><div class="card sol"><span class="pill" style="background:var(--t);color:#fff">그래서 이렇게 해요</span><div class="tt">'+br(w.s)+'</div><div class="plan">'+w.plan.map(function(x,i){return '<div><i>'+(i+1)+'</i>'+x+'</div>'}).join('')+'</div><div class="meta">'+w.meta+'</div></div>',bar(w.steps.length,0));show3(CV);
+function cause(i){var w=W[i];if(isDemo()&&DFREE.indexOf(w.id)<0)return demoPick();P={w:i,i:-1};var CV=coverOf(w.id);
+ frame(w.tag,head(w.q,'왜 그럴까요? '+w.c.replace(/\n/g,' ')+'.')+box3(CV)+'<div class="mid m3"><div class="now">'+br(w.s)+'</div>'+whyHTML(w.id)+'</div><div class="rows">'+w.plan.map(function(x,i){return '<div class="rw"><i>'+(i+1)+'</i><span>'+x+'</span></div>'}).join('')+'</div><div class="msg">'+w.meta+'</div>',bar(w.steps.length,0));show3(CV);
  setCTA('시작하기',function(){FB=null;if(!feelUse(w.id))return go(w.id==='forget'?fstart():0);feelAsk(w,0,function(v){FB=v?{id:w.id,a:v}:null;P={w:i,i:-1};go(0)})})}
 function go(i){clearT();var w=W[P.w],L=(isDemo()&&w.id==='oops'?3:w.steps.length),d=i>=P.i?1:-1;while(i>=0&&i<L&&hid(w,i))i+=d;if(i>=L)return fin();if(i<0)return cause(P.w);P.i=i;posSave();step()}
 function fin(){var w=W[P.w],dm=isDemo();if(!dm){posClear();if(!S.solved[w.id]&&HN[w.id])NEWI=w.id;S.solved[w.id]=true;S.last[w.id]=dnum();dayMark();save()}
  if(FB&&FB.id===w.id&&!FB.b)return feelAsk(w,1,function(v){if(v){FB.b=v;if(!dm){S.feel.push({id:w.id,a:FB.a,b:v,d:today()});S.feel=S.feel.slice(-60);save()}}else FB=null;fin()});
  var de=FB&&FB.id===w.id?deltaHTML(FB.a,FB.b):'';FB=null;if(dm)return demoFin(w,de);var nw=NEWI;NEWI='';P.i=w.steps.length;
- frame(w.tag,'<div class="endw" style="justify-content:flex-start">'+(nw?'<div style="width:100%">'+HALL(nw)+'</div><div class="newi">'+iga(HN[nw])+' 생겼어요</div>':'<div class="disc" style="width:96px;height:96px;margin-top:10px">'+I.check+'</div>')+'<div class="et" style="margin-top:14px;font-size:23px">'+br(w.end)+'</div>'+(de||'<p>'+w.endx+'</p>')+'<div class="okl"><b>'+(MCO()?'사회자에게 이렇게 부탁해 두세요':'당일에 서원은')+'</b>'+(MCO()?ASK[w.id]||'':w.mc)+'</div>'+gbHTML(w.id)+(w.id==='parents'||w.id==='father'?'<div class="opts" style="width:100%"><button class="opt" id="pcd"><span>부모님께 보내는 한 장<small>부모님이 하실 일만 모아드려요</small></span><em>›</em></button></div>':w.id==='order'||w.id==='guide'?'<div class="opts" style="width:100%"><button class="opt" id="dcd"><span>그날 한 장 받기<small>우리 식순과 할 일을 사진 한 장으로</small></span><em>›</em></button></div>':'')+'</div>',bar(w.steps.length,w.steps.length));if($('#pcd'))$('#pcd').onclick=function(){parCard(home)};if($('#dcd'))$('#dcd').onclick=function(){dayCard(home)};
+var ln=linkOf(w.id);
+ frame(w.tag,head(w.end,de?'':w.endx)+hallBox(nw)+(nw?'<div class="newi">'+iga(hnm(nw))+' 생겼어요</div>':'')+de+'<div class="mid m3" id="finx"><div class="okl"><b>'+(MCO()?'사회자에게 이렇게 부탁해 두세요':'당일에 서원은')+'</b>'+(MCO()?ASK[w.id]||'"필요할 때 말로 먼저 알려주세요."':w.mc)+gbHTML(w.id)+'</div></div><div class="opts">'+(ln?optHTML(ln[0],ln[1],ln[2],false,'id="nx1"'):'')+(w.id==='parents'||w.id==='father'?optHTML('arm','부모님께 보내는 한 장','부모님이 하실 일만 모아드려요',false,'id="pcd"'):w.id==='order'||w.id==='guide'?optHTML('list','그날 한 장 받기','우리 식순과 할 일을 사진 한 장으로',false,'id="dcd"'):'')+'</div>',bar(w.steps.length,w.steps.length));if(ln)$('#nx1').onclick=ln[3];if($('#pcd'))$('#pcd').onclick=function(){parCard(home)};if($('#dcd'))$('#dcd').onclick=function(){dayCard(home)};
  var u=nextUp();if(u)setCTA(u.l,u.f,{prev:home,pl:'그만하기'});else setCTA('처음으로',home)}
 function step(){var w=W[P.w],s=w.steps[P.i],n=w.steps.length,b='',btn='다음',fn=function(){go(P.i+1)},O={prev:function(){go(P.i-1)}};
  if(s.k==='do'){var m=s.how.length;
-  var sk3=(SH[w.id]||[])[P.i]||[],u3=has3(sk3[0]);b=(u3?'<div class="dot3"><b>'+br(s.t)+'</b><span>'+s.why+'</span></div>'+box3(sk3[0]):card('지금 할 일',s.t,s.why))+'<div class="mid'+(u3?' m3':'')+'"><div class="road" id="rd">'+s.how.map(function(x,i){return (i?'<em>›</em>':'')+'<span class="'+(i?'':'on')+'">'+x[3]+'</span>'}).join('')+'</div>'+(u3?'':'<div class="stage"><div class="disc" id="dc">'+I[s.how[0][1]]+'</div></div>')+'<div class="now" id="nw">'+br(s.how[0][0])+'</div><div class="tls" id="tls">'+tools(w,s,0)+'</div>'+okl(s.how[0][2])+'<div class="tln" id="tln"></div><button class="tl" id="skp" style="display:block;margin:14px auto 0;font-weight:500">이 연습은 건너뛰기</button></div>';btn='했어요';
+  var sk3=(SH[w.id]||[])[P.i]||[],u3=has3(sk3[0]);b=head(s.t,s.why)+box3(sk3[0])+'<div class="mid'+(u3?' m3':'')+'"><div class="road" id="rd">'+s.how.map(function(x,i){return (i?'<em>›</em>':'')+'<span class="'+(i?'':'on')+'">'+x[3]+'</span>'}).join('')+'</div>'+(u3?'':'<div class="stage"><div class="disc" id="dc">'+I[s.how[0][1]]+'</div></div>')+'<div class="now" id="nw">'+br(s.how[0][0])+'</div><div class="tls" id="tls">'+tools(w,s,0)+'</div>'+okl(s.how[0][2])+'<div class="tln" id="tln"></div><button class="tl" id="skp" style="display:block;margin:14px auto 0;font-weight:500">이 연습은 건너뛰기</button></div>';btn='했어요';
   var c=0;fn=function(){c++;if(c<m){if(u3)show3(sk3[c],s.how[c][1]);else $('#dc').innerHTML=I[s.how[c][1]];$('#nw').innerHTML=br(s.how[c][0]);$('#okt').textContent=s.how[c][2];var sp=$('#rd').querySelectorAll('span');sp[c-1].className='done';sp[c-1].textContent='✓ '+sp[c-1].textContent;sp[c].className='on';tlsSet(w,s,c)}else go(P.i+1)}}
- else if(s.k==='breath'){var b3=has3('breath');b=(b3?'<div class="dot3"><b>'+s.t+'</b><span>'+s.why+'</span></div>'+box3('breath'):card('지금 할 일',s.t,s.why))+'<div class="mid'+(b3?' m3':'')+'"><div class="stage"'+(b3?' hidden style="display:none"':'')+'><div class="disc" id="dc" style="transform:scale(.82)">'+I.breath+'</div></div><div class="pips" id="nl"><i></i><i></i><i></i></div><div class="now" id="nw">4초 마시고, 5초 멈추고, 6초 내쉬어요<br>3번, 약 45초 걸려요</div>'+okl(s.ok)+'</div>';btn='시작';
+ else if(s.k==='breath'){var b3=has3('breath');b=head(s.t,s.why)+box3('breath')+'<div class="mid'+(b3?' m3':'')+'"><div class="stage"'+(b3?' hidden style="display:none"':'')+'><div class="disc" id="dc" style="transform:scale(.82)">'+I.breath+'</div></div><div class="pips" id="nl"><i></i><i></i><i></i></div><div class="now" id="nw">4초 마시고, 5초 멈추고, 6초 내쉬어요<br>3번, 약 45초 걸려요</div>'+okl(s.ok)+'</div>';btn='시작';
   var run=false;fn=function(){if(run)return;run=true;var c=0,dc=$('#dc'),done=function(){clearT();if(b3)H3.breathe(3,1);if($('#dc')){dc.style.transitionDuration='1s';dc.style.transform='scale(.9)';dc.innerHTML=I.check;$('#nw').innerHTML='좋아요<br>3번 했어요';Array.prototype.forEach.call($('#nl').children,function(e){e.className='on'})}setCTA('다음',function(){go(P.i+1)},O)};
    if(window.__fast)return done();setCTA('숨 쉬는 중',null,{prev:O.prev,wait:true});
    var PH=[['코로 마셔요',4,1.2],['멈춰요',5,1.2],['길게 내쉬어요',6,.82]];
    var ph=function(k){if(!$('#dc'))return;if(c>=3)return done();var p=PH[k],l=p[1];dc.style.transitionDuration=(k===1?.2:p[1])+'s';dc.style.transform='scale('+p[2]+')';if(b3)H3.breathe(k,p[1]);$('#nw').innerHTML=p[0]+'<br>'+l;try{navigator.vibrate&&navigator.vibrate(k===2?[60,60,60]:60)}catch(e){}
     var iv=setInterval(function(){l--;if(!$('#nw'))return clearInterval(iv);if(l>0)$('#nw').innerHTML=p[0]+'<br>'+l;else{clearInterval(iv);if(k<2)ph(k+1);else{$('#nl').children[c].className='on';c++;ph(0)}}},1000);T.push(iv)};ph(0)}}
- else if(s.k==='scene'){var o3=SH.order[P.i];b=card(s.n,s.d)+(has3(o3)?'<div style="height:12px"></div>'+box3(o3,'big'):'<div class="card map">'+MAP()+'</div>')+'<div class="cap"><b>서원</b>'+s.m+'</div>';btn=P.i<6?'다음 장면':'다 봤어요'}
+ else if(s.k==='scene'){var o3=SH.order[P.i];b=head(s.n.replace(/^\d막 · /,''),s.d)+(has3(o3)?box3(o3,'big'):'<div class="card map">'+MAP()+'</div>')+roadHTML(['도착','문 앞','1막','2막','3막','4막'],P.i-1)+'<div class="mid m3"><div class="okl"><b>이때 서원은</b>'+s.m+'</div></div>';btn=P.i<6?'다음 장면':'다 봤어요'}
  else if(s.k==='acts'){var A=[['홀 도착','둘이서 5분, 같이 있어요'],['문 앞 10분','물 한 모금, 숨 한 번'],['1막 · 들어가요','개식사 · 화촉 · 입장'],['2막 · 약속해요','예물 교환 · 서약 · 성혼선언'],['3막 · 감사해요','축사 · 축가 · 부모님 · 하객 인사'],['4막 · 나가요','덕담 · 행진 · 폐식 · 촬영']];
-  b=card('먼저 전체 그림','그날은 이 순서로 흘러가요','본식(1~4막)은 20~30분이에요. 다음 화면부터 하나씩 자세히 봐요.')+'<div class="rows">'+A.map(function(a,i){return '<div class="rw"><i>'+(i+1)+'</i><span>'+a[0]+'<small>'+a[1]+'</small></span></div>'}).join('')+'</div>';btn='장면 하나씩 보기'}
- else if(s.k==='g'){b=box3(SH.guide[P.i])+'<div style="height:12px"></div>'+card(s.act,s.t,glo(s.t))+'<div class="rows"><div class="rw lab"><i>눈</i><span><small>어디를 봐요</small>'+s.eye+'</span></div><div class="rw lab"><i>몸</i><span><small>무엇을 해요</small>'+s.body+'</span></div><div class="rw lab mcr"><i>서원</i><span><small>서원이 해요</small>'+s.mc+'</span></div></div>';btn=P.i<n-1?'다음 식순':'다 봤어요'}
- else if(s.k==='rows'){b=(w.id==='guide'?box3('stand')+'<div style="height:12px"></div>':'')+card(s.pill,s.t,s.why)+'<div class="rows">'+s.items.map(function(a,i){return '<div class="rw"><i>'+(i+1)+'</i><span>'+a[0]+'<small>'+a[1]+'</small></span></div>'}).join('')+'</div>';btn=P.i<n-1?'다음':'확인했어요'}
- else if(s.k==='quiz'){b=card('이럴 땐 어떻게 할까요?',s.t)+'<div class="opts" id="qz">'+s.o.map(function(x,i){return '<button class="opt qo" data-i="'+i+'"><span>'+x+'</span><em>›</em></button>'}).join('')+'</div><div id="qa"></div>'}
- else if(s.k==='check'){b=card(w.id==='forget'?(P.i===fstart()&&dleft()!==null?'지금 시기 · D-'+Math.max(dleft(),0):P.i<fstart()?'지난 시기 · 빠진 게 없는지만':'다음 시기'):'지금 할 일',s.t,s.why+(w.id==='forget'&&P.i===fstart()&&P.i>0?' 앞 시기 목록은 \'이전\'으로 볼 수 있어요.':''))+'<div class="rows">'+s.items.map(function(x,i){var k=s.key+i,t=x.pop?x[0]+'<small>'+x[1]+'</small>':x;return '<div class="rw chk '+(S.chk[k]?'on':'')+'" data-k="'+k+'"><i>✓</i><span>'+t+'</span></div>'}).join('')+'</div>';btn='체크했어요'}
+  b=head('그날은 이 순서로 흘러가요','본식(1~4막)은 20~30분이에요.')+box3('bin','sm')+'<div class="rows">'+A.map(function(a,i){return '<div class="rw"><i>'+(i+1)+'</i><span>'+a[0]+'<small>'+a[1]+'</small></span></div>'}).join('')+'</div>';btn='장면 하나씩 보기'}
+ else if(s.k==='g'){b=head(s.t,glo(s.t))+box3(SH.guide[P.i])+roadHTML(['1막','2막','3막','4막'],+s.act.charAt(0)-1)+'<div class="rows"><div class="rw lab"><i>눈</i><span><small>어디를 봐요</small>'+s.eye+'</span></div><div class="rw lab"><i>몸</i><span><small>무엇을 해요</small>'+s.body+'</span></div></div><div class="mid m3"><div class="okl"><b>이때 서원은</b>'+s.mc+'</div></div>';btn=P.i<n-1?'다음 식순':'다 봤어요'}
+ else if(s.k==='rows'){b=head(s.t,s.why)+box3(w.id==='guide'?'stand':'allBow')+'<div class="rows">'+s.items.map(function(a,i){return '<div class="rw"><i>'+(i+1)+'</i><span>'+a[0]+'<small>'+a[1]+'</small></span></div>'}).join('')+'</div>';btn=P.i<n-1?'다음':'확인했어요'}
+ else if(s.k==='quiz'){b=head(s.t,'이럴 땐 어떻게 할까요?')+box3(OQ[P.i])+'<div id="qa"></div><div class="opts" id="qz">'+s.o.map(function(x,i){return '<button class="opt qo" data-i="'+i+'"><span>'+x+'</span><em>›</em></button>'}).join('')+'</div>'}
+ else if(s.k==='check'){b=head(s.t,(w.id==='forget'?(P.i===fstart()&&dleft()!==null?'지금 할 때예요. ':P.i<fstart()?'지난 시기예요. 빠진 게 없는지만 봐요. ':''):'')+s.why)+box3(coverOf(w.id),'sm')+roadHTML(w.steps.map(function(x){return x.t.replace(/ 할 일$|, 그 자리에서$| 천천히$/,'')}),P.i)+'<div class="rows">'+s.items.map(function(x,i){var k=s.key+i,t=x.pop?x[0]+'<small>'+x[1]+'</small>':x;return '<div class="rw chk '+(S.chk[k]?'on':'')+'" data-k="'+k+'"><i>✓</i><span>'+t+'</span></div>'}).join('')+'</div>';btn='체크했어요'}
  frame(w.tag,b,bar(n,P.i+1));
  if(s.k==='scene'&&has3(SH.order[P.i]))show3(SH.order[P.i]);else if(s.k==='scene'){['stage','parents','guests','road','door','wait'].forEach(function(z){document.getElementById('z-'+z).style.opacity=s.z.indexOf(z)>-1?1:.35});$('#me').style.transform='translate('+s.p[0]+'px,'+s.p[1]+'px)'}
  if(s.k==='breath'&&b3){show3('breath');H3.breathe(3,1)}
- if(w.id==='guide')show3(SH.guide[P.i]);
- if(s.k==='quiz'){var qd=false;Array.prototype.forEach.call(sh.querySelectorAll('.qo'),function(q){q.onclick=function(){if(qd)return;qd=true;var i=+q.dataset.i,ok=i===s.r;Array.prototype.forEach.call(sh.querySelectorAll('.qo'),function(z){var j=+z.dataset.i;z.className='opt qo '+(j===s.r?'qg':(j===i?'qb':'qx'));z.querySelector('em').textContent=j===s.r?'✓':(j===i?'✕':'')});$('#qa').innerHTML=box3(SH.oops[P.i],'mt')+'<div class="okl" style="margin:12px auto 0;max-width:none"><b>'+(ok?'✓ 맞아요':'이렇게 하면 돼요')+'</b><span>'+s.a+'</span></div>';show3(SH.oops[P.i]);S.chk['qz_'+w.id+P.i]=ok?1:0;save();setCTA(P.i+1<(isDemo()?3:n)?'다음 상황':'다 봤어요',fn,O);setTimeout(function(){try{sh.scrollTo({top:sh.scrollHeight,behavior:'smooth'})}catch(e){sh.scrollTop=sh.scrollHeight}},60)}});setCTA('하나 골라주세요',null,{prev:O.prev,wait:true});return}
+ if(s.k==='g')show3(SH.guide[P.i]);else if(s.k==='rows')show3(w.id==='guide'?'stand':'allBow');else if(s.k==='acts')show3('bin');else if(s.k==='check')show3(coverOf(w.id));else if(s.k==='quiz')show3(OQ[P.i]);
+ if(s.k==='quiz'){var qd=false;Array.prototype.forEach.call(sh.querySelectorAll('.qo'),function(q){q.onclick=function(){if(qd)return;qd=true;var i=+q.dataset.i,ok=i===s.r;Array.prototype.forEach.call(sh.querySelectorAll('.qo'),function(z){var j=+z.dataset.i;z.className='opt qo '+(j===s.r?'qg':(j===i?'qb':'qx'));z.querySelector('em').textContent=j===s.r?'✓':(j===i?'✕':'')});$('#qa').innerHTML='<div class="okl" style="margin:12px auto 0;max-width:none"><b>'+(ok?'✓ 맞아요':'이렇게 하면 돼요')+'</b><span>'+s.a+'</span></div>';$('#h3')&&($('#h3').style.display='');show3(SH.oops[P.i]);S.chk['qz_'+w.id+P.i]=ok?1:0;save();setCTA(P.i+1<(isDemo()?3:n)?'다음 상황':'다 봤어요',fn,O);sh.scrollTop=0}});setCTA('하나 골라주세요',null,{prev:O.prev,wait:true});return}
  if(s.k==='do'){if(u3)show3(sk3[0]);var sk=$('#skp');if(sk)sk.onclick=function(){go(P.i+1)};tlsWire()}
  if(s.k==='check')Array.prototype.forEach.call(sh.querySelectorAll('.chk'),function(e){e.onclick=function(){var k=e.dataset.k;S.chk[k]=!S.chk[k];save();e.classList.toggle('on')}});
  setCTA(btn,fn,O)}
@@ -372,7 +402,7 @@ var RH=[
 ];
 var RO={hwa:1,esc:1,flower:0,ring:1,decl:0,speech:0,song:1,cake:0,video:0},RN={g:'',b:'',e:''},RL=[];
 var ROL=[['hwa','화촉 점화'],['esc','함께 입장 · 부케 전달'],['flower','화동 · 화견'],['ring','예물 교환'],['decl','성혼선언'],['speech','축사'],['song','축가'],['cake','케이크 커팅'],['video','부모님 감사영상']];
-var RIN='flex:1;min-width:0;font:inherit;font-size:16px;padding:14px;border-radius:16px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff';
+var RIN='flex:1;min-width:0;font:inherit;font-size:16px;padding:13px 16px;min-height:50px;border-radius:22px;border:0;background:#fff;color:var(--ink)';
 
 // ── 우리 사회자: 서원(s) / 다른 분(o) ──
 function MCG(){if(isDemo())return 'o';try{return LS.getItem('hmyc_mc')||''}catch(e){return window.__mc||''}}
@@ -383,8 +413,8 @@ function mcFix(root){if(!MCO())return;var w=document.createTreeWalker(root,NodeF
  L.forEach(function(n){var e=n.parentNode;if(!e||!e.closest||e.closest('[data-nomc],.brand,#lagain,#mcl,#mco,.mcq'))return;var v=n.nodeValue;MCR.forEach(function(r){v=v.replace(r[0],r[1])});if(v!==n.nodeValue)n.nodeValue=v})}
 try{new MutationObserver(function(){mcFix(sh)}).observe(document.getElementById('sheet'),{childList:true,subtree:true,characterData:true})}catch(e){}
 function mcAsk(){clearT();P=null;sh.scrollTop=0;
- sh.innerHTML='<div class="pg mcq"><div class="brand">프리미엄 결혼식 사회자 현모양처 • 서원</div><div class="ptitle serif">편안해지는 결혼식 연습실</div>'+card('한 가지만 알려주세요','결혼식 사회는\n누가 보나요?','안내 문장을 두 분 결혼식에 맞춰 드려요. 나중에 바꿀 수 있어요.')+'<div class="opts"><button class="opt" data-m="s"><span>서원이 봐요</span><em>›</em></button><button class="opt" data-m="o"><span>다른 분이 봐요</span><em>›</em></button><button class="opt" data-m="n"><span>아직 못 정했어요</span><em>›</em></button></div></div>';
- setCTA('',null);Array.prototype.forEach.call(sh.querySelectorAll('.opt[data-m]'),function(o){o.onclick=function(){window.__mc=o.dataset.m;try{LS.setItem('hmyc_mc',o.dataset.m)}catch(e){}home()}})}
+ sh.innerHTML='<div class="pg mcq"><div class="brand">편안해지는 결혼식 연습실 • 현모양처 서원</div>'+box3('duo')+card('한 가지만 알려주세요','결혼식 사회는\n누가 보나요?','안내 문장을 두 분 결혼식에 맞춰 드려요. 나중에 바꿀 수 있어요.')+'<div class="opts"><button class="opt" data-m="s"><span>서원이 봐요</span><em>›</em></button><button class="opt" data-m="o"><span>다른 분이 봐요</span><em>›</em></button><button class="opt" data-m="n"><span>아직 못 정했어요</span><em>›</em></button></div></div>';
+ setCTA('',null);show3('duo');Array.prototype.forEach.call(sh.querySelectorAll('.opt[data-m]'),function(o){o.onclick=function(){window.__mc=o.dataset.m;try{LS.setItem('hmyc_mc',o.dataset.m)}catch(e){}home()}})}
 // ── 오늘은 이것부터: 결혼식까지 남은 날에 맞춰 하나만 ──
 var REC=null;
 // 결혼식 2주 전부터 하루에 연습 하나. RH=리허설, RH2=리허설 한 번 더
@@ -393,7 +423,10 @@ function pdone(x){return x==='RH'?!!S.chk.rhdone:x==='RH2'?(S.chk.rhn||0)>=2:!!S
 var EARLY=['shake','order','forget','walk','guide','bow','vow','parents','mistake','oops','guest','RH','father'];
 function pitem(x,why,d){return x==='RH'||x==='RH2'?{rh:1,why:why,day:d,again:x==='RH2'&&!!S.chk.rhdone}:{id:x,why:why,day:d}}
 function todayDone(){return !!(S.days&&S.days.indexOf(dkey(d0()))>-1)}
-function recPick(){var n=dleft();if(n===null)return null;var L,why,i;
+function leftOf(id){for(var i=S.feel.length-1;i>=0;i--)if(S.feel[i].id===id)return S.feel[i].b;return 0}
+function bigLeft(){var b=null,m=3;W.forEach(function(w){var v=leftOf(w.id);if(v>m&&S.last[w.id]&&S.last[w.id]<dnum()&&S.feel.filter(function(f){return f.id===w.id}).length<3){m=v;b=w.id}});return b}
+function recPick(){var n=dleft();if(n===null)return null;var L,why,i,bl=n>=2&&!todayDone()?bigLeft():null;
+ if(bl&&(n>14||pdone(PLAN[n]))){var q=pitem(bl,'걱정이 아직 크게 남아 있어서 한 번 더 해봐요',n);q.review=1;return q}
  if(n>=1&&n<=14){var back=null,PRI=['walk','bow','order','guide','shake','oops','vow','parents','RH','mistake','guest','forget','cond','RH2'];
   for(i=0;i<PRI.length&&!back;i++)for(var d=14;d>n;d--)if(PLAN[d]===PRI[i]&&!pdone(PRI[i])){back=d;break}
   if(todayDone())return{doneToday:1,next:back!==null?pitem(PLAN[back],'',back):n>1?pitem(PLAN[n-1],'',n-1):null,more:back!==null,tomorrow:n>1?pitem(PLAN[n-1],'',n-1):null};
@@ -404,7 +437,7 @@ function recPick(){var n=dleft();if(n===null)return null;var L,why,i;
  else if(n===0){L=['shake'];why='오늘이에요. 입장 전에 이것만'}
  else{var td=todayDone(),un=EARLY.filter(function(x){return !pdone(x)}),it;
   if(un.length){it=pitem(un[0],'하루 하나면 충분해요',n);return td?{doneToday:1,next:it,tomorrow:it}:it}
-  un=EARLY.filter(function(x){return x!=='forget'}).sort(function(a,b){return (S.last[a]||0)-(S.last[b]||0)});it=pitem(un[0],'한 번 했던 연습이에요. 다시 하면 더 편해져요',n);it.review=1;it.again=it.rh;return td?{doneToday:1,next:it,tomorrow:it}:it}
+  un=EARLY.filter(function(x){return x!=='forget'}).sort(function(a,b){return leftOf(b)-leftOf(a)||(S.last[a]||0)-(S.last[b]||0)});it=pitem(un[0],'한 번 했던 연습이에요. 다시 하면 더 편해져요',n);it.review=1;it.again=it.rh;return td?{doneToday:1,next:it,tomorrow:it}:it}
  for(i=0;i<L.length;i++)if(!S.solved[L[i]])return{id:L[i],why:why};
  return{done:1,why:why}}
 function recName(r){return r.rh?(r.again?'리허설 한 번 더 해보기':'실제 결혼식처럼 리허설 해보기'):W[wi(r.id)].q}
@@ -414,7 +447,7 @@ function recHTML(){REC=recPick();if(!REC)return '';var n=dleft(),d=n>0?'D-'+n:n=
  if(REC.doneToday){var x=REC.next,o='<div class="rec"><b>오늘의 3분'+tbar()+'</b><span>오늘은 다 했어요 ✓</span><small>'+(REC.tomorrow?'내일은 · '+recName(REC.tomorrow):'내일이 결혼식이에요. 일찍 자요')+'</small></div>';
   REC=null;return o}
  var t=recName(REC),m=REC.rh?'사회자 말을 듣고 그대로 움직여요':W[wi(REC.id)].meta;
- return '<button class="rec" id="rec"><b>'+(n>=1?'오늘의 3분':'오늘은 이것부터')+(REC.review?' · 복습':'')+tbar()+'</b><span>'+t+' ›</span><small>'+REC.why+'</small></button>'}
+ return '<button class="rec" id="rec"><b>'+(n>=1?'오늘의 3분':'오늘은 이것부터')+(REC.review?' · 복습':'')+tbar()+'</b><span>'+t+' ›</span><small>'+(REC.id&&isNew(W[wi(REC.id)])?'새로 더한 연습이에요':REC.why)+'</small></button>'}
 
 // ── 무료 체험(구매 전): 주소 끝에 ?demo 를 붙이면 비밀번호 없이 연습 2개만 열려요 ──
 var DEMO=/[?&#]demo/.test(location.search+location.hash),DFREE=['shake','oops'],SHOP='https://givercany.github.io/mc-homepage/shop/#buy';
@@ -430,16 +463,16 @@ function demoHome(){clearT();P=null;FB=null;sh.scrollTop=0;
  Array.prototype.forEach.call(sh.querySelectorAll('[data-f]'),function(o){o.onclick=function(){cause(wi(o.dataset.f))}});
  $('#dwk').onclick=function(){walkMe(demoHome)};$('#dpk').onclick=demoPick;$('#dop').onclick=function(){cause(wi('oops'))};$('#dpw').onclick=function(){hpush();gate()}}
 function demoPick(){clearT();P=null;
- frame('무료 체험',card('하나만 골라주세요','지금 가장 큰 걱정은\n무엇인가요?')+'<div class="opts">'+G.map(function(g,i){return optHTML(g.ic,g.t,g.sub,false,'data-g="'+i+'"')}).join('')+'</div>');
- setCTA('',null);Array.prototype.forEach.call(sh.querySelectorAll('.opt[data-g]'),function(o){o.onclick=function(){demoBuy(+o.dataset.g)}})}
+ frame('무료 체험',box3('wait','sm')+head('지금 가장 큰 걱정은\n무엇인가요?','하나만 고르면 푸는 방법을 보여드려요.')+'<div class="opts">'+G.map(function(g,i){return optHTML(g.ic,g.t,g.sub,false,'data-g="'+i+'"')}).join('')+optHTML('voice','여기에 없는 걱정이 있어요','적어 보내면 서원이 답해드려요',false,'id="oth"')+'</div>');
+ setCTA('',null);show3('wait');$('#oth').onclick=function(){askPage(demoPick)};Array.prototype.forEach.call(sh.querySelectorAll('.opt[data-g]'),function(o){o.onclick=function(){demoBuy(+o.dataset.g)}})}
 function demoFin(w,de){P.i=w.steps.length;var sk=w.id==='shake';
- frame(w.tag,'<div class="endw"><div class="disc">'+I.check+'</div><div class="et">'+(sk?br(w.end):'3개 해봤어요.<br>5개가 더 있어요')+'</div>'+(de||'<p>'+(sk?w.endx:'반지, 서약, 음악처럼 그날 생길 수 있는 일을 미리 골라봐요.')+'</p>')+'<div class="okl" style="margin-top:20px"><b>걱정 하나를 이렇게 풀어요</b>남은 걱정도 같은 방법으로 하나씩 작게 만들어요.</div></div>',bar(3,3));
+ frame(w.tag,head(sk?w.end:'3개 해봤어요.\n5개가 더 있어요',de?'':sk?w.endx:'반지, 서약, 음악처럼 그날 생길 수 있는 일을 미리 골라봐요.')+box3('duo')+de+'<div class="mid m3" id="finx"><div class="okl"><b>걱정 하나를 이렇게 풀어요</b>남은 걱정도 같은 방법으로 하나씩 작게 만들어요.</div></div>',bar(3,3));show3('duo');
  setCTA('남은 걱정 고르기',demoPick,{prev:demoHome,pl:'처음으로'})}
 function demoBuy(gi){clearT();P=null;var g=typeof gi==='number'?G[gi]:null;
  var li=function(t,d){return '<div class="rw"><i>✓</i><span>'+t+'<small>'+d+'</small></span></div>'};
- frame('구매 안내',(g?card('이 걱정은 이렇게 풀어요',g.t)+'<div class="rows">'+g.ids.map(function(d){var w=W[wi(d)];return li(w.q,w.s.replace(/\n/g,' '))}).join('')+'</div><div class="arrow">↓</div>':'')+card('가이드북 + 연습실',g?'이 걱정부터\n작게 만들어요':'결혼식 날,\n떨지 않고 웃고 싶다면','79,000원 → 49,000원 (38% 할인) · 받아보시고 3일 안에 만족스럽지 않으면 100% 환불')+
+ frame('구매 안내',head(g?'이 걱정부터\n작게 만들어요':'결혼식 날,\n떨지 않고 웃고 싶다면',g?g.t:'가이드북과 연습실을 함께 드려요.')+box3('out','quiet')+'<div class="mid m3"><div class="now">79,000원 → 49,000원<br>38% 할인</div><div class="okl"><b>안심하고 받아보세요</b>받아보시고 3일 안에 만족스럽지 않으면 100% 환불해 드려요.</div></div>'+(g?'<div class="rows">'+g.ids.filter(function(d){return !W[wi(d)].learned}).map(function(d){var w=W[wi(d)];return li(w.q,w.s.replace(/\n/g,' '))}).join('')+'</div>':'')+
  '<div class="rows">'+li('연습실 전체','두 사람을 닮은 3D 시범 · 미리보기 영상 · 그날 한 장 · 부모님께 한 장 · 버진로드 걷기 · 서약 읽기 재기 · 연습 14개 · 폰 내려놓고 하는 리허설 · 하루 한 줄 서약서')+li('결혼식 가이드북 PDF 115쪽','준비 로드맵 · 식순 · 돌발상황 카드 · 음악 추천 35곡 · 실제 사회자 대본')+li('결혼식 다음 주까지 이용','카카오톡으로 구매하면 링크와 비밀번호를 보내드려요')+'</div>');
- setCTA('구매 안내 보기',openShop,{prev:g?demoPick:demoHome})}
+ setCTA('구매 안내 보기',openShop,{prev:g?demoPick:demoHome});show3('out')}
 // ══ 3D 시범 그림: 동작마다 인물이 직접 보여줘요 (그림은 scene3d.js가 그려요). 3D가 안 되는 기기에서는 아이콘으로 보여요 ══
 var SH={walk:[['lookG','walkG','bow3'],['lookB','walkB','nodB'],['arm','sides','march']],shake:[['breath'],['up','hold3','down'],['toes','hold5','relax']],vow:[['paper','slash','read'],['cry','cryOut','read'],['point','seeMC','repeat']],mistake:[['stop','smileP','seeS'],['laugh','laughT','settle']],parents:[['pStand','pBow','pHug'],['tears','wipe','nextP']],bow:[['feet','hands','bowG'],['feetB','chestH','bowB'],['faceEach','bowBf','bowBoth'],['pBow','pHug','lcr']],father:[['dadArm','dadWalk','dadNod'],['gBowDad','give','toStage']],guest:[['name','eye2','nextG'],['table','tableEye','photoT']],order:[0,'wait','doorW','gin','vow','parents','out'],guide:['candle','gin','bin','guestBow','stand','ring','vow','declare','speech','song','parents','allBow','out','photo'],oops:['qDress','qBow','qClap','qRing','cryOut','song','seeS','qWait']},
 SQ=['gGo','lookB','nodB','breath','song','declare','parents','read','gin','ring','speech','out','sides','chestH','feet','wipe','qClap','lcr','','seeS','qRing','stand'],
@@ -475,13 +508,15 @@ function HALL(nw){
  ['parents',ch(28)+ch(54)],
  ['guest',pp(24,146,'#D9A88D')+pp(48,150,'#A9BC9C')+pp(72,146,'#E3B39C')+pp(96,150,'#C9B5A8')+pp(224,150,'#A9BC9C')+pp(248,146,'#D9A88D')+pp(272,150,'#E3B39C')+pp(296,146,'#C9B5A8')]];
  return '<svg class="hall" viewBox="0 0 320 176" role="img" aria-label="우리 예식장 '+HK.length+'칸 중 '+hcount()+'칸 채움"><defs><clipPath id="hc"><rect width="320" height="176" rx="22"/></clipPath></defs><g clip-path="url(#hc)"><rect width="320" height="176" fill="#FFF6EC"/><rect y="112" width="320" height="64" fill="#F6E2D3"/>'+P.map(function(p){var on=pdone(p[0]);return '<g class="'+(on?'':'off')+(p[0]===nw?' pop':'')+'">'+p[1]+'</g>'}).join('')+'</g></svg>'}
-function hallHTML(){var c=hcount(),t=HK.length;return '<button class="hallb" id="hall">'+HALL('')+'<span>'+(c===0?'걱정 하나를 풀 때마다 우리 예식장이 채워져요':c===t?'우리 예식장이 다 채워졌어요. 준비 끝!':'우리 예식장 '+t+'칸 중 '+c+'칸 채웠어요')+'</span></button>'}
+function hnm(k){return k==='RH'&&has3('home')?'꽃비':HN[k]}
+function hallBox(nw){if(!has3('home'))return '<div style="width:100%">'+HALL(nw)+'</div>';H3.hall(HK.filter(pdone),nw||'');return '<div class="h3 nohint" id="h3" data-hall="'+(nw||'')+'" role="img" aria-label="우리 예식장 '+HK.length+'칸 중 '+hcount()+'칸 채움"></div>'}
+function hallHTML(){var c=hcount(),t=HK.length;return '<button class="hallb" id="hall">'+hallBox('')+'<span>'+(c===0?'걱정 하나를 풀 때마다 우리 예식장이 채워져요':c===t?'우리 예식장이 다 채워졌어요. 준비 끝!':'우리 예식장 '+t+'칸 중 '+c+'칸 채웠어요')+'</span></button>'}
 // ── 걱정 재기: 연습 앞뒤로 동그라미 하나씩 ──
 var FB=null;
 function feelUse(id){return ['forget','after','cond','guide'].indexOf(id)<0&&dleft()!==0}
 function feelAsk(w,re,cb){clearT();
- frame(w.tag,card(re?'다시 한 번만 재볼게요':'시작하기 전에','지금 이 걱정이\n얼마나 커요?',re?'':'걱정이 클수록 큰 동그라미를 눌러요.')+'<div class="feel">'+[1,2,3,4,5].map(function(n){return '<button data-v="'+n+'" aria-label="걱정 크기 '+n+'"><i style="width:'+(14+n*8)+'px;height:'+(14+n*8)+'px"></i></button>'}).join('')+'</div><div class="feell"><span>거의 없어요</span><span>아주 커요</span></div><button class="tl" id="fsk" style="display:block;margin:22px auto 0;font-weight:500">건너뛰기</button>',bar(w.steps.length,re?w.steps.length:0));
- setCTA('',null);Array.prototype.forEach.call(sh.querySelectorAll('.feel button'),function(b){b.onclick=function(){cb(+b.dataset.v)}});$('#fsk').onclick=function(){cb(0)}}
+ frame(w.tag,head('지금 이 걱정이\n얼마나 커요?',(re?'다시 한 번만 재볼게요. ':'')+'걱정이 클수록 큰 동그라미를 눌러요.')+box3(coverOf(w.id))+'<div class="feel">'+[1,2,3,4,5].map(function(n){return '<button data-v="'+n+'" aria-label="걱정 크기 '+n+'"><i style="width:'+(14+n*8)+'px;height:'+(14+n*8)+'px"></i></button>'}).join('')+'</div><div class="feell"><span>거의 없어요</span><span>아주 커요</span></div><button class="tl" id="fsk" style="display:block;margin:22px auto 0;font-weight:500">건너뛰기</button>',bar(w.steps.length,re?w.steps.length:0));
+ setCTA('',null);show3(coverOf(w.id));Array.prototype.forEach.call(sh.querySelectorAll('.feel button'),function(b){b.onclick=function(){cb(+b.dataset.v)}});$('#fsk').onclick=function(){cb(0)}}
 function circ(n){return '<i style="width:'+(10+n*6)+'px;height:'+(10+n*6)+'px"></i>'}
 function deltaHTML(a,b){return '<div class="delta"><div>'+circ(a)+'<em>→</em>'+circ(b)+'</div><b>'+(b<a?'걱정이 작아졌어요':b===a?(b<=1?'걱정이 거의 없어요':'오늘은 그대로예요'):'아직 크게 느껴져요')+'</b>'+(b<a||b<=1?'':'<span>한 번에 안 줄어도 괜찮아요. 내일 한 번 더 해봐요.</span>')+'</div>'}
 // ── 오늘의 한 줄: 하루 한 문장씩 골라서 서약서 완성 ──
@@ -500,21 +535,21 @@ function vline(i,x){return VQ[i][1]+(x===undefined?VL()[i]:x)+VQ[i][2]}
 function vtext(){var L=['오늘 여러분 앞에서 약속합니다.'],r=ROLE(),n='';VQ.forEach(function(q,i){if(VL()[i])L.push(vline(i))});L.push('사랑합니다.');try{rhLoad()}catch(e){}if(r==='g'&&lname(RN.g))n='신랑 '+lname(RN.g);if(r==='b'&&lname(RN.b))n='신부 '+lname(RN.b);if(n)L.push(n);return L}
 function vtodo(){return !S.vow.skip&&vnext()>-1&&S.t.v!==today()}
 function vowOne(ix,all){clearT();P=null;var i=typeof ix==='number'?ix:vnext();if(i<0)return vowPage();var q=VQ[i],cur=VL()[i]||'';
- frame('오늘의 한 줄',card('서약서에 넣을 한 문장',q[0],'마음에 드는 걸 누르면 문장이 돼요.')+'<div class="vprev" id="vp"></div><div class="chips">'+q[3].map(function(c){return '<button class="chip" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+'</div><input id="vi" class="inp" maxlength="60" autocomplete="off" placeholder="직접 써도 돼요" value="'+esc(q[3].indexOf(cur)<0?cur:'')+'">'+(all||S.vow.skip?'':'<button class="tl" id="vsk" style="display:block;margin:16px auto 0;font-weight:500">서약서가 이미 있어요</button>'),bar(VQ.length,vcount()));
+ frame('오늘의 한 줄',head(q[0],'마음에 드는 걸 누르면 서약서 문장이 돼요.')+box3('vow','sm')+'<div class="vprev" id="vp"></div><div class="chips">'+q[3].map(function(c){return '<button class="chip" data-c="'+esc(c)+'">'+esc(c)+'</button>'}).join('')+'</div><input id="vi" class="inp" maxlength="60" autocomplete="off" placeholder="직접 써도 돼요" value="'+esc(q[3].indexOf(cur)<0?cur:'')+'">'+(all||S.vow.skip?'':'<button class="tl" id="vsk" style="display:block;margin:16px auto 0;font-weight:500">서약서가 이미 있어요</button>'),bar(VQ.length,vcount()));
  var draw=function(){$('#vp').innerHTML='“'+esc(q[1])+'<b>'+(cur?esc(cur):'＿＿＿')+'</b>'+esc(q[2])+'”';Array.prototype.forEach.call(sh.querySelectorAll('.chip'),function(e){e.className='chip'+(e.dataset.c===cur?' on':'')});
   setCTA(cur?'이 문장으로 할게요':'하나 골라주세요',cur?done:null,{wait:!cur,prev:all?vowPage:home,pl:all?'이전':'그만하기'})};
  var done=function(){VL()[i]=cur;S.vow.skip=0;S.t.v=today();save();vowSaved(i,all)};
  Array.prototype.forEach.call(sh.querySelectorAll('.chip'),function(e){e.onclick=function(){cur=e.dataset.c;$('#vi').value='';draw()}});
  $('#vi').oninput=function(){cur=this.value.trim().replace(/[.。]+$/,'');draw()};
- var k=$('#vsk');if(k)k.onclick=function(){S.vow.skip=1;save();var u=nextUp();u?u.f():home()};draw()}
+ var k=$('#vsk');if(k)k.onclick=function(){S.vow.skip=1;save();var u=nextUp();u?u.f():home()};draw();show3('vow')}
 function vowSaved(i,all){var c=vcount(),full=c===VQ.length,u=all?null:nextUp();
- frame('우리 서약서','<div class="endw" style="justify-content:flex-start;padding-top:10px"><div class="disc" style="width:96px;height:96px">'+I.paper.replace('<svg','<svg style="width:58px;height:58px"')+'</div><div class="et" style="margin-top:16px;font-size:23px">'+(full?'서약서가<br>완성됐어요':VQ.length+'줄 중 '+c+'줄 썼어요')+'</div>'+(full?'':'<p>하루 한 줄이면 서약서가 완성돼요.</p>')+'<div class="vpaper">'+vtext().map(esc).join('<br>')+'</div>'+(full?'<div class="opts" style="width:100%"><button class="opt" id="vcd"><span>서약서 카드로 간직하기<small>사진 한 장으로 만들어요</small></span><em>›</em></button></div>':'')+'</div>',bar(VQ.length,c));if($('#vcd'))$('#vcd').onclick=function(){vowCard(vowPage)};
+ frame('우리 서약서',head(full?'서약서가\n완성됐어요':VQ.length+'줄 중 '+c+'줄 썼어요',full?'이제 소리 내어 한 번 읽어봐요.':'하루 한 줄이면 서약서가 완성돼요.')+box3('vow','sm')+'<div>'+'<div class="vpaper">'+vtext().map(esc).join('<br>')+'</div>'+(full?'<div class="opts" style="width:100%"><button class="opt" id="vcd"><span>서약서 카드로 간직하기<small>사진 한 장으로 만들어요</small></span><em>›</em></button></div>':'')+'</div>',bar(VQ.length,c));if($('#vcd'))$('#vcd').onclick=function(){vowCard(vowPage)};show3('vow');
  if(full)setCTA('소리 내어 읽어보기',vowPage,{prev:home,pl:'그만하기'});else if(u)setCTA(u.l,u.f,{prev:home,pl:'그만하기'});else setCTA(all?'다음 문장 쓰기':'처음으로',all?function(){vowOne(vnext(),1)}:home,all?{prev:vowPage}:{})}
 function vowPage(){clearT();P=null;var c=vcount(),nx=vnext();
- frame('우리 서약서',card('우리 서약서',c?(nx<0?'천천히, 소리 내어\n한 번 읽어봐요':'지금까지 '+c+'줄 썼어요'):'하루 한 줄이면\n서약서가 완성돼요',c?(nx<0?'줄이 바뀔 때마다 숨을 한 번 쉬어요.':'문장을 누르면 고칠 수 있어요.'):'질문 '+VQ.length+'개에 답을 고르기만 하면 돼요.')+(c?'<div class="vpaper big"><div>오늘 여러분 앞에서 약속합니다.</div>'+VQ.map(function(q,i){return VL()[i]?'<button data-e="'+i+'">'+esc(vline(i))+'</button>':''}).join('')+'<div>사랑합니다.</div></div><div class="opts" style="margin-top:12px"><button class="opt" id="vrd"><span>읽는 빠르기 재보기<small>하객 앞에 선 화면을 보며 소리 내어 읽어요</small></span><em>›</em></button><button class="opt" id="vcd"><span>서약서 카드 만들기<small>사진 한 장으로 간직해요</small></span><em>›</em></button><button class="opt" id="vsh"><span>서약서 보내기<small>'+(MCO()?'짝꿍이나 사회자에게':'짝꿍이나 서원에게')+' 글로 보내요</small></span><em>›</em></button></div><div id="shn" class="msg"></div>':''),bar(VQ.length,c));
+ frame('우리 서약서',head(c?(nx<0?'천천히, 소리 내어\n한 번 읽어봐요':'지금까지 '+c+'줄 썼어요'):'하루 한 줄이면\n서약서가 완성돼요',c?(nx<0?'줄이 바뀔 때마다 숨을 한 번 쉬어요.':'문장을 누르면 고칠 수 있어요.'):'질문 '+VQ.length+'개에 답을 고르기만 하면 돼요.')+box3('vow','sm')+(c?'<div class="vpaper big"><div>오늘 여러분 앞에서 약속합니다.</div>'+VQ.map(function(q,i){return VL()[i]?'<button data-e="'+i+'">'+esc(vline(i))+'</button>':''}).join('')+'<div>사랑합니다.</div></div><div class="opts" style="margin-top:12px"><button class="opt" id="vrd"><span>읽는 빠르기 재보기<small>하객 앞에 선 화면을 보며 소리 내어 읽어요</small></span><em>›</em></button><button class="opt" id="vcd"><span>서약서 카드 만들기<small>사진 한 장으로 간직해요</small></span><em>›</em></button><button class="opt" id="vsh"><span>서약서 보내기<small>'+(MCO()?'짝꿍이나 사회자에게':'짝꿍이나 서원에게')+' 글로 보내요</small></span><em>›</em></button></div><div id="shn" class="msg"></div>':''),bar(VQ.length,c));
  Array.prototype.forEach.call(sh.querySelectorAll('[data-e]'),function(b){b.onclick=function(){vowOne(+b.dataset.e,1)}});
  if($('#vcd'))$('#vcd').onclick=function(){vowCard(vowPage)};var rd=$('#vrd');if(rd)rd.onclick=function(){readMe(vowPage)};var s=$('#vsh');if(s)s.onclick=function(){sendText('우리 서약서',vtext().join('\n'))};
- if(nx>-1)setCTA(c?'다음 문장 쓰기':'첫 문장 고르기',function(){vowOne(nx,1)},{prev:myRoom});else setCTA('다 읽었어요',function(){S.vow.r=1;save();home()},{prev:myRoom})}
+ show3('vow');if(nx>-1)setCTA(c?'다음 문장 쓰기':'첫 문장 고르기',function(){vowOne(nx,1)},{prev:myRoom});else setCTA('다 읽었어요',function(){S.vow.r=1;save();home()},{prev:myRoom})}
 function sendText(t,x){var n=$('#shn'),say=function(m){if(n)n.textContent=m},copy=function(){try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(x).then(function(){say('복사했어요. 카카오톡에 붙여넣어 보내세요.')},function(){say('복사가 안 돼요. 글을 길게 눌러 복사해 주세요.')});return}}catch(e){}say('복사가 안 돼요. 글을 길게 눌러 복사해 주세요.')};
  try{if(navigator.share){navigator.share({title:t,text:x}).then(function(){say('보냈어요.')},function(e){if(!e||e.name!=='AbortError')copy()});return}}catch(e){}copy()}
 function vowOver(){var d=document.createElement('div');d.id='vwv';d.innerHTML='<div class="vpaper big">'+vtext().map(function(l){return '<div>'+esc(l)+'</div>'}).join('')+'</div><button id="vwx">닫기</button>';document.body.appendChild(d);$('#vwx').onclick=function(){d.parentNode.removeChild(d)}}
@@ -543,32 +578,33 @@ var QB=[
  ['반지가 잘 안 들어가면 어떻게 해요?',['힘껏 밀어요','들어간 데까지만 끼워요','처음부터 다시 해요'],1,'들어간 데까지만 끼우고 웃어요. 식이 끝난 뒤 다시 끼우면 돼요.'],
  ['서 있을 때 신부는 손을 어디에 둬요?',['부케를 잡아요','주머니에 넣어요','팔짱을 껴요'],0,'부케를 잡으면 손 둘 곳이 정해져요.']];
 function qtodo(){return S.t.q!==today()}
-function qpick(){var t=dnum(),due=-1,ns=-1,mn=-1;QB.forEach(function(q,i){var z=S.qz[i];if(!z){if(ns<0)ns=i;return}if(z.n<=t&&(due<0||z.n<S.qz[due].n))due=i;if(mn<0||z.n<S.qz[mn].n)mn=i});return due>-1?due:ns>-1?ns:mn}
-function quizOne(){clearT();P=null;var i=qpick(),q=QB[i],back=!!S.qz[i],fin=false;
- frame('오늘의 한 문제',card(back?'전에 본 문제예요':'그날 할 일 하나',q[0])+'<div class="opts">'+q[1].map(function(x,k){return '<button class="opt qo" data-i="'+k+'"><span>'+x+'</span><em>›</em></button>'}).join('')+'</div><div id="qa"></div>');
- Array.prototype.forEach.call(sh.querySelectorAll('.qo'),function(b){b.onclick=function(){if(fin)return;fin=true;var k=+b.dataset.i,ok=k===q[2],z=S.qz[i]||{b:0};z.b=ok?Math.min(z.b+1,3):0;z.n=dnum()+[1,3,7,14][z.b];S.qz[i]=z;S.t.q=today();save();
+function qk(i){return QB[i][4]||i}
+function qpick(){var t=dnum(),due=-1,ns=-1,mn=-1;QB.forEach(function(q,i){var z=S.qz[qk(i)];if(!z){if(ns<0)ns=i;return}if(z.n<=t&&(due<0||z.n<S.qz[qk(due)].n))due=i;if(mn<0||z.n<S.qz[qk(mn)].n)mn=i});return due>-1?due:ns>-1?ns:mn}
+function quizOne(){clearT();P=null;var i=qpick(),q=QB[i],back=!!S.qz[qk(i)],fin=false;
+ frame('오늘의 한 문제',head(q[0],back?'전에 본 문제예요. 떠올려 봐요.':'하나 골라보면 그날 저절로 떠올라요.')+box3('stand')+'<div id="qa"></div><div class="opts">'+q[1].map(function(x,k){return '<button class="opt qo" data-i="'+k+'"><span>'+x+'</span><em>›</em></button>'}).join('')+'</div>');
+ Array.prototype.forEach.call(sh.querySelectorAll('.qo'),function(b){b.onclick=function(){if(fin)return;fin=true;var k=+b.dataset.i,ok=k===q[2],z=S.qz[qk(i)]||{b:0};z.b=ok?Math.min(z.b+1,3):0;z.n=dnum()+[1,3,7,14][z.b];S.qz[qk(i)]=z;S.t.q=today();save();
   Array.prototype.forEach.call(sh.querySelectorAll('.qo'),function(e){var j=+e.dataset.i;e.className='opt qo '+(j===q[2]?'qg':j===k?'qb':'qx');e.querySelector('em').textContent=j===q[2]?'✓':j===k?'✕':''});
-  $('#qa').innerHTML=box3(SQ[i],'mt')+'<div class="okl" style="margin:12px auto 0;max-width:none"><b>'+(ok?'✓ 맞아요':'이렇게 하면 돼요')+'</b><span>'+q[3]+(ok?'':' 내일 한 번 더 물어볼게요.')+'</span></div>';show3(SQ[i]);setTimeout(function(){try{sh.scrollTo({top:sh.scrollHeight,behavior:'smooth'})}catch(e){sh.scrollTop=sh.scrollHeight}},60);setCTA('다음',dayEnd)}});
- setCTA('하나 골라주세요',null,{wait:true,prev:home,pl:'그만하기'})}
+  $('#qa').innerHTML='<div class="okl" style="margin:12px auto 0;max-width:none"><b>'+(ok?'✓ 맞아요':'이렇게 하면 돼요')+'</b><span>'+q[3]+(ok?'':' 내일 한 번 더 물어볼게요.')+'</span></div>';var ns=q[5]||SQ[i];if(ns)show3(ns);sh.scrollTop=0;setCTA('다음',dayEnd)}});
+ setCTA('하나 골라주세요',null,{wait:true,prev:home,pl:'그만하기'});show3('stand')}
 // ── 오늘 할 일: 연습 → 한 줄 → 한 문제 ──
 function extra(){var n=dleft();return n!==null&&n>=2}
 function nextUp(){if(!extra()||!todayDone())return null;if(vtodo())return{l:'하나 더 · 오늘의 한 줄',f:vowOne};if(qtodo())return{l:'하나 더 · 오늘의 한 문제',f:quizOne};return null}
 function tbar(){if(!extra())return '';var a=[todayDone()];if(!S.vow.skip&&(vnext()>-1||S.t.v===today()))a.push(S.t.v===today());a.push(!qtodo());return '<span class="tb" aria-hidden="true">'+a.sort(function(x,y){return y-x}).map(function(x){return '<i class="'+(x?'on':'')+'"></i>'}).join('')+'</span>'}
 function dayEnd(){clearT();P=null;var n=dleft(),r=recPick(),tm=r&&r.tomorrow?recName(r.tomorrow):'';
- frame('오늘의 3분','<div class="endw" style="justify-content:flex-start"><div style="width:100%">'+HALL('')+'</div><div class="et" style="margin-top:18px;font-size:24px">오늘은 다 했어요</div><p>'+(tm?'내일은 이걸 해요.<br><b>'+tm+'</b>':'푹 쉬어요.')+'</p>'+'<div class="opts" style="width:100%">'+(has3D()?'<button class="opt" id="tph"><span>오늘의 우리 사진'+(n>0?' · D-'+n:'')+'<small>날마다 다른 장면이 나와요</small></span><em>›</em></button>':'')+(S.t.al||n<2?'':'<button class="opt" id="al"><span>내일 잊지 않게 알림 받기<small>휴대폰 달력에 넣어드려요</small></span><em>›</em></button>')+'</div>'+'</div>');
+ frame('오늘의 3분',head('오늘은 다 했어요',tm?'내일은 이걸 해요 · '+tm:'푹 쉬어요.')+hallBox('')+'<div class="opts">'+(has3D()?'<button class="opt" id="tph"><span>오늘의 우리 사진'+(n>0?' · D-'+n:'')+'<small>날마다 다른 장면이 나와요</small></span><em>›</em></button>':'')+(S.t.al||n<2?'':'<button class="opt" id="al"><span>내일 잊지 않게 알림 받기<small>휴대폰 달력에 넣어드려요</small></span><em>›</em></button>')+'</div>');
  var a=$('#al');if(a)a.onclick=alarm;var h=$('#tph');if(h)h.onclick=function(){photoPage(home)};setCTA('처음으로',home)}
 // ── 매일 알림: 휴대폰 달력에 넣는 파일 ──
 function icsText(h,m){var w=wdGet(),s=d0(),p=function(n){return(n<10?'0':'')+n},f=function(d){return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())},e;s=new Date(s.getFullYear(),s.getMonth(),s.getDate()+1);e=new Date(w.getFullYear(),w.getMonth(),w.getDate()-1);var t='T'+p(h)+p(m)+'00',t2='T'+p(h)+p(m+5)+'00',st=new Date().toISOString().replace(/[-:]|\.\d+/g,'');
  return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//hyunmoyangcheo//practice//KO','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:hmyc-'+f(w)+'@mc-homepage','DTSTAMP:'+st,'DTSTART:'+f(s)+t,'DTEND:'+f(s)+t2,'RRULE:FREQ=DAILY;UNTIL='+f(e)+'T235959','SUMMARY:결혼식 연습 3분','DESCRIPTION:'+location.origin+location.pathname,'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:결혼식 연습 3분','TRIGGER:PT0M','END:VALARM','END:VEVENT','END:VCALENDAR',''].join('\r\n')}
 function alarm(){clearT();P=null;
- frame('매일 알림',card('하루 한 번','몇 시에\n알려드릴까요?','결혼식 전날까지 매일 한 번, 휴대폰 달력이 알려줘요.')+'<div class="opts">'+[['아침 8시',8,0],['점심 12시 30분',12,30],['저녁 9시',21,0]].map(function(x){return '<button class="opt" data-h="'+x[1]+'" data-mm="'+x[2]+'"><span>'+x[0]+'</span><em>›</em></button>'}).join('')+'</div><div id="shn" class="msg"></div>');
- setCTA('처음으로',home);Array.prototype.forEach.call(sh.querySelectorAll('[data-h]'),function(b){b.onclick=function(){var n=$('#shn');
+ frame('매일 알림',head('몇 시에\n알려드릴까요?','결혼식 전날까지 매일 한 번, 휴대폰 달력이 알려줘요.')+box3('duo','sm')+'<div class="opts">'+[['아침 8시',8,0],['점심 12시 30분',12,30],['저녁 9시',21,0]].map(function(x){return '<button class="opt" data-h="'+x[1]+'" data-mm="'+x[2]+'"><span>'+x[0]+'</span><em>›</em></button>'}).join('')+'</div><div id="shn" class="msg"></div>');
+ setCTA('처음으로',home);show3('duo');Array.prototype.forEach.call(sh.querySelectorAll('[data-h]'),function(b){b.onclick=function(){var n=$('#shn');
   if(/KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV/i.test(navigator.userAgent)){n.textContent='여기서는 달력을 열 수 없어요. 오른쪽 위나 아래 메뉴에서 "다른 브라우저로 열기"를 누른 뒤 다시 해주세요.';return}
   if(window.claude){n.textContent='미리보기 화면에서는 달력을 열 수 없어요. 고객용 주소에서 해주세요.';return}
   try{var u=URL.createObjectURL(new Blob([icsText(+b.dataset.h,+b.dataset.mm)],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');a.href=u;a.download='wedding-practice.ics';document.body.appendChild(a);a.click();a.parentNode.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u)},8000);S.t.al=1;save();n.textContent='달력 파일을 만들었어요. 파일을 열고 "추가"를 누르면 끝이에요.'}catch(e){n.textContent='이 브라우저에서는 만들 수 없어요. 크롬이나 사파리에서 다시 해주세요.'}}})}
 // ── 내 변화 ──
 function myChange(){clearT();P=null;var L={},dn=0,o='';S.feel.forEach(function(f){if(!L[f.id])L[f.id]={a:f.a};L[f.id].b=f.b});Object.keys(L).forEach(function(k){if(wi(k)===undefined)return;var x=L[k];if(x.b<x.a)dn++;o+='<div class="rw chg"><span>'+W[wi(k)].q+'</span><div class="delta s"><div>'+circ(x.a)+'<em>→</em>'+circ(x.b)+'</div></div></div>'});
- frame('내 변화',HALL('')+'<div style="height:12px"></div>'+card('지금까지',dn?'걱정 '+dn+'개가\n작아졌어요':o?'해본 것만으로\n그날이 덜 낯설어요':'연습 하나를 하면\n여기에 남아요','예식장 '+HK.length+'칸 중 '+hcount()+'칸 · 연습한 날 '+S.days.length+'일')+(o?'<div class="rows">'+o+'</div>':''));setCTA('처음으로',home)}
+ frame('내 변화',hallBox('')+head(dn?'걱정 '+dn+'개가\n작아졌어요':o?'해본 것만으로\n그날이 덜 낯설어요':'연습 하나를 하면\n여기에 남아요','예식장 '+HK.length+'칸 중 '+hcount()+'칸 · 연습한 날 '+S.days.length+'일')+(o?'<div class="rows">'+o+'</div>':''));setCTA('처음으로',home)}
 // ── 쉬운 낱말 풀이 ──
 var GLO=[['화촉','양가 어머님이 초에 불을 켜는 순서예요'],['개식사','결혼식을 시작하는 말이에요'],['단상','단상은 앞쪽에 있는 무대예요'],['화동','화동은 반지나 꽃을 들고 오는 아이, 화견은 강아지예요'],['예물','서로 반지를 끼워주는 순서예요'],['혼인서약','서로에게 하는 약속을 읽는 순서예요'],['성혼선언','두 사람이 부부가 됐다고 알리는 순서예요'],['축사','축하하는 말을 해주는 순서예요'],['축가','축하 노래를 불러주는 순서예요'],['덕담','잘 살라고 해주는 따뜻한 말이에요'],['행진','둘이 함께 걸어 나가는 순서예요'],['폐식','결혼식을 마치는 말이에요'],['부케','부케는 신부가 드는 꽃다발이에요']];
 function glo(t){for(var i=0;i<GLO.length;i++)if(t.indexOf(GLO[i][0])>-1)return GLO[i][1];return ''}
@@ -597,8 +633,8 @@ function ROLE(){if(isDemo())return 'both';try{return LS.getItem('hmyc_role')||''
 var RTAG={walk:{0:'g',1:'b'},bow:{0:'g',1:'b'}};
 function hid(w,i){var r=ROLE(),t=RTAG[w.id]&&RTAG[w.id][i];return !!(t&&(r==='g'||r==='b')&&t!==r)}
 function roleAsk(){clearT();P=null;sh.scrollTop=0;
- sh.innerHTML='<div class="pg mcq"><div class="brand">프리미엄 결혼식 사회자 현모양처 • 서원</div><div class="ptitle serif">편안해지는 결혼식 연습실</div>'+card('하나만 더 알려주세요','지금 연습하는 분은\n누구인가요?','내 동작만 골라서 보여드려요. 나중에 바꿀 수 있어요.')+'<div class="opts"><button class="opt" data-r="g"><span>신랑이에요</span><em>›</em></button><button class="opt" data-r="b"><span>신부예요</span><em>›</em></button><button class="opt" data-r="both"><span>둘이 같이 봐요<small>신랑 · 신부 동작을 모두 보여드려요</small></span><em>›</em></button></div></div>';
- setCTA('',null);Array.prototype.forEach.call(sh.querySelectorAll('.opt[data-r]'),function(o){o.onclick=function(){try{LS.setItem('hmyc_role',o.dataset.r)}catch(e){}if(has3D()&&!lkHas()&&dleft()!==0)lookPage(home,'다 됐어요',home);else home()}})}
+ sh.innerHTML='<div class="pg mcq"><div class="brand">편안해지는 결혼식 연습실 • 현모양처 서원</div>'+box3('duo')+card('하나만 더 알려주세요','지금 연습하는 분은\n누구인가요?','내 동작만 골라서 보여드려요. 나중에 바꿀 수 있어요.')+'<div class="opts"><button class="opt" data-r="g"><span>신랑이에요</span><em>›</em></button><button class="opt" data-r="b"><span>신부예요</span><em>›</em></button><button class="opt" data-r="both"><span>둘이 같이 봐요<small>신랑 · 신부 동작을 모두 보여드려요</small></span><em>›</em></button></div></div>';
+ setCTA('',null);show3('duo');Array.prototype.forEach.call(sh.querySelectorAll('.opt[data-r]'),function(o){o.onclick=function(){try{LS.setItem('hmyc_role',o.dataset.r)}catch(e){}if(has3D()&&!lkHas()&&dleft()!==0)lookPage(home,'다 됐어요',home);else home()}})}
 // ── 하던 연습 이어서 하기 ──
 function posSave(){if(isDemo()||!P||P.i<0)return;try{LS.setItem('hmyc_pos',JSON.stringify({id:W[P.w].id,i:P.i}))}catch(e){}}
 function posClear(){try{LS.setItem('hmyc_pos','')}catch(e){}}
@@ -627,14 +663,14 @@ function stepCounter(cb){ // 가속도 크기에서 천천히 변하는 값(중�
   var th=Math.max(.38,env*.72),md=iv.length?iv.slice(-4).sort(function(a,b){return a-b})[iv.slice(-4).length>>1]:.6,gap=Math.max(.36,Math.min(.9,md*.58));
   if(arm&&s>th&&t-last>gap){arm=false;if(last>0&&t-last<4)iv.push(t-last);last=t;cb(t)}else if(!arm&&s<th*.35)arm=true}}
 function walkMe(back,who){clearT();var bk=P;P=null;var r=who||WKR||ROLE();if(r!=='g'&&r!=='b')r='';
- frame('버진로드 걷기',box3('me')+'<div style="height:12px"></div>'+card('방 안에서 열 걸음','휴대폰을 들고 걸으면\n버진로드를 걸어가요')+(r&&(who||ROLE()!=='both')?'':'<div class="tls" id="who"><button class="tl" data-r="g">신랑으로 걷기</button><button class="tl" data-r="b">신부로 걷기</button></div>')+
+ frame('버진로드 걷기',box3('me')+'<div style="height:12px"></div>'+head('방 안에서 열 걸음','휴대폰을 들고 걸으면 화면 속 버진로드를 걸어가요.')+(r&&(who||ROLE()!=='both')?'':'<div class="tls" id="who"><button class="tl" data-r="g">신랑으로 걷기</button><button class="tl" data-r="b">신부로 걷기</button></div>')+
  '<div class="rows"><div class="rw"><i>1</i><span>휴대폰을 눈높이로 들어요<small>고개가 저절로 올라가요</small></span></div><div class="rw"><i>2</i><span>앞에 부딪힐 게 없는지 봐요<small>방이 좁으면 제자리에서 걸어도 돼요</small></span></div></div>');
  r=r||'b';var paint=function(){if(window.H3)H3.walk(r,0,10);Array.prototype.forEach.call(sh.querySelectorAll('#who button'),function(b){b.className='tl'+(b.dataset.r===r?' on':'')})};paint();show3('me');
  Array.prototype.forEach.call(sh.querySelectorAll('#who button'),function(b){b.onclick=function(){r=WKR=b.dataset.r;paint();show3('me')}});
  var start=function(ok){walkRun(back,r,ok,who)};
  setCTA('걷기 시작',function(){var D=window.DeviceMotionEvent;try{if(D&&D.requestPermission){D.requestPermission().then(function(){start(true)},function(){start(true)});return}}catch(e){}start(!!D)},{prev:back,pl:'그만하기'})}
 function walkRun(back,r,sensor,who){clearT();var N=10,n=0,ts=[],up=0,all=0,lo=0,ready=false,seen=0,tap=!sensor,t00=0;
- frame('버진로드 걷기',box3('me','huge')+'<div class="mid m3"><div class="pips" id="wkp">'+Array(N+1).join('<i style="width:20px"></i>')+'</div><div class="now" id="wks" aria-live="polite">신호를 기다려요</div><div class="tln" id="wkn"></div><button class="tl" id="wkt" style="margin-top:12px" hidden>걸음이 안 세어져요</button></div>');
+ frame('버진로드 걷기',head(r==='g'?'신랑 입장':'신부 입장',r==='g'?'멀리 단상 끝을 보고 걸어요.':'신랑 얼굴을 보고 천천히 걸어요.')+box3('me','huge')+'<div class="mid m3"><div class="pips" id="wkp">'+Array(N+1).join('<i style="width:20px"></i>')+'</div><div class="now" id="wks" aria-live="polite">신호를 기다려요</div><div class="tln" id="wkn"></div><button class="tl" id="wkt" style="margin-top:12px" hidden>걸음이 안 세어져요</button></div>');
  if(window.H3)H3.walk(r,0,N);show3('me');wake(true);
  var say=function(a,b){if($('#wks')){$('#wks').textContent=a;$('#wkn').textContent=b||''}},end=function(){mvStop();setTimeout(function(){if($('#wks'))walkEnd(back,r,ts,all?up/all:null,who)},window.__fast?50:2600);say('도착했어요');setCTA('',null)};
  var step=function(t){if(!ready||n>=N)return;n++;ts.push(t);try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}$('#wkp').children[n-1].className='on';if(window.H3)H3.walk(r,n,N);if(n>=N)return end();
@@ -649,7 +685,7 @@ function med(a){a=a.slice().sort(function(x,y){return x-y});return a.length?a[a.
 function walkEnd(back,r,ts,up,who){clearT();var iv=[];for(var i=1;i<ts.length;i++)if(ts[i]-ts[i-1]<4)iv.push(ts[i]-ts[i-1]);var s=Math.round(med(iv)*10)/10,ok=med(iv)>=SLOW,old=S.t.wk,eye=up===null?null:up>=.6;
  S.t.wk={s:s,r:r,d:today()};if(!isDemo()){dayMark();save()}
  var row=function(g,t,d){return '<div class="rw"><i'+(g?' style="background:#7E9A77;color:#fff"':'')+'>'+(g?'✓':'!')+'</i><span>'+t+'<small>'+d+'</small></span></div>'};
- frame('버진로드 걷기',box3('me')+'<div style="height:12px"></div>'+card('열 걸음 결과',ok?'천천히\n잘 걸었어요':'조금 빨라요.\n한 번만 더 걸어봐요')+'<div class="rows">'+
+ frame('버진로드 걷기',box3('me')+'<div style="height:12px"></div>'+head(ok?'천천히\n잘 걸었어요':'조금 빨라요.\n한 번만 더 걸어봐요','방금 걸은 열 걸음의 결과예요.')+'<div class="rows">'+
   row(ok,'한 걸음에 '+s+'초',ok?'평소 걸음보다 느긋해요':'0.8초보다 느리면 돼요. 속으로 "하나, 둘"을 세요')+(eye===null?'':row(eye,eye?'앞을 보고 걸었어요':'고개가 자주 숙여졌어요',eye?'휴대폰이 눈높이에 있었어요':'휴대폰을 눈높이로 들면 고개가 올라가요'))+(old&&old.s!==s?row(true,'지난번 '+old.s+'초 → 이번 '+s+'초',s>old.s?'더 느긋해졌어요':'지난번보다 빨라졌어요'):'')+'</div>');
  if(window.H3)H3.walk(r,10,10);show3('me');
  if(ok&&eye!==false)setCTA(isDemo()?'떨림도 줄여볼까요?':'좋아요',function(){isDemo()?cause(wi('shake')):back()},{prev:function(){walkRun(back,r,MVOK,who)},pl:'한 번 더'});else setCTA('한 번 더 걷기',function(){walkRun(back,r,MVOK,who)},{prev:back,pl:'그만하기'})}
@@ -661,8 +697,8 @@ function rdStop(){var x=RD;RD=null;if(!x)return;try{x.rec&&x.rec.state!=='inacti
 function readLines(){return !isDemo()&&vcount()>1?vtext():['오늘 여러분 앞에서 약속합니다.','기쁜 날에도, 힘든 날에도','언제나 당신 편에 서겠습니다.','고맙다고 먼저 말하겠습니다.','오늘처럼 매일 사랑하겠습니다.']}
 function readMe(back){clearT();P=null;var L=readLines(),r=ROLE()==='b'?'b':'g';
  var paper='<div class="vpaper big" style="margin-top:8px">'+L.map(function(l){return '<div>'+esc(l)+'</div>'}).join('')+'</div>';
- var head=function(a){return box3('vowMe')+'<div class="now" id="rds" style="text-align:center;max-width:none;font-size:18px" aria-live="polite">'+a+'</div>'};
- frame('서약 읽기',head('하객 앞에 섰어요')+'<div class="msg" style="margin-top:2px">소리 내어 읽으면 빠르기와 쉼을 재드려요.<br>목소리는 휴대폰 밖으로 나가지 않아요.</div>'+paper);if(window.H3)H3.vow(r,0);show3('vowMe');
+ var hd=function(a){return head('하객 앞에서 읽어봐요','빠르기와 쉼을 재드려요. 목소리는 휴대폰 밖으로 나가지 않아요.')+box3('vowMe')+'<div class="now" id="rds" style="text-align:center;max-width:none;font-size:18px" aria-live="polite">'+a+'</div>'};
+ frame('서약 읽기',hd('준비되면 시작을 눌러요')+paper);if(window.H3)H3.vow(r,0);show3('vowMe');
  setCTA('읽기 시작',function(){var X=RD={st:null,lv:[],ch:[]},t0=0,go1=function(mic){if(RD!==X||!$('#rds'))return;t0=performance.now();$('#rds').textContent='천천히 읽어요';var hm=$('#rds').nextSibling;if(hm&&hm.className==='msg')hm.hidden=true;setCTA('다 읽었어요',function(){fin1(mic)},{prev:function(){readMe(back)},pl:'다시'})};
   var fin1=function(mic){var t1=performance.now(),lv=X.lv.slice(),o=readCalc(lv,(t1-t0)/1000,L.join('').replace(/[^가-힣0-9a-zA-Z]/g,'').length,mic);var done=function(){rdStop();readEnd(back,o,X.url,r)};if(X.rec&&X.rec.state==='recording'){X.rec.onstop=function(){try{X.url=URL.createObjectURL(new Blob(X.ch,{type:X.rec.mimeType}))}catch(e){}done()};X.rec.stop()}else done()};
   setCTA('준비 중',null,{prev:function(){readMe(back)},pl:'다시',wait:true});$('#rds').textContent='잠깐 조용히 있어요';
@@ -679,7 +715,7 @@ function readCalc(lv,sec,n,mic){ // 처음 1초의 조용한 소리를 기준으
 function readEnd(back,o,url,r){clearT();var L=readLines().length,sl=!o.quiet&&o.rate<=300,ok=sl&&(!o.mic||o.ps>=Math.ceil((L-1)*.6)),old=S.t.rd,mm=Math.floor(o.sec/60),t=(mm?mm+'분 ':'')+Math.round(o.sec%60)+'초';
  var row=function(g,t,d){return '<div class="rw"><i'+(g?' style="background:#7E9A77;color:#fff"':'')+'>'+(g?'✓':'!')+'</i><span>'+t+'<small>'+d+'</small></span></div>'};
  if(!o.quiet){S.t.rd={r:o.rate,s:Math.round(o.sec),d:today()};if(!isDemo()){dayMark();save()}}
- frame('서약 읽기',box3('vowMe')+'<div style="height:12px"></div>'+card('읽어본 결과',o.quiet?'목소리가\n잘 안 들렸어요':ok?'이 빠르기면\n충분해요':sl?'한 줄마다\n숨을 쉬어봐요':'조금 빨라요.\n한 번만 더 읽어봐요')+'<div class="rows">'+(o.quiet?row(false,'휴대폰을 조금 더 가까이 두세요','맨 뒤 하객에게 들려준다고 생각하고 읽어요'):
+ frame('서약 읽기',box3('vowMe')+'<div style="height:12px"></div>'+head(o.quiet?'목소리가\n잘 안 들렸어요':ok?'이 빠르기면\n충분해요':sl?'한 줄마다\n숨을 쉬어봐요':'조금 빨라요.\n한 번만 더 읽어봐요','방금 읽은 서약의 결과예요.')+'<div class="rows">'+(o.quiet?row(false,'휴대폰을 조금 더 가까이 두세요','맨 뒤 하객에게 들려준다고 생각하고 읽어요'):
   row(sl,'1분에 '+o.rate+'자 빠르기',sl?'천천히 또박또박 읽었어요':'1분에 300자보다 느리면 돼요')+(o.mic?row(o.ps>=Math.ceil((L-1)*.6),'숨을 '+o.ps+'번 쉬었어요','줄이 바뀔 때마다, '+(L-1)+'번이면 가장 좋아요'):'')+row(true,'읽는 데 '+t,old&&!o.quiet?'지난번은 1분에 '+old.r+'자였어요':'처음부터 끝까지 소리 내어 읽은 시간이에요'))+'</div>'+(url?'<audio controls src="'+url+'" style="width:100%;margin-top:14px" aria-label="내 목소리 들어보기"></audio><div class="msg">내 목소리예요. 이 화면을 나가면 사라져요.</div>':''));
  if(window.H3)H3.vow(r,1);show3('vowMe');
  if(ok)setCTA('좋아요',back,{prev:function(){readMe(back)},pl:'한 번 더'});else setCTA('한 번 더 읽기',function(){readMe(back)},{prev:back,pl:'그만하기'})}
@@ -692,8 +728,8 @@ function noteText(){try{rhLoad()}catch(e){}var w=wdGet(),L={},hi=[],dn=[],o=['[�
  var p=[];if(S.t.wk)p.push('입장 걸음: 한 걸음에 '+S.t.wk.s+'초');if(S.t.rd)p.push('서약 읽기: 1분에 '+S.t.rd.r+'자, '+S.t.rd.s+'초');var k=W.filter(function(x){return S.solved[x.id]}).length;if(k)p.push('해본 연습: '+W.length+'개 중 '+k+'개');if(S.chk.rhdone)p.push('리허설: 해봤어요');if(p.length)o.push('','■ 연습 결과',p.join('\n'));
  return o.join('\n')}
 function mcNote(){clearT();P=null;var x=noteText(),me=MCG()==='s';
- frame('우리 정보',card('한 장으로 모았어요','서원에게 보내면\n그대로 준비해 드려요','순서가 다르면 리허설에서 "우리 식은 순서가 달라요"를 눌러 고쳐요.')+'<div class="vpaper" id="ntx" style="white-space:pre-line;font-family:inherit;font-size:15px;line-height:1.7;user-select:text;-webkit-user-select:text">'+esc(x)+'</div><div id="shn" class="msg">버튼을 누르기 전에는 아무것도 보내지 않아요.</div>');
- setCTA(me?'복사하고 카카오톡 열기':'보내기',function(){if(!me)return sendText('우리 결혼식 정보',x);var n=$('#shn'),op=function(m){n.textContent=m;var u='https://open.kakao.com/o/sDh56s7g',w=null;try{w=window.open(u,'_blank')}catch(e){}if(!w)location.href=u};try{navigator.clipboard.writeText(x).then(function(){op('복사했어요. 채팅창에 붙여넣기만 하면 돼요.')},function(){n.textContent='복사가 안 돼요. 위 글을 길게 눌러 복사한 뒤 카카오톡에 붙여넣어 주세요.'})}catch(e){n.textContent='복사가 안 돼요. 위 글을 길게 눌러 복사한 뒤 카카오톡에 붙여넣어 주세요.'}},{prev:myRoom})}
+ frame('우리 정보',head('서원에게 보내면\n그대로 준비해 드려요','순서가 다르면 리허설에서 "우리 식은 순서가 달라요"를 눌러 고쳐요.')+box3('open','sm')+'<div class="vpaper" id="ntx" style="white-space:pre-line;font-family:inherit;font-size:15px;line-height:1.7;user-select:text;-webkit-user-select:text">'+esc(x)+'</div><div id="shn" class="msg">버튼을 누르기 전에는 아무것도 보내지 않아요.</div>');
+ setCTA(me?'복사하고 카카오톡 열기':'보내기',function(){if(!me)return sendText('우리 결혼식 정보',x);var n=$('#shn'),op=function(m){n.textContent=m;var u='https://open.kakao.com/o/sDh56s7g',w=null;try{w=window.open(u,'_blank')}catch(e){}if(!w)location.href=u};try{navigator.clipboard.writeText(x).then(function(){op('복사했어요. 채팅창에 붙여넣기만 하면 돼요.')},function(){n.textContent='복사가 안 돼요. 위 글을 길게 눌러 복사한 뒤 카카오톡에 붙여넣어 주세요.'})}catch(e){n.textContent='복사가 안 돼요. 위 글을 길게 눌러 복사한 뒤 카카오톡에 붙여넣어 주세요.'}},{prev:myRoom});show3('open')}
 function tools(w,s,c){var x=s.how[c],o='',m=/(\d+)초/.exec(x[0]);
  if(m&&+m[1]<=30)o+='<button class="tl" id="tmr" data-s="'+m[1]+'">⏱ '+m[1]+'초 재기</button>';
  if((w.id==='walk'||w.id==='father')&&/걸음|걷기/.test(x[3]))o+='<button class="tl" id="wkm">휴대폰 들고 걸어보기</button><button class="tl" id="met">♪ 박자 소리</button>';
@@ -708,21 +744,21 @@ function tlsSet(w,s,c){metStop();var e=$('#tls');if(!e)return;e.innerHTML=tools(
 
 // ── 가이드북 쪽 안내 (115쪽 판 기준) ──
 var GB={order:[16,'그날 하루가 어떻게 흘러가는지'],guide:[21,'식순, 한 줄씩 풀어보기'],walk:[20,'식장에서 뭘 하고 어디를 볼지'],bow:[20,'식장에서 뭘 하고 어디를 볼지'],father:[20,'식장에서 뭘 하고 어디를 볼지'],shake:[37,'입장 3분 전 4동작'],vow:[30,'2막 약속해요'],parents:[31,'3막 감사해요'],oops:[60,'돌발상황 카드'],mistake:[38,'실수하면 어떡하죠?'],forget:[6,'준비 로드맵'],guest:[44,'하객을 챙기는 법'],cond:[42,'몸 챙기기'],after:[109,'결혼식이 끝나고'],RH:[90,'실제 사회자 대본']};
-function gbHTML(id){var g=GB[id];return g&&!isDemo()?'<p class="gbp">📖 가이드북 <b>p.'+g[0]+'</b> · '+g[1]+'에 더 자세히 있어요.</p>':''}
+function gbHTML(id){var g=GB[id];return g&&!isDemo()?'<span class="srcl">가이드북 '+g[0]+'쪽 · '+g[1]+'</span>':''}
 // ── 결혼식 당일 화면: 숨 · 오늘 순서 · 돌발 상황 카드만 ──
 var DAYFULL=false;
 function dayHome(){clearT();P=null;sh.scrollTop=0;
  sh.innerHTML='<div class="pg" style="padding-bottom:44px"><div class="brand">프리미엄 결혼식 사회자 현모양처 • 서원</div><div class="ptitle serif">편안해지는 결혼식 연습실</div><div style="text-align:center;margin:-2px 0 14px"><span style="display:inline-block;background:rgba(255,255,255,.18);border-radius:99px;padding:5px 14px;font-size:13.5px;font-weight:700">오늘 결혼식이에요. 무조건 잘 끝나요</span></div>'+
- card('오늘은 이 세 가지만','연습은 끝났어요.\n오늘은 꺼내 보기만 해요','외우지 않아도 돼요. 사회자가 순서마다 먼저 말로 알려줘요.')+
+ box3('duo')+head('오늘은 꺼내 보기만 해요','외우지 않아도 돼요. 사회자가 순서마다 먼저 말로 알려줘요.')+
  '<div class="opts">'+optHTML('breath','숨 4 · 5 · 6','입장 전 문 앞에서 · 45초',false,'id="d1"')+optHTML('list','오늘 순서 한 장','순서마다 내가 할 일 한 줄',false,'id="d2"')+optHTML('smile','돌발 상황 카드','이런 일이 생기면 이렇게',false,'id="d3"')+'</div>'+
  '<button class="opt" id="dfull" style="margin-top:10px"><span>전체 연습 보기<small>연습 14개와 리허설</small></span><em>›</em></button><div class="foot serif">결혼식, 무조건 잘 끝나요.</div></div>';
- setCTA('',null);$('#d1').onclick=function(){P={w:wi('shake'),i:-1};go(0)};$('#d2').onclick=dayOrder;$('#d3').onclick=dayOops;$('#dfull').onclick=function(){DAYFULL=true;home()}}
+ setCTA('',null);show3('duo');$('#d1').onclick=function(){P={w:wi('shake'),i:-1};go(0)};$('#d2').onclick=dayOrder;$('#d3').onclick=dayOops;$('#dfull').onclick=function(){DAYFULL=true;home()}}
 function dayOrder(){clearT();P=null;try{rhLoad()}catch(e){}
- frame('오늘 순서',card('오늘 순서 한 장','사회자 말을 듣고\n그대로 움직이면 돼요','우리 식에 없는 순서가 보이면 리허설 준비 화면에서 끌 수 있어요.')+'<div class="rows">'+rhOrder().map(function(s,i){return '<div class="rw"><i>'+(i+1)+'</i><span>'+s.t+'<small>'+s.body+'</small></span></div>'}).join('')+'</div>');
- setCTA('사진 한 장으로 저장',function(){dayCard(dayOrder)},{prev:home,pl:'처음으로'})}
+ frame('오늘 순서',box3('open','sm')+head('사회자 말을 듣고\n그대로 움직이면 돼요','우리 식에 없는 순서가 보이면 리허설 준비 화면에서 끌 수 있어요.')+'<div class="rows">'+rhOrder().map(function(s,i){return '<div class="rw"><i>'+(i+1)+'</i><span>'+s.t+'<small>'+s.body+'</small></span></div>'}).join('')+'</div>');
+ setCTA('사진 한 장으로 저장',function(){dayCard(dayOrder)},{prev:home,pl:'처음으로'});show3('open')}
 function dayOops(){clearT();P=null;var w=W[wi('oops')];
- frame('돌발 상황',card('돌발 상황 카드','이런 일이 생기면,\n이렇게 하면 돼요','멈추고, 웃고, 사회자를 봐요. 이 세 가지면 대부분 지나가요.')+'<div class="rows">'+w.steps.map(function(s){return '<div class="rw" style="align-items:flex-start"><i>!</i><span>'+s.t+'<small style="color:var(--td);font-weight:700;margin-top:3px">→ '+s.o[s.r]+'</small></span></div>'}).join('')+'</div>');
- setCTA('처음으로',home)}
+ frame('돌발 상황',box3('smileP','sm')+head('이런 일이 생기면,\n이렇게 하면 돼요','멈추고, 웃고, 사회자를 봐요. 이 세 가지면 대부분 지나가요.')+'<div class="rows">'+w.steps.map(function(s){return '<div class="rw" style="align-items:flex-start"><i>!</i><span>'+s.t+'<small style="color:var(--td);font-weight:700;margin-top:3px">→ '+s.o[s.r]+'</small></span></div>'}).join('')+'</div>');
+ setCTA('처음으로',home);show3('smileP')}
 function topHTML(){var ps=posHTML(),rc=recHTML(),o=posGet();if(o&&REC&&REC.id===o.id){rc='';REC=null}return ps||rc}
 // ── 리허설 목소리: voice/ok.json 과 녹음 파일이 있으면 그 목소리로, 없으면 기계 음성 ──
 var VO=null,VOX='m4a',VAU=null,VLAB='▶ 서원 목소리로 듣기',TLAB='▶ 소리로 듣기 (기계 음성)';
@@ -770,7 +806,7 @@ function rhOrder(){return RH.filter(function(s){return !s.o||RO[s.o]})}
 function rh0(){if(isDemo())return demoBuy();clearT();voLoad();P=null;var had=rhLoad();
  var nm=(RN.g&&RN.b)?RN.g+' ♥ '+RN.b+'의 결혼식':'';
  var sum=function(){var o=rhOrder(),x=0;o.forEach(function(s){s.L.forEach(function(l){x+=l[1].length*.16});x+=RWT[s.t]||8});return '순서 '+o.length+'개 · 약 '+Math.max(1,Math.round(x/60))+'분'},list=function(){return rhOrder().map(function(s){return s.t}).join(' → ')};
- frame('리허설',card(had&&nm?'다시 오셨네요':'실제 대본 그대로',had&&nm?nm+'\n그대로 이어서 해볼까요?':'사회자 말을 듣고\n그대로 움직여 봐요','보통 이 순서로 진행돼요. 잘 모르겠으면 그대로 시작하세요.')+
+ frame('리허설',box3('open')+head(had&&nm?nm+'\n그대로 이어서 해볼까요?':'사회자 말을 듣고\n그대로 움직여 봐요','보통 이 순서로 진행돼요. 잘 모르겠으면 그대로 시작하세요.')+
  '<div style="text-align:center;margin-top:14px"><span class="badge" id="rsum">'+sum()+'</span></div>'+
  '<div style="display:flex;gap:10px;margin-top:12px"><input id="rg" placeholder="신랑 이름" value="'+RN.g+'" style="'+RIN+'"><input id="rb" placeholder="신부 이름" value="'+RN.b+'" style="'+RIN+'"></div>'+
  '<div class="opts" style="margin-top:12px"><button class="opt" id="rau"><span>폰 내려놓고 하기<small>말이 나오고, 저절로 다음으로 넘어가요</small></span><em></em></button><button class="opt" id="rmore"><span>우리 식은 순서가 달라요<small>있는 순서만 골라요</small></span><em>›</em></button></div>'+
@@ -778,7 +814,7 @@ function rh0(){if(isDemo())return demoBuy();clearT();voLoad();P=null;var had=rhL
  '<input id="re" placeholder="함께 입장하는 분 (예: 아버님)" value="'+RN.e+'" style="'+RIN+'"></div></div>');
  $('#rmore').onclick=function(){var b=$('#rbox');b.hidden=!b.hidden;this.querySelector('em').textContent=b.hidden?'›':'⌄'};var rau=$('#rau'),rad=function(){rau.className='opt'+(RA?' ok':'');rau.querySelector('em').textContent=RA?'✓':'○'};rau.onclick=function(){RA=!RA;rad()};rad();
  Array.prototype.forEach.call(sh.querySelectorAll('.rho'),function(e){e.onclick=function(){var k=e.dataset.o;RO[k]=!RO[k];e.classList.toggle('on');e.querySelector('b').textContent=RO[k]?'✓ 있어요':'없어요';$('#rol').textContent=list();$('#rsum').textContent=sum()}});
- setCTA(had&&nm?'바로 리허설 시작':'리허설 시작',function(){RN.g=($('#rg').value||'').trim();RN.b=($('#rb').value||'').trim();RN.e=($('#re').value||'').trim();rhSave();RL=rhOrder();wake(RA);rhs(0)})}
+ show3('open');setCTA(had&&nm?'바로 리허설 시작':'리허설 시작',function(){RN.g=($('#rg').value||'').trim();RN.b=($('#rb').value||'').trim();RN.e=($('#re').value||'').trim();rhSave();RL=rhOrder();wake(RA);rhs(0)})}
 function rmc(s){var e=(RN.e||'아버님').replace(/^아버지$/,'아버님').replace(/^어머니$/,'어머님'),en=/님$/.test(e)?e:e+'님';return s.replace(/\{G\}/g,lname(RN.g)||'○○').replace(/\{B\}/g,lname(RN.b)||'○○').replace(/\{BR\}/g,RO.esc?'신부님, '+en+'과 함께 입장하겠습니다!':'신부 입장!').replace(/\{E\}/g,en)}
 function rvoice(){try{var v=speechSynthesis.getVoices().filter(function(x){return /^ko/i.test(x.lang)});return v.filter(function(x){return /male|남|InJoon|Hyunsu|Minsu|Jun|Bong|Seoyun-?M/i.test(x.name)&&!/female|여/i.test(x.name)})[0]||null}catch(e){return null}}
 var RSON=false;
@@ -794,13 +830,13 @@ try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=function(){}}cat
 var RK={m:['🎤','사회자'],s:['🎵','이 말 뒤에 음악이 나와요'],g:['🚶','이 말이 들리면 움직여요']};
 function rhs(i){clearT();voLoad();var s=RL[i],vk=voKey(s),ls=s.L.map(function(l){return [l[0],rmc(l[1])]});
  var go=ls.filter(function(l){return l[0]==='g'}),rest=ls.filter(function(l){return l[0]!=='g'});
- var gh=go.map(function(l){return '<div style="font-family:\'Gowun Batang\',serif;font-weight:700;font-size:22px;line-height:1.5;margin-top:10px;color:var(--t)">“'+l[1]+'”</div>'}).join('');
- var rh=rest.length?'<details style="margin-top:14px;text-align:left"><summary style="font-size:13.5px;color:var(--sub,#8a6f62);cursor:pointer;list-style:none;text-align:center;min-height:44px;display:flex;align-items:center;justify-content:center">▽ 앞뒤 사회자 멘트 보기</summary>'+ls.map(function(l){var k=RK[l[0]];return '<div style="padding:9px 12px;border-radius:12px;margin-top:8px;background:'+(l[0]==='g'?'rgba(163,90,68,.16)':'rgba(163,90,68,.06)')+'"><div style="font-size:12px;font-weight:700;color:var(--t);margin-bottom:2px">'+k[0]+' '+k[1]+'</div><div style="font-size:14.5px;line-height:1.55">“'+l[1]+'”</div></div>'}).join('')+'</details>':'';
- var r3=s.t==='신부 입장'?(RO.esc?'bin':'binS'):SR[s.t];frame('리허설 '+(i+1)+' / '+RL.length,box3(r3)+'<div style="height:12px"></div><div class="card"><span class="pill">'+s.t+'</span>'+(glo(s.t)?'<div class="whyl">'+glo(s.t)+'</div>':'')+'<div style="font-size:13px;font-weight:700;color:var(--t);margin-top:12px">🚶 사회자가 이렇게 말하면 움직여요</div>'+gh+rh+'<button id="rsp" style="margin-top:8px;min-height:44px;font:inherit;font-size:14px;border:1px solid rgba(163,90,68,.35);background:none;color:var(--t);border-radius:99px;padding:6px 13px" data-vk="'+vk+'">'+(vk&&VO&&VO[vk]?VLAB:TLAB)+'</button><div id="rsn" style="font-size:13px;line-height:1.6;color:var(--sub,#8a6f62);margin-top:6px"></div></div><div class="rows" style="margin-top:12px"><div class="rw lab"><i>눈</i><span><small>어디를 봐요</small>'+rmc(s.eye)+'</span></div><div class="rw lab"><i>몸</i><span><small>무엇을 해요</small>'+rmc(s.body)+'</span></div></div>',bar(RL.length,i+1));
+ var gh=go.map(function(l){return '<div class="now">“'+l[1]+'”</div>'}).join('');
+ var rh=rest.length?'<details style="margin-top:10px;text-align:center"><summary class="tl" style="display:inline-flex;align-items:center;cursor:pointer;list-style:none">사회자 말 전부 보기</summary>'+ls.map(function(l){var k=RK[l[0]];return '<div class="rw" style="margin-top:8px"><span><small>'+k[1]+'</small>“'+l[1]+'”</span></div>'}).join('')+'</details>':'';
+ var r3=s.t==='신부 입장'?(RO.esc?'bin':'binS'):SR[s.t];frame('리허설 '+(i+1)+' / '+RL.length,head(s.t,glo(s.t)||'이 말이 들리면 움직여요.')+box3(r3)+'<div class="mid m3">'+gh+'<div class="tls"><button id="rsp" class="tl" data-vk="'+vk+'">'+(vk&&VO&&VO[vk]?VLAB:TLAB)+'</button></div><div id="rsn" class="tln"></div></div><div class="rows" style="margin-top:10px"><div class="rw lab"><i>눈</i><span><small>어디를 봐요</small>'+rmc(s.eye)+'</span></div><div class="rw lab"><i>몸</i><span><small>무엇을 해요</small>'+rmc(s.body)+'</span></div></div>'+rh,bar(RL.length,i+1));
  show3(r3);$('#rsp').onclick=function(){var tts=function(){rspeak(ls.map(function(l){return l[1].replace(/…/g,' ')}).join(' '))};if(vk&&VO&&VO[vk]&&!RSON)voPlay(vk,tts);else tts()};
  RSON=false;setCTA(i<RL.length-1?'했어요 · 다음 순서':'리허설 끝',function(){clearT();RSON=false;try{speechSynthesis.cancel()}catch(e){}i<RL.length-1?rhs(i+1):rhend()},{prev:i>0?function(){rhs(i-1)}:null});if(RA)rauto(i,ls,vk)}
 function rhend(){try{speechSynthesis.cancel()}catch(e){}RA=false;wake(false);var nw=S.chk.rhdone?'':'RH';S.chk.rhdone=1;S.last.RH=dnum();S.chk.rhn=(S.chk.rhn||0)+1;dayMark();save();
- frame('리허설',('<div class="endw" style="justify-content:flex-start">'+(nw?'<div style="width:100%">'+HALL(nw)+'</div><div class="newi">'+iga(HN.RH)+' 생겼어요</div>':'<div class="disc">'+I.check+'</div>')+'<div class="et" style="margin-top:14px">처음부터 끝까지\n한 번 걸어봤어요</div><p>이제 그날은 처음 가는 길이 아니에요. 기억할 건 하나예요. <b>음악이 아니라 사회자의 "입장!" "인사!" "행진!"에 움직여요.</b> 헷갈리면 사회자를 보면 돼요.</p>'+gbHTML('RH')+'<div class="opts" style="width:100%"><button class="opt" id="dcd"><span>그날 한 장 받기<small>우리 식순과 할 일을 사진 한 장으로</small></span><em>›</em></button>'+(MCG()==='n'?mcOffer():'<button class="opt" id="mcn"><span>서원에게 우리 정보 보내기<small>고른 식순과 걱정을 한 장으로 모아드려요</small></span><em>›</em></button>')+'</div></div>').replace('\n','<br>'),bar(RL.length,RL.length));
+ frame('리허설',head('처음부터 끝까지\n한 번 걸어봤어요','이제 그날은 처음 가는 길이 아니에요.')+hallBox(nw)+(nw?'<div class="newi">'+iga(hnm(nw))+' 생겼어요</div>':'')+'<div class="mid m3" id="finx"><div class="okl"><b>기억할 건 하나예요</b>음악이 아니라 사회자의 "입장!" "인사!" "행진!"에 움직여요. 헷갈리면 사회자를 봐요.'+gbHTML('RH')+'</div></div>'+'<div class="opts" style="width:100%"><button class="opt" id="dcd"><span>그날 한 장 받기<small>우리 식순과 할 일을 사진 한 장으로</small></span><em>›</em></button>'+(MCG()==='n'?mcOffer():'<button class="opt" id="mcn"><span>서원에게 우리 정보 보내기<small>고른 식순과 걱정을 한 장으로 모아드려요</small></span><em>›</em></button>')+'</div>',bar(RL.length,RL.length));
  mcOfferWire();if($('#mcn'))$('#mcn').onclick=mcNote;$('#dcd').onclick=function(){dayCard(home)};var u=nextUp();if(u)setCTA(u.l,u.f,{prev:home,pl:'그만하기'});else setCTA('처음으로',home,{prev:function(){rh0()}})}
 
 function hc(s){var x=5381;for(var i=0;i<s.length;i++)x=((x*33)^s.charCodeAt(i))>>>0;return x}
@@ -816,10 +852,11 @@ function parseCode(v){v=v.replace(/[\s.\-\/!~,_*#@년월일]/g,'').toUpperCase()
  if(new Date(w.getFullYear(),w.getMonth(),w.getDate()+GRACE)<t)return 'past';
  if((w-t)/864e5>400)return null;return w}
 function gate(){sh.scrollTop=0;
- sh.innerHTML='<div class="pg"><div class="brand">프리미엄 결혼식 사회자 현모양처 • 서원</div><div class="ptitle serif">편안해지는 결혼식 연습실</div>'+(wdGet()?card('결혼 축하드려요','연습실 이용 기간이\n끝났어요','결혼식 다음 주까지 열려 있었어요. 두 분의 새 시작을 응원해요.'):card('구매하신 분만 들어올 수 있어요','비밀번호를\n입력해 주세요','카카오톡으로 받으신 비밀번호예요. 한 번만 넣으면 결혼식 다음 주까지 열려요.'))+'<input id="gc" autocomplete="off" autocapitalize="characters" placeholder="비밀번호 입력" style="margin-top:18px;width:100%;box-sizing:border-box;font:inherit;font-size:18px;text-align:center;letter-spacing:.12em;padding:16px;border-radius:18px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;outline:none"><div id="ge" style="text-align:center;font-size:14px;margin-top:10px;min-height:20px"></div><div class="opts" style="margin-top:10px"><button class="opt" id="gdm"><span>'+(DEMO?'무료 체험으로 돌아가기':'아직 구매 전이에요')+'<small>'+(DEMO?'비밀번호 없이 해볼 수 있어요':'2분 무료로 해볼 수 있어요')+'</small></span><em>›</em></button><button class="opt" id="gkk"><span>비밀번호를 잊었어요<small>카카오톡으로 다시 알려드려요</small></span><em>›</em></button></div><div class="foot serif">결혼식, 무조건 잘 끝나요.</div></div>';
+ sh.innerHTML='<div class="pg"><div class="brand">프리미엄 결혼식 사회자 현모양처 • 서원</div><div class="ptitle serif">편안해지는 결혼식 연습실</div>'+box3('duo','sm')+(wdGet()?card('결혼 축하드려요','연습실 이용 기간이\n끝났어요','결혼식 다음 주까지 열려 있었어요. 두 분의 새 시작을 응원해요.'):card('구매하신 분만 들어올 수 있어요','비밀번호를\n입력해 주세요','카카오톡으로 받으신 비밀번호예요. 한 번만 넣으면 결혼식 다음 주까지 열려요.'))+'<input id="gc" autocomplete="off" autocapitalize="characters" placeholder="비밀번호 입력" style="margin-top:18px;width:100%;box-sizing:border-box;font:inherit;font-size:18px;text-align:center;letter-spacing:.12em;padding:14px;border-radius:22px;border:0;background:#fff;color:var(--ink);outline:none"><div id="ge" style="text-align:center;font-size:14px;margin-top:10px;min-height:20px"></div><div class="opts" style="margin-top:10px"><button class="opt" id="gdm"><span>'+(DEMO?'무료 체험으로 돌아가기':'아직 구매 전이에요')+'<small>'+(DEMO?'비밀번호 없이 해볼 수 있어요':'2분 무료로 해볼 수 있어요')+'</small></span><em>›</em></button><button class="opt" id="gkk"><span>비밀번호를 잊었어요<small>카카오톡으로 다시 알려드려요</small></span><em>›</em></button></div><div class="foot serif">결혼식, 무조건 잘 끝나요.</div></div>';
  $('#gdm').onclick=function(){DEMO=true;demoHome()};$('#gkk').onclick=function(){var u='https://open.kakao.com/o/sDh56s7g',w=null;try{w=window.open(u,'_blank')}catch(e){}if(!w)location.href=u};
  var go=function(){var w=parseCode($('#gc').value||'');if(w&&w!=='past'){try{LS.setItem('hmyc_wd',w.getFullYear()+'-'+(w.getMonth()+1)+'-'+w.getDate())}catch(e){}home()}else{$('#ge').textContent=w==='past'?'결혼식 날짜가 이미 지난 비밀번호예요.':'비밀번호가 맞지 않아요. 카카오톡으로 받은 비밀번호를 다시 확인해 주세요.'}};
- $('#gc').onkeydown=function(e){if(e.key==='Enter')go()};setCTA('들어가기',go)}
+ $('#gc').onkeydown=function(e){if(e.key==='Enter')go()};setCTA('들어가기',go);show3('duo')}
+learnIn();
 function start(d){moveIn();var a=load(),k;for(k in a)if(k in S)S[k]=a[k];if(d)for(k in d)if(k in S)S[k]=d[k];['feel','days'].forEach(function(x){if(!S[x]||!S[x].slice)S[x]=[]});['solved','chk','vow','qz','t','last'].forEach(function(x){if(!S[x]||typeof S[x]!=='object')S[x]={}});if(okd())home();else if(DEMO)demoHome();else gate()}
 try{var H=window.claude&&window.claude.hot;if(H&&H.snapshot)H.snapshot(function(){return S});if(H&&H.ready)H.ready(start);else start(null)}catch(e){start(null)}
 

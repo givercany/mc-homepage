@@ -9,10 +9,10 @@ def e(m):bad.append(m)
 def load(p):
     t=pathlib.Path(p).read_text(encoding='utf-8');return json.loads(t[t.index('window.LEARN=')+13:].strip().rstrip(';'))
 D=load(R/'practice/learn.js');H=(R/'practice/index.html').read_text(encoding='utf-8');S3=(R/'practice/scene3d.js').read_text(encoding='utf-8')
-scenes=set(re.findall(r'^S\.(\w+)=',S3,re.M));base=set(re.findall(r"^\{id:'(\w+)'",H,re.M));icons=set(re.findall(r"^ ?(?:var I=\{)?\s*(\w+):ic\(",H,re.M))|set(re.findall(r",(\w+):ic\(",H))
+scenes=set(re.findall(r'(?:^|;)S\.(\w+)=',S3,re.M));base=set(re.findall(r"^\{id:'(\w+)'",H,re.M));icons=set(re.findall(r"^ ?(?:var I=\{)?\s*(\w+):ic\(",H,re.M))|set(re.findall(r",(\w+):ic\(",H))
 keys=set(re.findall(r"key:'(\w+)'",H))
-MAX=dict(worries=8,quiz=24,extra=4,more=12)          # 계속 쌓지 않아요
-WEEK=dict(why=3,more=2,worries=1,quiz=2,extra=1)      # 한 주에 새로 넣거나 바꾸는 양
+MAX=dict(worries=8,quiz=24,extra=4,more=12,ask=70)          # 계속 쌓지 않아요
+WEEK=dict(why=3,more=2,worries=1,quiz=2,extra=1,ask=5)      # 한 주에 새로 넣거나 바꾸는 양
 NO=[('길 위','버진로드 위'),('길 한가운데','버진로드 가운데'),('트렌드','고객 앱에는 넣지 않기로 함'),('뉴스','고객 앱에는 넣지 않기로 함'),('올인원','비공개 자료'),('완치','의학 표현 금지'),('치료','의학 표현 금지'),('무조건 효과','과장 금지'),('100%','과장 금지'),('증명됐','과장 금지'),('포기하지 마','뻔한 문구 금지'),('후기를 남','후기 부탁 금지'),('할인','가격은 facts.json만')]
 def text(o):
     if isinstance(o,str):yield o
@@ -20,7 +20,7 @@ def text(o):
         for x in o:yield from text(x)
     elif isinstance(o,dict):
         for k,x in o.items():
-            if k not in('u','from','on','id','ic','sc','k','tag','to'):yield from text(x)
+            if k not in('u','from','on','id','ic','sc','k','tag','to','go'):yield from text(x)
 for s in text({k:v for k,v in D.items() if k!='updated'}):
     for w,why in NO:
         if w in s:e(f'"{w}" 쓰면 안 돼요 ({why}): {s[:50]}')
@@ -78,6 +78,19 @@ for w in D['worries']:
 for q in D.get('quiz',[]):
     if len(q)!=6 or len(q[1])!=3 or q[2] not in(0,1,2) or not re.fullmatch(r'L\d+',str(q[4])) or q[5] not in scenes:e(f'quiz 모양이 틀려요: {q[0]}')
     elif len(q[0])>28 or max(map(len,q[1]))>18:e(f'quiz: 문제 28자, 보기 18자까지: {q[0]}')
+aq=set()
+for a in D.get('ask',[]):                             # 걱정 묻기: 적으면 바로 나오는 답
+    n='ask '+a.get('q','?')
+    if not all(k in a for k in('q','k','a','go','sc')):e(f'{n}: q, k, a, go, sc가 모두 있어야 해요');continue
+    if a['q'] in aq:e(f'{n}: 같은 질문이 또 있어요')
+    aq.add(a['q'])
+    if len(a['q'])>20 or not re.search(r'요\??$',a['q']):e(f'{n}: 질문은 고객 말투로 20자까지')
+    if not 12<=len(a['a'])<=90:e(f'{n}: 답은 90자까지 (지금 {len(a["a"])}자)')
+    if not a['k'] or any(len(k.replace(' ',''))<2 for k in a['k'] if k not in('밥','먹','굽','밟')):e(f'{n}: 찾는 말은 두 글자부터')
+    if a['go'] not in ids|{'','RH','PAR'}:e(f'{n}: 없는 연습이에요: {a["go"]}')
+    if a['sc'] not in scenes:e(f'{n}: 없는 3D 장면이에요: {a["sc"]}')
+    for w in list(NO):
+        if w[0] in a['a']:e(f'{n}: "{w[0]}" 쓰면 안 돼요')
 if len({q[4] for q in D['quiz']})!=len(D['quiz']):e('quiz: 번호(L1, L2…)가 겹쳐요')
 for k,m in MAX.items():
     if len(D.get(k,[]))>m:e(f'{k}: 모두 합쳐 {m}개까지예요. 오래된 것부터 빼 주세요')
@@ -88,4 +101,4 @@ if len(sys.argv)>1:
         n=sum(a.get(i)!=b[i] for i in b) if isinstance(b,dict) else len({J(x) for x in b}-{J(x) for x in a})
         if n>m+(1 if k=='why' and any(w['id'] not in O['why'] for w in D['worries']) else 0):e(f'{k}: 한 주에 {m}개까지만 바꿔요 (지금 {n}개)')
 if bad:print('\n'.join('✗ '+b for b in bad));sys.exit(1)
-print(f'배운 내용 이상 없어요 · 근거 {len({y["u"] for y in list(D["why"].values())+D["more"]})}편, 더한 연습 {len(D["worries"])}개, 더한 문제 {len(D["quiz"])}개 · {D["updated"]}')
+print(f'배운 내용 이상 없어요 · 근거 {len({y["u"] for y in list(D["why"].values())+D["more"]})}편, 더한 연습 {len(D["worries"])}개, 더한 문제 {len(D["quiz"])}개, 바로 답하는 걱정 {len(D.get("ask",[]))}개 · {D["updated"]}')

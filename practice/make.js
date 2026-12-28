@@ -84,7 +84,7 @@ function vowCanvas(){var W=1080,L=vtext(),nm='',t=cvs(8,8).getContext('2d'),ls=[
  ft(x,36,700,CF2,'#8A4A35','center');x.fillText(nm||nmLine(' · ',''),W/2,H-130);var d=wdLine();if(d){ft(x,27,500,CF1,'#A5796A','center');x.fillText(d,W/2,H-88)}return c}
 function vowCard(back){outImg('서약서 카드','두 사람의 약속이<br>카드가 됐어요','하객 안내판이나 사진첩에 간직해도 좋아요.','our-vow.jpg',back||makeHub,vowCanvas)}
 // ── 부모님께 보내는 한 장 ──
-function parRows(){try{rhLoad()}catch(e){}var o=[['도착','예식 1시간 ~ 1시간 30분 전에 오셔서 하객을 맞아주세요']];if(RO.hwa)o.push(['화촉 점화','어머님 두 분이 함께 걸어가 불을 켜요 → 서로 맞절 → 하객께 인사']);if(RO.esc)o.push(['신부와 함께 입장하실 때','천천히 걸어요 → 신랑의 인사를 받고 신부 손을 건네주세요']);
+function parRows(){try{rhLoad()}catch(e){}var o=[['도착','예식 1시간 ~ 1시간 30분 전에 오셔서 하객을 맞아주세요']];if(RO.hwa)o.push(['화촉 점화','어머님 두 분이 함께 걸어가 불을 켜요 → 서로 맞절 → 하객께 인사']);if(RO.esc)o.push(['신부와 함께 입장하실 때','천천히 걸어요 → 신랑의 인사를 받고 신부 손을 건네요 → 하객께 인사하고 자리로']);
  o.push(['저희가 인사드릴 때','신부 측 먼저예요. 앉아서 인사를 받으시고, 일어나 안아주세요'],['무대로 올라오실 때','사회자가 모시면 저희 옆에 나란히 서서 하객께 함께 인사해요'],['식이 끝나면','바로 가족사진을 찍어요. 멀리 가지 말아 주세요']);return o}
 function parCanvas(){var W=1080,R=parRows(),t=cvs(8,8).getContext('2d'),h=0,top=700;ft(t,46,500,CF1);R=R.map(function(r){var ls=wrapT(t,r[1],W-190),hh=104+ls.length*62;h+=hh+18;return[r[0],ls,hh]});var H=top+h+290,c=cvs(W,H),x=c.getContext('2d'),y=top;x.fillStyle='#FBF3EA';x.fillRect(0,0,W,H);
  cHead(x,W,'부모님, 이것만 아시면 돼요',wdLine()||'결혼식 날 하실 일');snapTo(x,'allBow',.6,50,184,W-100,480,1.1,34);

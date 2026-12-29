@@ -9,7 +9,7 @@ function askRank(v){var t=askKey(v),o=[];if(t.length<2)return o;(LN.ask||[]).for
 // 찾는 말 점수와 비슷한 정도를 합쳐서 줄을 세워요: [합친 점수, 답, 찾는 말 점수, 가장 비슷한 문장과 닮은 정도(0~1)]
 function askAll(v){var B={};askRank(v).forEach(function(x){B[x[1].q]=x[0]});return askClose(v).map(function(x){var b=Math.min(B[x[1].q]||0,60);return[x[0]+b*.6+x[2]*10,x[1],b,x[2]]}).sort(function(a,b){return b[0]-a[0]})}
 function askSure(a){return a[2]>=8||a[2]>=6&&a[3]>=.3||a[3]>=.6&&a[2]>0||a[3]>=.85} // 문장만 비슷하고 찾는 말이 하나도 없으면 단정하지 않아요
-function askFind(v){var L=askKey(v).length;if(L<2)return[];if(L<5)return askRank(v).slice(0,2).map(function(x){return x[1]});var o=askAll(v),t=o[0];if(!t||!askSure(t))return[];
+function askFind(v){var L=askKey(v).length;if(L<2||askWord(v))return[];if(L<5)return askRank(v).slice(0,2).map(function(x){return x[1]});var o=askAll(v),t=o[0];if(!t||!askSure(t))return[];
  return o.slice(0,2).filter(function(x,i){return !i||x[0]>=t[0]*.7&&askSure(x)}).map(function(x){return x[1]})}
 // "꼭 해야 하나요, 어떡하죠, 걱정돼요"처럼 어디에나 붙는 말은 빼고 견줘요
 var ASKX=/(꼭|혹시|너무|정말|진짜|그냥|자꾸|요즘|보통|넘|완전|진짜로|맨날|벌써|갑자기|아직도|결혼식|결혼|저희|제가|저는|어떻게|어떡\S*|어쩌\S*|걱정\S*|고민\S*|괜찮\S*|궁금\S*|언제|무슨|뭐라고|해야\s*\S*|하나요|할까요|될까요|되나요|돼요|까\s*봐\S*|것\s*같\S*|죽겠\S*|큰일\S*|모르겠\S*|있나요|있을까요|없을까요)/g;
@@ -21,7 +21,34 @@ function askClose(v){var L=LN.ask||[],g=askGram(v);
  if(!askIx){askIx={D:[],f:{}};L.forEach(function(x){var u={},P=[x.q].concat(x.k,x.e||[]).map(function(k){var h=askGram(k);for(var y in h)u[y]=1;return h});for(var y in u)askIx.f[y]=(askIx.f[y]||0)+1;askIx.D.push([x,u,P,1+(x.e||[]).length])})}
  var W=function(y){return Math.log(1+L.length/(askIx.f[y]||L.length*2))},gw=0,y;for(y in g)gw+=W(y);
  return askIx.D.map(function(d){var n=0,m=0,q=0,y,K=d[2].length-d[3]+1;for(y in g)if(d[1][y])n+=W(y);d[2].forEach(function(h,i){var c=0,w=0;for(var z in h){w+=W(z);if(g[z])c+=W(z)}if(w){m=Math.max(m,c*c/w);if(!i||i>=K)q=Math.max(q,c/Math.sqrt(w*(gw||1)))}});return[n+m,d[0],q]})}
-function askNear(v){return askKey(v).length<3?[]:askAll(v).filter(function(x){return x[0]>=5}).slice(0,4).map(function(x){return x[1]})}
+// 한 낱말만 적으면(긴장, 하객, 인사…) 무엇이 걱정인지 아직 몰라요. 그 낱말로 가장 많이 걱정하는 것 3~4개를 보여드려요
+var ASKW=[[/^(긴장|떨림|떨려|떨리면|불안|공포)$/i,["입장 직전이 제일 떨려요", "사람들 앞에 서기 무서워요", "목소리가 떨릴까 봐요", "다 망칠까 봐 불안해요"]],
+ [/^(실수|실수하면)$/i,["다 망칠까 봐 불안해요", "입장 신호를 놓치면요?", "떨어뜨리면 어떡해요?", "이름을 잘못 부르면요?"]],
+ [/^(하객|손님)$/i,["하객이 적을까 봐요", "하객이 지루해할까 봐요", "하객은 어떻게 맞이해요?", "테이블 인사는 어떻게 해요?"]],
+ [/^(입장|걷기|걸음|버진로드)$/i,["입장 직전이 제일 떨려요", "어디를 봐야 해요?", "발이 꼬일까 봐요", "둘이 같이 들어가도 돼요?"]],
+ [/^(행진|퇴장)$/i,["행진 때는 뭘 해요?", "박수가 안 나오면요?", "발이 꼬일까 봐요", "어디를 봐야 해요?"]],
+ [/^(인사|절)$/i,["인사는 몇 번 해요?", "인사는 어떻게 숙여요?", "테이블 인사는 어떻게 해요?", "감사 인사 때 할 말이 없어요"]],
+ [/^(손|팔|자세)$/i,["손을 어디에 둬요?", "팔짱은 어떻게 껴요?", "손이 떨릴까 봐요", "사진에 어색하게 나올까 봐요"]],
+ [/^(축가|노래)$/i,["축가를 망치면요?", "축가·축사는 누구에게 부탁해요?", "축가 부를 분이 못 온대요", "축가를 말리고 싶어요"]],
+ [/^(서약|서약서|서약문)$/i,["서약서는 어떻게 써요?", "서약서가 오글거려요", "서약서를 외워야 해요?", "눈물이 안 멈추면요?"]],
+ [/^(비|날씨|야외)$/i,["야외인데 비가 오면요?", "그날 늦을까 봐요", "하객이 멀리서 와요"]],
+ [/^(사회자|사회|엠씨|mc|진행자)$/i,["사회자는 어떻게 골라요?", "사회자는 언제 구해요?", "대본은 누가 써요?", "사회를 친구에게 맡겨도 돼요?"]],
+ [/^(부모님|부모|혼주|엄마|아빠|어머니|아버지)$/i,["부모님이 우시면 어떡해요?", "부모님이 더 긴장하세요", "부모님을 안아드려도 돼요?", "아버지와 꼭 입장해야 해요?"]],
+ [/^(시댁|시부모님|처가|양가|상견례)$/i,["양가 의견이 달라요", "상견례 때 무슨 말을 해요?", "배우자 부모님을 뭐라고 불러요?", "명절과 연락이 걱정돼요"]],
+ [/^(화장|메이크업|머리)$/i,["화장이 번질까 봐요", "화장이 마음에 안 들면요?", "베일이 벗겨지면요?", "머리가 하얘질까 봐요"]],
+ [/^(드레스|옷|예복|턱시도)$/i,["드레스를 밟을까 봐요", "드레스가 안 맞을까 봐요", "드레스는 어떻게 골라요?", "신랑 옷은 어떻게 골라요?"]],
+ [/^(돈|비용|예산|축의금)$/i,["돈 얘기만 하면 다퉈요", "축의금은 누가 받아요?", "축의금 때문에 서운해요", "도와준 분 사례는 어떻게 해요?"]],
+ [/^(싸움|싸웠어요|싸워요|다툼|갈등)$/i,["식을 앞두고 크게 싸웠어요", "준비하면서 자꾸 싸워요", "돈 얘기만 하면 다퉈요", "혼자만 준비하는 것 같아요"]],
+ [/^(신랑|신부|남편|아내)$/i,["신랑이 너무 긴장해요", "신랑은 뭘 준비해요?", "혼자만 준비하는 것 같아요", "준비하면서 자꾸 싸워요"]],
+ [/^(준비|체크리스트|할일)$/i,["언제부터 준비해야 해요?", "준비가 너무 늦은 것 같아요", "할 일이 많아서 지쳐요", "부탁한 게 빠져 있으면요?"]],
+ [/^(음악|노래선곡|입장곡|bgm)$/i,["입장 음악은 어떻게 골라요?", "음악이 안 나오면요?", "축가·축사는 누구에게 부탁해요?"]],
+ [/^(표정|얼굴|시선처리)$/i,["어디를 봐야 해요?", "사진에 어색하게 나올까 봐요", "웃음이 터지면요?", "눈물이 안 나면 이상해요?"]],
+ [/^(말|발표|목소리)$/i,["목소리가 떨릴까 봐요", "머리가 하얘질까 봐요", "감사 인사 때 할 말이 없어요", "사람들 앞에 서기 무서워요"]],
+ [/^(이벤트|재미|분위기)$/i,["재미있는 이벤트를 하고 싶어요", "하객이 지루해할까 봐요", "분위기가 어색할까 봐요", "짓궂은 걸 시킬까 봐요"]],
+ [/^(청첩장|초대)$/i,["청첩장은 어디까지 줘요?", "청첩장 모임이 부담돼요", "하객이 적을까 봐요"]],
+ [/^(식장|웨딩홀|예식장)$/i,["식장은 어떻게 골라요?", "리허설은 언제 해요?", "업체에 말하기가 어려워요", "야외인데 비가 오면요?"]]];
+function askWord(v){var t=askKey(v),a=[t,t.replace(/(이요|가요|은요|는요|요|이|가|은|는|을|를|때|때문에|걱정|걱정돼요|문제)$/,'')],r=null;if(t.length>6)return null;ASKW.some(function(x){return a.some(function(y){return x[0].test(y)})&&(r=x[1])});return r&&r.map(function(q){return(LN.ask||[]).filter(function(x){return x.q===q})[0]}).filter(Boolean)}
+function askNear(v){var w=askWord(v);return w?w:askKey(v).length<3?[]:askAll(v).filter(function(x){return x[0]>=5}).slice(0,4).map(function(x){return x[1]})}
 var SOS=/죽고\s*싶|자살|자해|살기\s*싫|살고\s*싶지|사라지고\s*싶|없어지고\s*싶|죽을래|끝내\s*버리고\s*싶|아무도\s*없는.{0,6}(끝내|사라)|죽어버리|죽는\s*게\s*나|목숨/;
 var VIO=/때려(?!치)|때렸|때릴|때린다|손찌검|폭력|폭행|협박|위협|죽이겠|죽여\s*버|죽인다|목을\s*조|감금|스토킹|강제로|뺨|멱살|밀쳤|밀쳐|물건.{0,4}(던|부[수순])|욕하고\s*(때|던|물건)|(휴대폰|핸드폰|폰)\S{0,2}\s*(부수|부쉈|부숴)|못\s*만나게\s*(해|하|막)|벽을\s*(치|쳐|쳤|때|친)|소리\s*지르(고|면서)\s*(때|던|밀)|가둬|못\s*나가게/;
 function askGo(x){var g=x.go;if(!g)return null;if(g==='RH')return['mic','리허설로 해보기','사회자 말을 듣고 그대로 움직여요',rh0];if(g==='PAR')return['arm','부모님께 보내는 한 장','부모님이 하실 일만 모아드려요',isDemo()?demoBuy:function(){parCard(home)}];
@@ -35,7 +62,7 @@ function askPage(back,first){clearT();P=null;var other=false;var send=function()
   if(key==='vio'){A.innerHTML='<div class="okl" style="max-width:none;margin:0 0 12px;text-align:center"><b>많이 무서우셨겠어요</b>맞거나 위협받는 일은 내 잘못이 아니에요. 참을 일도 아니에요. 여성긴급전화 1366은 하루 종일 받아요. 지금 위험하면 112예요.</div>';B.innerHTML='';n.textContent='남자분은 112나 가까운 상담소에 먼저 물어봐도 돼요.';if($('#h3'))$('#h3').style.display='none';return setCTA('1366에 전화하기',function(){location.href='tel:1366'},{prev:back})}
   if(!v){A.innerHTML='';B.innerHTML='<div class="opts" style="margin-top:12px">'+TOP.map(function(x,i){return '<button class="opt" data-t="'+i+'"><span>'+x.q+'</span><em>›</em></button>'}).join('')+(isDemo()||!TOP.length?'':ALLB)+'</div>';n.textContent='';show3('open');bindAll();setCTA('적거나 하나 골라주세요',null,{wait:true,prev:back});
    Array.prototype.forEach.call(B.querySelectorAll('[data-t]'),function(b){b.onclick=function(){q.value=TOP[+b.dataset.t].q;draw();sh.scrollTop=0}});return}
-  if(!R.length){var N=v.length<4?[]:askNear(v).filter(function(x){return !R0.length||x.q!==R0[0].q}),ab=isDemo()||!TOP.length||v.length<4?'':ALLB;A.innerHTML='';B.innerHTML=N.length||ab?'<div class="now" style="font-size:18px;margin:16px 0 8px">'+(N.length?'혹시 이 걱정인가요?':'목록에서 찾아볼까요?')+'</div><div class="opts">'+N.map(function(x,i){return '<button class="opt" data-n="'+i+'"><span>'+x.q+'</span><em>›</em></button>'}).join('')+ab+'</div>':'';bindAll();show3('open');setCTA(ME,send,{prev:back});n.textContent=v.length<4||!TOP.length?'':N.length?'아니면 아래 버튼을 눌러주세요. 적은 글이 복사돼요. 채팅창에 붙여넣으면 서원이 답해드려요.':'아직 없는 걱정이에요. 아래 버튼을 누르면 적은 글이 복사돼요. 채팅창에 붙여넣으면 서원이 읽고 답해드려요.';
+  if(!R.length){var N=(v.length<4?askWord(v)||[]:askNear(v)).filter(function(x){return !R0.length||x.q!==R0[0].q}),ab=isDemo()||!TOP.length||v.length<4?'':ALLB;A.innerHTML='';B.innerHTML=N.length||ab?'<div class="now" style="font-size:18px;margin:16px 0 8px">'+(N.length?'혹시 이 걱정인가요?':'목록에서 찾아볼까요?')+'</div><div class="opts">'+N.map(function(x,i){return '<button class="opt" data-n="'+i+'"><span>'+x.q+'</span><em>›</em></button>'}).join('')+ab+'</div>':'';bindAll();show3('open');setCTA(ME,send,{prev:back});n.textContent=v.length<4&&!N.length||!TOP.length?'':N.length?'아니면 아래 버튼을 눌러주세요. 적은 글이 복사돼요. 채팅창에 붙여넣으면 서원이 답해드려요.':'아직 없는 걱정이에요. 아래 버튼을 누르면 적은 글이 복사돼요. 채팅창에 붙여넣으면 서원이 읽고 답해드려요.';
    Array.prototype.forEach.call(B.querySelectorAll('[data-n]'),function(b){b.onclick=function(){other=false;q.value=N[+b.dataset.n].q;draw();sh.scrollTop=0}});return}
   var g0=askGo(R[0]);A.innerHTML=R.map(function(x,i){var g=i?askGo(x):null;return '<div class="okl" style="max-width:none;margin:0 0 12px;text-align:center"><b>'+x.q+'</b>'+x.a+'</div>'+(g?'<div class="opts" style="margin:-3px 0 12px">'+optHTML(g[0],g[1],g[2],false,'data-a="'+i+'"')+'</div>':'')}).join('');var ex=askKey(v)===askKey(R[0].q);B.innerHTML=(g0||!ex?'<div class="opts" style="margin-top:12px">'+(ex?'':'<button class="opt" id="ask3"><span>이 걱정이 아니에요</span><em>›</em></button>')+(g0?optHTML('voice','그래도 걱정돼요','그대로 보내면 '+(me?'서원이':'사회자가')+' 읽고 답해드려요',false,'id="ask2"'):'')+'</div>':'');n.textContent='';if($('#ask3'))$('#ask3').onclick=function(){other=true;draw();sh.scrollTop=0};if(g0){setCTA(g0[1],g0[3],{prev:back});$('#ask2').onclick=send}else if(HEART[R[0].q])setCTA('가까운 분께 말하기',function(){sendText('지금 내 마음',HEART[R[0].q])},{prev:back});else setCTA(ME,send,{prev:back});
   show3(R[0].sc||coverOf(R[0].go)||'open');Array.prototype.forEach.call(A.querySelectorAll('[data-a]'),function(b){b.onclick=askGo(R[+b.dataset.a])[3]})};

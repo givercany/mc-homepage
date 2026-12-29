@@ -14,6 +14,7 @@ PRICE=re.compile(r'\d{1,3},\d{3}원|구매 안내')
 # 1) 풀림: 걱정을 적으면 맞는 답이 나오는지
 r=subprocess.run(['node',str(R/'tools/ask_score.js')],capture_output=True,text=True).stdout
 m=re.search(r'모두: 점수 (\d+)%.*?틀림 (\d+)',r);ok('풀림','시험 문제 97% 이상',m and int(m[1])>=97);ok('풀림','엉뚱한 답 0개',m and m[2]=='0')
+ok('풀림','화면에 적어 둔 예는 모두 바로 답이 나옴',re.search(r'화면에 적은 예: 점수 100% · 맞음 (\d+), 고름 0, 틀림 0, 없음 0',r));ok('풀림','한 낱말만 적어도 고를 것이 나옴',re.search(r'한 낱말: 점수 100%',r))
 SM="{const k=document.querySelector('#nx');if(k&&k.offsetParent&&!k.disabled){k.click();return}}"
 with sync_playwright() as pw:
     kw={'args':['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']}

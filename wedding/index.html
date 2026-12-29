@@ -77,9 +77,9 @@ html{scroll-behavior:smooth}.buy{scroll-margin-top:80px}
 .jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none}
 .jump a b{color:var(--terra);margin-left:4px}
 section[id]{scroll-margin-top:70px}html{scroll-behavior:smooth}
-nav .btn{min-height:44px;display:inline-flex;align-items:center}
+.logo{display:inline-flex;align-items:center;min-height:44px}nav .btn{min-height:44px;display:inline-flex;align-items:center}
 .plan small,.plan .tag,.buy .was span{font-size:13px!important}
-@media(max-width:379px){nav .wrap{padding-left:14px;padding-right:14px}.logo{font-size:13px}}
+@media(max-width:379px){nav .wrap{padding-left:12px;padding-right:12px;gap:5px}.logo{font-size:12px;letter-spacing:-.04em}.navb{gap:4px}nav .btn{padding:7px 8px;font-size:12px}}
 </style>
 <nav><div class="wrap">
   <a class="logo" href="#top">제주도 결혼식 사회자 현모양처</a>
@@ -133,19 +133,22 @@ nav .btn{min-height:44px;display:inline-flex;align-items:center}
 @media(max-width:640px){.about .grid{grid-template-columns:1fr}}
 </style>
 <section class="worry"><div class="wrap">
-  <h2 class="reveal">이런 걱정,<br>이제 하지 않으셔도 됩니다.</h2>
+  <h2 class="reveal">지금 가장 큰 걱정이<br>무엇인가요?</h2>
+  <p class="sub reveal">적거나 하나를 눌러보세요. 바로 답해드려요.</p>
+  <div class="askbox" data-base="../practice/" data-go="book"></div>
+  <h2 class="reveal" style="margin-top:72px">이런 걱정,<br>이제 하지 않으셔도 됩니다.</h2>
   <div class="wlist">
     <div class="wrow reveal"><div class="q">"분위기가 어색할까 봐요"</div><div class="a">첫 3분 안에 <b>하객의 긴장을 풀어</b> 편안한 분위기를 만듭니다.</div></div>
     <div class="wrow reveal"><div class="q">"저희 둘 다 낯가림이 심하고, 많이 떨려요"</div><div class="a"><b>표정, 걸음, 호흡까지</b> 하나씩 알려드리고 함께 연습합니다.</div></div>
     <div class="wrow reveal"><div class="q">"결혼식을 망칠까 봐 걱정돼요"</div><div class="a"><b>리허설로 미리 맞춰봅니다.</b> 예상 못 한 일이 생겨도 하객이 모르게 해결합니다.</div></div>
-    <div class="wrow reveal"><div class="q">"할 게 너무 많아서 걱정이에요"</div><div class="a">식순, 대본, 음원처럼 <b>진행에 필요한 준비는 제가 맡습니다.</b></div></div>
-    <div class="wrow reveal"><div class="q">"무엇을 준비해야 할지 모르겠어요"</div><div class="a"><b>시기별 체크리스트</b>를 드립니다. 순서대로 하나씩 하시면 됩니다.</div></div>
-    <div class="wrow reveal"><div class="q">"어르신들이 불편해하실까 봐요"</div><div class="a">어르신도 <b>편하게 들으실 수 있도록</b> 정중하게 진행합니다.</div></div>
+    <div class="wrow extra"><div class="q">"할 게 너무 많아서 걱정이에요"</div><div class="a">식순, 대본, 음원처럼 <b>진행에 필요한 준비는 제가 맡습니다.</b></div></div>
+    <div class="wrow extra"><div class="q">"무엇을 준비해야 할지 모르겠어요"</div><div class="a"><b>시기별 체크리스트</b>를 드립니다. 순서대로 하나씩 하시면 됩니다.</div></div>
+    <div class="wrow extra"><div class="q">"어르신들이 불편해하실까 봐요"</div><div class="a">어르신도 <b>편하게 들으실 수 있도록</b> 정중하게 진행합니다.</div></div>
     <div class="wrow extra"><div class="q">"음악 고르기가 어려워요"</div><div class="a">두 분에게 어울리는 음원을 찾아드립니다. <b>음원은 모두 무료</b>입니다.</div></div>
     <div class="wrow extra"><div class="q">"하객이 지루해할까 봐요"</div><div class="a"><b>하객이 함께 참여하는 순서</b>를 넣어 끝까지 즐겁게 이끕니다.</div></div>
     <div class="wrow extra"><div class="q">"뻔한 멘트는 싫어요"</div><div class="a">두 분의 이야기를 담아 <b>대본을 새로 씁니다.</b></div></div>
   </div>
-  <div class="morebtn"><button type="button" id="moreW">걱정 더 보기 (3)</button></div>
+  <div class="morebtn"><button type="button" id="moreW">걱정 더 보기 (6)</button></div>
 </div></section>
 
 <style>
@@ -157,7 +160,7 @@ nav .btn{min-height:44px;display:inline-flex;align-items:center}
 .wrow .a b{color:var(--terra);font-weight:600}
 .wrow.extra{display:none}.wlist.open .wrow.extra{display:grid}
 .morebtn{text-align:center;margin-top:22px}
-.morebtn button{background:transparent;border:1px solid var(--line);border-radius:99px;padding:10px 22px;font-family:inherit;font-size:14.5px;color:var(--sub);cursor:pointer}
+.morebtn button{min-height:44px;background:transparent;border:1px solid var(--line);border-radius:99px;padding:10px 22px;font-family:inherit;font-size:14.5px;color:var(--sub);cursor:pointer}
 @media(max-width:620px){.wrow{grid-template-columns:1fr;gap:6px}}
 </style>
 <section class="video" id="video"><div class="wrap">
@@ -388,7 +391,7 @@ nav .btn{min-height:44px;display:inline-flex;align-items:center}
     <details class="reveal"><summary>제주 외 지역도 가능한가요?</summary><p>날짜와 지역을 알려주시면 가능 여부를 바로 안내드려요.</p></details>
   </div>
 
-  <p class="reveal" style="margin-top:26px;text-align:center;line-height:1.4"><a href="../guide/wedding-mc-cost/" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;margin:4px;border:1.5px solid var(--terra);border-radius:99px;font-size:15px;color:var(--terra);font-weight:600;text-decoration:none">비용과 고르는 기준 ›</a><a href="../guide/wedding-order/" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;margin:4px;border:1.5px solid var(--terra);border-radius:99px;font-size:15px;color:var(--terra);font-weight:600;text-decoration:none">주례 없는 결혼식 식순 ›</a></p>
+  <p class="reveal" style="margin-top:26px;text-align:center;line-height:1.4"><a href="../guide/wedding-mc-cost/" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;margin:4px;border:1.5px solid var(--terra);border-radius:99px;font-size:15px;color:var(--terra);font-weight:600;text-decoration:none">비용과 고르는 기준 ›</a><a href="../guide/worry/" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;margin:4px;border:1.5px solid var(--terra);border-radius:99px;font-size:15px;color:var(--terra);font-weight:600;text-decoration:none">결혼식 걱정과 답 ›</a><a href="../guide/wedding-order/" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;margin:4px;border:1.5px solid var(--terra);border-radius:99px;font-size:15px;color:var(--terra);font-weight:600;text-decoration:none">주례 없는 결혼식 식순 ›</a></p>
 </div></section>
 
 <style>
@@ -424,8 +427,9 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 /* 후기가 전부 빈칸이면 카드 숨김 (실제 후기를 넣을 때 카드의 'ph' 클래스를 지우세요) */
 (function(){var b=document.getElementById('moreRv');if(b)b.addEventListener('click',function(){var r=document.querySelector('.rv');r.classList.add('open');b.parentNode.style.display='none'})})();
 document.querySelectorAll('.rv').forEach(r=>{const all=r.querySelectorAll('.card').length,ph=r.querySelectorAll('.card.ph');if(all===ph.length)r.style.display='none';else ph.forEach(c=>c.remove())});
-document.getElementById('moreW').addEventListener('click',e=>{const l=document.querySelector('.wlist');const o=l.classList.toggle('open');e.target.textContent=o?'접기':'걱정 더 보기 (3)'});
-(function(){var s=document.querySelector('.sticky'),h=document.querySelector('.hero .btn'),f=document.querySelector('.final .btn');if(!s||!h||!('IntersectionObserver' in window)){s&&s.classList.remove('hid');return}var v=new Set();var o=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?v.add(e.target):v.delete(e.target)});s.classList.toggle('hid',v.size>0)});o.observe(h);f&&o.observe(f)})();
+document.getElementById('moreW').addEventListener('click',e=>{const l=document.querySelector('.wlist');const o=l.classList.toggle('open');e.target.textContent=o?'접기':'걱정 더 보기 (6)'});
+(function(){var s=document.querySelector('.sticky'),h=document.querySelector('.hero .btn'),f=document.querySelector('.final .btn'),a=document.querySelector('.askbox');if(!s||!h||!('IntersectionObserver' in window)){s&&s.classList.remove('hid');return}var v=new Set();var o=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?v.add(e.target):v.delete(e.target)});s.classList.toggle('hid',v.size>0)});o.observe(h);f&&o.observe(f);a&&o.observe(a)})();
 </script>
+<script src="../practice/askbox.js?v=2" defer></script>
 </body>
 </html>

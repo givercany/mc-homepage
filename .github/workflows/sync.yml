@@ -20,6 +20,8 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
           pip install -q pypdf
           python3 tools/build_sample.py
+      - name: 걱정 답 모음 쪽을 연습실의 답과 같게
+        run: python3 tools/build_worry.py
       - name: 바뀐 것이 있으면 저장
         env:
           GH_TOKEN: ${{ github.token }}

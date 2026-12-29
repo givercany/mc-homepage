@@ -8,7 +8,7 @@ function askHit(v,t,k){var s=askKey(k);if(!s)return 0;if(s.length>2)return t.ind
 function askRank(v){var t=askKey(v),o=[];if(t.length<2)return o;(LN.ask||[]).forEach(function(x){var n=0;x.k.forEach(function(k){var P=k.split('+'),m=0;for(var i=0;i<P.length;i++){var h=askHit(v,t,P[i]);if(!h)return;m+=h}n+=P.length>1?m+8:m});if(askKey(x.q)===t||(x.e||[]).some(function(e){return askKey(e)===t}))n+=50;if(n)o.push([n,x])});return o.sort(function(a,b){return b[0]-a[0]})}
 // 찾는 말 점수와 비슷한 정도를 합쳐서 줄을 세워요: [합친 점수, 답, 찾는 말 점수, 가장 비슷한 문장과 닮은 정도(0~1)]
 function askAll(v){var B={};askRank(v).forEach(function(x){B[x[1].q]=x[0]});return askClose(v).map(function(x){var b=Math.min(B[x[1].q]||0,60);return[x[0]+b*.6+x[2]*10,x[1],b,x[2]]}).sort(function(a,b){return b[0]-a[0]})}
-function askSure(a){return a[2]>=8||a[2]>=6&&a[3]>=.3||a[3]>=.6}
+function askSure(a){return a[2]>=8||a[2]>=6&&a[3]>=.3||a[3]>=.6&&a[2]>0||a[3]>=.85} // 문장만 비슷하고 찾는 말이 하나도 없으면 단정하지 않아요
 function askFind(v){var L=askKey(v).length;if(L<2)return[];if(L<5)return askRank(v).slice(0,2).map(function(x){return x[1]});var o=askAll(v),t=o[0];if(!t||!askSure(t))return[];
  return o.slice(0,2).filter(function(x,i){return !i||x[0]>=t[0]*.7&&askSure(x)}).map(function(x){return x[1]})}
 // "꼭 해야 하나요, 어떡하죠, 걱정돼요"처럼 어디에나 붙는 말은 빼고 견줘요
@@ -22,10 +22,10 @@ function askClose(v){var L=LN.ask||[],g=askGram(v);
  var W=function(y){return Math.log(1+L.length/(askIx.f[y]||L.length*2))},gw=0,y;for(y in g)gw+=W(y);
  return askIx.D.map(function(d){var n=0,m=0,q=0,y,K=d[2].length-d[3]+1;for(y in g)if(d[1][y])n+=W(y);d[2].forEach(function(h,i){var c=0,w=0;for(var z in h){w+=W(z);if(g[z])c+=W(z)}if(w){m=Math.max(m,c*c/w);if(!i||i>=K)q=Math.max(q,c/Math.sqrt(w*(gw||1)))}});return[n+m,d[0],q]})}
 function askNear(v){return askKey(v).length<3?[]:askAll(v).filter(function(x){return x[0]>=5}).slice(0,4).map(function(x){return x[1]})}
-var SOS=/죽고\s*싶|자살|자해|살기\s*싫|살고\s*싶지|사라지고\s*싶|없어지고\s*싶|죽을래|죽어버리|죽는\s*게\s*나|목숨/;
-var VIO=/때려(?!치)|때렸|때릴|때린다|손찌검|폭력|폭행|협박|위협|죽이겠|죽여\s*버|죽인다|목을\s*조|감금|스토킹|강제로|뺨|멱살|밀쳤|밀쳐|물건.{0,4}(던|부[수순])|욕하고\s*(때|던|물건)|가둬|못\s*나가게/;
+var SOS=/죽고\s*싶|자살|자해|살기\s*싫|살고\s*싶지|사라지고\s*싶|없어지고\s*싶|죽을래|끝내\s*버리고\s*싶|아무도\s*없는.{0,6}(끝내|사라)|죽어버리|죽는\s*게\s*나|목숨/;
+var VIO=/때려(?!치)|때렸|때릴|때린다|손찌검|폭력|폭행|협박|위협|죽이겠|죽여\s*버|죽인다|목을\s*조|감금|스토킹|강제로|뺨|멱살|밀쳤|밀쳐|물건.{0,4}(던|부[수순])|욕하고\s*(때|던|물건)|(휴대폰|핸드폰|폰)\S{0,2}\s*(부수|부쉈|부숴)|못\s*만나게\s*(해|하|막)|벽을\s*(치|쳐|쳤|때|친)|소리\s*지르(고|면서)\s*(때|던|밀)|가둬|못\s*나가게/;
 function askGo(x){var g=x.go;if(!g)return null;if(g==='RH')return['mic','리허설로 해보기','사회자 말을 듣고 그대로 움직여요',rh0];if(g==='PAR')return['arm','부모님께 보내는 한 장','부모님이 하실 일만 모아드려요',isDemo()?demoBuy:function(){parCard(home)}];
- var w=wx(g);return w?[w.ic,'이 걱정 연습하기 · '+w.meta.split(' · ').pop(),w.q,function(){if(isDemo()&&DFREE.indexOf(g)<0){for(var i=0;i<G.length;i++)if(G[i].ids.indexOf(g)>-1)return demoBuy(i)}cause(wi(g))}]:null}
+ var w=wx(g);return w?[w.ic,'이 걱정 연습하기 · '+w.meta.split(' · ').pop(),w.q,function(){cause(wi(g))}]:null}
 function askPage(back,first){clearT();P=null;var other=false;var send=function(){var v=$('#aq').value.trim(),n=$('#shn'),x='[연습실 걱정]\n'+v;if(!v){n.textContent='걱정을 한 줄만 적어 주세요.';return}if(!me)return sendText('우리 결혼식 걱정',x);
   var go=function(){n.textContent='복사했어요. 채팅창에 붙여넣기만 하면 돼요.';var u='https://open.kakao.com/o/sDh56s7g',w=null;try{w=window.open(u,'_blank')}catch(e){}if(!w)location.href=u},no=function(){n.textContent='복사가 안 돼요. 적은 글을 길게 눌러 복사해 주세요.'};try{navigator.clipboard.writeText(x).then(go,no)}catch(e){no()}};
  var me=MCG()!=='o'||isDemo(),TOP=(LN.ask||[]).filter(function(x){return x.top}).slice(0,4);
@@ -84,7 +84,7 @@ function ifSay(id,a,b){clearT();P=null;var w=wx(id),f=ifOf(id),c=0;
  setCTA(L[0],nx,{prev:function(){ifPage(id,a,b)}})}
 function ifEnd(id,a,v){clearT();P=null;var w=wx(id),f=ifOf(id),hi=v>=4,dm=isDemo();
  frame(w.tag,head(v<a?'걱정이\n작아졌어요':'할 일이\n정해졌어요','이제 그 순간이 와도 할 일을 알아요.')+box3(f[2],'sm')+'<div class="delta"><div>'+circ(a)+'<em>→</em>'+circ(v)+'</div></div><div class="mid m3" id="finx"><div class="now">“'+br(ifLine(id))+'”</div><div class="okl"><b>'+(dm?'이렇게 하나씩 정해 둬요':'잊어도 괜찮아요')+'</b>'+(dm?'다른 걱정도 같은 방법으로 풀어요.':'결혼식 날 첫 화면에서 다시 보여드려요.')+'</div></div>'+(hi&&!dm&&MCG()!=='n'?'<div class="opts">'+optHTML('mic','서원에게 이 걱정 알려주기','그날 먼저 챙길 수 있게 한 장으로 모아드려요',false,'id="ifm"')+'</div>':''));show3(f[2]);
- if($('#ifm'))$('#ifm').onclick=mcNote;if(dm)return setCTA('남은 걱정 고르기',demoPick,{prev:demoHome,pl:'처음으로'});var u=nextUp();if(u)setCTA(u.l,u.f,{prev:home,pl:'그만하기'});else setCTA('처음으로',home)}
+ if($('#ifm'))$('#ifm').onclick=mcNote;if(dm)return setCTA('남은 걱정도 풀기',function(){demoBuy(gOf(id))},{prev:demoPick,pl:'다른 걱정'});var u=nextUp();if(u)setCTA(u.l,u.f,{prev:home,pl:'그만하기'});else setCTA('처음으로',home)}
 
 // ── 감사 문자: 고르고, 이름만 확인하고, 보내요 ──
 var THX=[['하객 모두에게','단체로 보낼 때','오늘 저희 결혼식에 와주셔서 감사합니다. 보내주신 축하 덕분에 오래 기억할 하루가 되었어요. 서로 아끼며 잘 살겠습니다.',1],

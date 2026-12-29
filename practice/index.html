@@ -263,7 +263,7 @@ var W=[
 </script>
 <script src="learn.js"></script>
 <script src="make.js?v=7"></script>
-<script src="solve.js?v=1"></script>
+<script src="solve.js?v=2"></script>
 <script>
 function br(s){return s.replace(/\n/g,'<br>')}
 function setCTA(label,fn,o){o=o||{};var c=$('#cta'),nx=$('#nx'),pv=$('#pv');c.hidden=!label;nx.textContent=label||'';nx.className=o.wait?'wait':'';nx.onclick=fn||null;pv.hidden=!o.prev;pv.textContent=o.pl||'이전';pv.onclick=o.prev||null;try{unify()}catch(e){window.UE=e}}
@@ -308,7 +308,8 @@ var G=[
  {t:'어떻게 움직일지 모르겠어요',sub:'걸음 · 인사 · 아버님과 입장',ic:'steps',ids:['walk','bow','father']},
  {t:'떨리거나 울까 봐 걱정이에요',sub:'입장 전 떨림 · 서약 · 부모님 인사',ic:'breath',ids:['shake','vow','parents']},
  {t:'실수할까 봐 걱정이에요',sub:'삐끗했을 때 · 돌발 상황 · 하객 챙기기',ic:'smile',ids:['mistake','oops','guest']},
- {t:'빠뜨릴까 봐 걱정이에요',sub:'시기별 준비 · 컨디션 · 식이 끝난 뒤',ic:'list',ids:['forget','cond','after']}
+ {t:'빠뜨릴까 봐 걱정이에요',sub:'시기별 준비 · 컨디션 · 식이 끝난 뒤',ic:'list',ids:['forget','cond','after']},
+ {t:'둘이 자꾸 다퉈요',sub:'쉬기 · 내 마음 말하기 · 하나만 부탁하기',ic:'voice',ids:[]}
 ];
 function wi(id){for(var i=0;i<W.length;i++)if(W[i].id===id)return i}
 function optHTML(icn,t,sub,ok,attr){return '<button class="opt'+(ok?' ok':'')+'" '+attr+'><span class="ic">'+I[icn]+'</span><span>'+t+'<small>'+sub+'</small></span><em>'+(ok?'✓':'›')+'</em></button>'}
@@ -483,7 +484,7 @@ function demoFin(w,de,more){P.i=w.steps.length;var sk=w.id==='shake';
  if(more)return setCTA('다른 방법으로 한 번 더 · 1분',more,{prev:demoHome,pl:'처음으로'});setCTA('남은 걱정 고르기',demoPick,{prev:demoHome,pl:'처음으로'})}
 function demoBuy(gi){clearT();P=null;var g=typeof gi==='number'?G[gi]:null;
  var li=function(t,d){return '<div class="rw"><i>✓</i><span>'+t+'<small>'+d+'</small></span></div>'};
- frame('구매 안내',head(g?'이 걱정부터\n작게 만들어요':'결혼식 날,\n떨지 않고 웃고 싶다면',g?g.t:'가이드북과 연습실을 함께 드려요.')+box3('out','quiet')+'<div class="mid m3"><div class="now">79,000원 → 49,000원<br>38% 할인</div><div class="okl"><b>안심하고 받아보세요</b>받아보시고 3일 안에 만족스럽지 않으면 100% 환불해 드려요.</div></div>'+(g?'<div class="rows">'+g.ids.filter(function(d){return !W[wi(d)].learned}).map(function(d){var w=W[wi(d)];return li(w.q,w.s.replace(/\n/g,' '))}).join('')+'</div>':'')+
+ frame('구매 안내',head(g?'이 걱정부터\n작게 만들어요':'결혼식 날,\n떨지 않고 웃고 싶다면',g?g.t:'가이드북과 연습실을 함께 드려요.')+box3('out','quiet')+'<div class="mid m3"><div class="now">79,000원 → 49,000원<br>38% 할인</div><div class="okl"><b>안심하고 받아보세요</b>받아보시고 3일 안에 만족스럽지 않으면 100% 환불해 드려요.</div></div>'+(g?'<div class="rows">'+g.ids.filter(function(d,i,a){return !W[wi(d)].learned||a.length===1}).map(function(d){var w=W[wi(d)];return li(w.q,w.s.replace(/\n/g,' '))}).join('')+'</div>':'')+
  '<div class="rows">'+li('연습실 전체','걱정을 적으면 바로 나오는 답 · 두 사람을 닮은 3D 시범 · 미리보기 영상 · 그날 한 장 · 부모님께 한 장 · 버진로드 걷기 · 서약 읽기 재기 · 연습 '+W.length+'개 · 폰 내려놓고 하는 리허설 · 하루 한 줄 서약서')+li('결혼식 가이드북 PDF 115쪽','준비 로드맵 · 식순 · 돌발상황 카드 · 음악 추천 35곡 · 실제 사회자 대본')+li('결혼식 다음 주까지 이용','카카오톡으로 구매하면 링크와 비밀번호를 보내드려요')+'</div>');
  setCTA('구매 안내 보기',openShop,{prev:g?demoPick:demoHome});show3('out')}
 // ══ 3D 시범 그림: 동작마다 인물이 직접 보여줘요 (그림은 scene3d.js가 그려요). 3D가 안 되는 기기에서는 아이콘으로 보여요 ══
